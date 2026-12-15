@@ -72,6 +72,17 @@
   .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
   .nlink:hover{text-decoration:underline}
   .chip.zero{opacity:.45}
+  .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .viewsw{margin-left:auto;display:flex;gap:4px}
+  .viewsw button{border:1px solid #D3F1F0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
+  .viewsw button.on{background:#00393A;color:#fff;border-color:#00393A}
+  .grid.compact{display:flex;flex-direction:column;gap:0;border:1px solid #D3F1F0;border-radius:12px;overflow:hidden;background:#fff}
+  .grid.compact .daylabel{margin:0;padding:6px 12px;background:#F4FBFB}
+  .lrow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #EEF7F7;font-size:13.5px}
+  .lrow:first-child{border-top:0}
+  .lrow .lt{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2F2A2C;text-decoration:none;font-weight:600}
+  .lrow .lt:hover{color:#007C80}
+  .lrow .lm{color:#8A7F84;font-size:12px;white-space:nowrap}
   .cart{position:sticky;bottom:8px;margin-top:14px;display:none;align-items:center;gap:10px;background:#2F2A2C;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;z-index:5}
   .cart b{color:#00FEFC}
   .cart button{border:0;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -133,8 +144,9 @@
     <button class="tab" data-t="pick">☆ 찜한 소식 <span id="pickN"></span></button>
   </div>
   <div class="sub" id="sub"></div>
-  <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small></div>
+  <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small><div class="viewsw"><button data-view="card" class="on">카드</button><button data-view="list">한 줄 목록</button></div></div>
   <div class="grid" id="grid"></div>
+  <div id="moreWrap"></div>
 
   <div class="cart" id="cart">☆ 찜한 소식 <b id="cartN">0</b>개<button class="c1" data-act="copy">콘텐츠 제작으로 넘기기</button><button class="c2" data-act="view">목록 보기</button></div>
   <div class="toast" id="toast"></div>
@@ -236,7 +248,7 @@
   const dayName = d => { const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth()+1}/${t.getUTCDate()}(${'일월화수목금토'[t.getUTCDay()]})`; };
   const todayKey = (() => { const k = up && !isNaN(up) ? kst(up) : kst(new Date()); return k.toISOString().slice(0,10); })();
 
-  let cur = '전체', tab = 'date', day = null, maker = null, grp = null;
+  let cur = '전체', tab = 'date', day = null, maker = null, grp = null, view = 'card', showAll = false; const LIMIT = 9;
   const inRegion = list => cur === '전체' ? list : list.filter(i => i.region === cur);
   const render = () => {
     const all = inRegion(items);
@@ -275,9 +287,16 @@
     }
     $('sub').innerHTML = sub; $('sub').style.display = sub ? '' : 'none';
     $('secTitle').textContent = title; $('secSub').textContent = note;
+    const row = i => { const id = i.notion || i.url || i.title, on = picks.includes(id);
+      return `<div class="lrow">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${i.url ? `<a class="lt" href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : `<span class="lt">${esc(i.title)}</span>`}<span class="lm">${esc(i.src)} · ${esc(i.date)}</span><button class="star${on ? ' on' : ''}" data-star="${esc(id)}" title="찜하기">${on ? '★' : '☆'}</button></div>`; };
+    const shown = showAll ? list : list.slice(0, LIMIT);
     let html = '', last = '';
-    list.forEach(i => { if (tab !== 'date' && i.added !== last) { html += `<div class="daylabel">${dayName(i.added)}</div>`; last = i.added; } html += card(i); });
-    $('grid').innerHTML = html || '<span class="empty">소식이 없어요</span>';
+    shown.forEach(i => { if (tab !== 'date' && i.added !== last) { html += `<div class="daylabel">${dayName(i.added)}</div>`; last = i.added; } html += view === 'list' ? row(i) : card(i); });
+    $('grid').className = 'grid' + (view === 'list' ? ' compact' : '');
+    $('grid').innerHTML = (html || '<span class="empty">소식이 없어요</span>') + '';
+    const rest = list.length - shown.length;
+    $('moreWrap').innerHTML = rest > 0 ? `<button class="moreall" data-all="1">더 보기 +${rest}건</button>` : (showAll && list.length > LIMIT ? `<button class="moreall" data-all="0">접기</button>` : '');
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
     $('chips').innerHTML = REGIONS.map(r => `<button class="chip${r === cur ? ' on' : ''}" data-r="${r}">${r}</button>`).join('');
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
     const n = pickedItems().length; $('cartN').textContent = n; $('pickN').textContent = n ? n : ''; $('cart').style.display = n && tab !== 'pick' ? 'flex' : 'none';
@@ -289,6 +308,9 @@
     if (b.dataset.act === 'view') { tab = 'pick'; render(); document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' }); return; }
     if (b.dataset.act === 'clear') { picks = []; savePicks(); render(); return; }
     if (b.dataset.more) { const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? '접기 ▴' : '자세히 보기 ▾'; return; }
+    if (b.dataset.view) { view = b.dataset.view; render(); return; }
+    if (b.dataset.all) { showAll = b.dataset.all === '1'; render(); return; }
+    showAll = false;
     if (b.dataset.r) cur = b.dataset.r;
     else if (b.dataset.t) tab = b.dataset.t;
     else if (b.dataset.day) day = b.dataset.day;
