@@ -75,6 +75,8 @@
   .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
   .nlink:hover{text-decoration:underline}
   .chip.zero{opacity:.45}
+  .qline{font-size:12.5px;line-height:1.45;color:#5C5357}
+  .yt{font-size:13px;line-height:1.45;font-weight:700;color:#00393A;border-left:3px solid #00FEFC;padding-left:8px}
   .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .viewsw{margin-left:auto;display:flex;gap:4px}
   .viewsw button{border:1px solid #D3F1F0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
@@ -134,7 +136,7 @@
     <span class="label">오늘의 흐름</span>
     <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
   </div>
-  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 찜하고, "자세히 보기"를 누르면 궁금증·추천 훅이 펼쳐져요.</div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 찜하고, "자세히 보기"를 누르면 가려운 곳·이어질 질문·추천 훅이 펼쳐져요.</div>
 
   <div id="topWrap">
     <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
@@ -222,9 +224,13 @@
       : `<div class="foot">${mk}${st[0] ? `<span class="st ${st[1]}">${st[0]}</span>` : ''}${i.notion ? `<a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 카드 ›</a>` : ''}</div>`;
     const tagCls = t => 't-' + String(t || '').split(' ')[0];
     const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
-    const one = !i.mind ? '' : press ? `<div class="mind">${esc(i.mind)}</div>` : `<div class="bubble">💭 ${esc(i.mind)}</div>`;
+    const one = press ? (i.mind ? `<div class="mind">${esc(i.mind)}</div>` : '') : [
+      i.mind ? `<div class="bubble">💭 ${esc(i.mind)}</div>` : '',
+      i.q ? `<div class="qline">❓ ${esc(i.q)}</div>` : '',
+      i.ytitle ? `<div class="yt">✏️ ${esc(i.ytitle)}</div>` : ''
+    ].join('');
     const mi = i.minds || {};
-    const rows = ['궁금증','가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
+    const rows = ['가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
     const deepHtml = press ? '' : [
       rows,
       (i.next && i.next.length) ? `<h4>이어질 질문</h4><ul>${i.next.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : '',
