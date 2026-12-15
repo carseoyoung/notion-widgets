@@ -36,7 +36,7 @@
   .sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
   .sec h3{margin:0;font-size:15px;font-weight:800}
   .sec small{font-size:12px;color:#9A9094}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
   .top{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
   div.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #D3F1F0;text-decoration:none;color:#2F2A2C;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
   div.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,160,163,.18);border-color:#00FEFC}
@@ -219,7 +219,7 @@
       sub = days.map(d => `<button class="chip${d === day ? ' on' : ''}" data-day="${d}">${d === todayKey ? '오늘 ' : ''}${dayName(d)}<b>${all.filter(i => i.added === d).length}</b></button>`).join('');
       list = all.filter(i => i.added === day && !(day === todayKey && tops.includes(i)));
       title = day === todayKey ? '🆕 금일 뉴스' : `📅 ${dayName(day)} 들어온 소식`;
-      note = `${all.filter(i => i.added === day).length}건 · 카드의 분홍 버튼으로 바로 영상화를 정해요`;
+      note = `${all.filter(i => i.added === day).length}건 · 카드의 하늘색 버튼으로 바로 영상화를 정해요`;
     } else if (tab === 'maker') {
       const cnt = {}; all.forEach(i => (i.makers || []).forEach(m => cnt[m] = (cnt[m] || 0) + 1));
       const gnames = [...GROUPS.map(g => g[0]), '해외 전용'];
