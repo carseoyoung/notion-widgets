@@ -38,17 +38,33 @@
   .sec small{font-size:12px;color:#9A9094}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
   .top{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  a.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #F3E6EC;text-decoration:none;color:#2F2A2C;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-  a.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,69,123,.16);border-color:#F7B6CB}
-  a.card.is-new{background:linear-gradient(180deg,#FFF7FA 0,#fff 60%)}
-  .top a.card{border:2px solid #F7B6CB;background:linear-gradient(160deg,#FFE9F1 0,#fff 70%);padding:14px 16px}
+  div.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #F3E6EC;text-decoration:none;color:#2F2A2C;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  div.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(224,69,123,.16);border-color:#F7B6CB}
+  div.card.is-new{background:linear-gradient(180deg,#FFF7FA 0,#fff 60%)}
+  .top div.card{border:2px solid #F7B6CB;background:linear-gradient(160deg,#FFE9F1 0,#fff 70%);padding:14px 16px}
   .top .tt{font-size:16px}
   .rank{position:absolute;top:-9px;left:12px;background:#E0457B;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
   .meta{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A7F84}
   .meta .date{margin-left:auto;color:#B0A6AA}
+  .tt a{color:inherit;text-decoration:none}.tt a:hover{color:#E0457B}
   .tt{font-size:14.5px;font-weight:700;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .angle{font-size:12.5px;line-height:1.4;color:#B8255A;background:#FFF0F5;border-radius:8px;padding:5px 8px}
   .mind{font-size:12px;line-height:1.4;color:#7A7074}
+  .tabs{display:flex;gap:4px;margin:16px 0 6px;border-bottom:2px solid #F3E6EC}
+  .tab{border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:#9A9094;padding:8px 14px;cursor:pointer;border-radius:10px 10px 0 0}
+  .tab.on{color:#E0457B;background:#FFF0F5}
+  .sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+  .sub .chip b{color:#E0457B;margin-left:3px}
+  .sub .chip.on b{color:#F7B6CB}
+  .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+  .mk{font-size:11px;color:#5C5357;background:#F4F1F2;border-radius:5px;padding:1px 6px}
+  .st{font-size:11.5px;border-radius:999px;padding:2px 8px;background:#F4F1F2;color:#8A7F84}
+  .st.idea{background:#FFF4D6;color:#A86A00}.st.shoot{background:#E2F6EA;color:#1E7A45}
+  .go{margin-left:auto;font-size:12px;font-weight:700;color:#fff;background:#E0457B;border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+  .go:hover{background:#B8255A}
+  .press{font-size:10.5px;font-weight:800;color:#fff;background:#5B7BE0;border-radius:5px;padding:1px 6px}
+  .card.is-press{background:linear-gradient(180deg,#F1F4FF 0,#fff 60%);border-color:#DCE3FA}
+  .daylabel{grid-column:1/-1;font-size:13px;font-weight:800;color:#5C5357;margin:6px 2px 0}
   details{margin-top:12px}
   summary{cursor:pointer;font-size:12.5px;color:#8A7F84;list-style:none}
   summary::-webkit-details-marker{display:none}
@@ -84,7 +100,13 @@
     <div class="grid top" id="top"></div>
   </div>
 
-  <div class="sec"><h3 id="secTitle">🆕 금일 뉴스</h3><small id="secSub"></small></div>
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="date">📅 날짜별</button>
+    <button class="tab" data-t="maker">🏭 제조사별</button>
+    <button class="tab" data-t="pick">🎬 영상화 후보</button>
+  </div>
+  <div class="sub" id="sub"></div>
+  <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small></div>
   <div class="grid" id="grid"></div>
 
   <details>
@@ -129,31 +151,74 @@
     $('track').style.setProperty('--dur', Math.max(40, list.length * 12) + 's');
   };
 
-  const card = (i, rank) => `
-    <a class="card${i.new ? ' is-new' : ''}" href="${safe(i.url)}" target="_blank" rel="noopener">
-      ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}
-      <div class="meta">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${esc(i.src)}<span class="date">${esc(i.date)}</span></div>
-      <div class="tt">${esc(i.title)}</div>
+  const ST = { '': ['아직 안 정함',''], idea: ['💡 아이디어로 보냄','idea'], shoot: ['🎬 영상화 결정','shoot'] };
+  const card = (i, rank) => {
+    const press = i.kind === 'press';
+    const st = ST[i.status || ''] || ST[''];
+    const head = `<div class="meta">${press ? '<span class="press">보도자료</span>' : ''}${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${esc(i.src)}<span class="date">${esc(i.date)}</span></div>`;
+    const title = i.url ? `<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
+    const mk = (i.makers || []).map(m => `<span class="mk">${esc(m)}</span>`).join('');
+    const foot = press
+      ? `<div class="foot">${mk}<span class="st">📧 메일로 받은 보도자료</span></div>`
+      : `<div class="foot">${mk}<span class="st ${st[1]}">${st[0]}</span>${i.notion ? `<a class="go" href="${safe(i.notion)}" target="_blank" rel="noopener">${i.status ? '노션에서 보기' : '🎬 영상화 결정하기'}</a>` : ''}</div>`;
+    return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}">
+      ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
+      <div class="tt">${title}</div>
       ${i.angle ? `<div class="angle">🎬 ${esc(i.angle)}</div>` : ''}
-      ${i.mind ? `<div class="mind">💭 ${esc(i.mind)}</div>` : ''}
-    </a>`;
-
-  let cur = '전체';
-  const render = () => {
-    const list = cur === '전체' ? items : items.filter(i => i.region === cur);
-    tick(list);
-    const tops = list.filter(i => i.top).sort((a, b) => a.top - b.top).slice(0, 3);
-    $('topWrap').style.display = tops.length ? '' : 'none';
-    $('top').innerHTML = tops.map((i, n) => card(i, n + 1)).join('');
-    const rest = list.filter(i => !tops.includes(i));
-    const fresh = rest.filter(i => i.new);
-    const show = fresh.length ? fresh : rest;
-    $('secTitle').textContent = fresh.length ? '🆕 금일 뉴스' : '📰 최근 뉴스';
-    $('secSub').textContent = fresh.length ? `오늘 아침 새로 들어온 소식 ${fresh.length + tops.filter(i => i.new).length}건` : '오늘 새 소식이 아직 없어서 최근 소식을 보여 드려요';
-    $('grid').innerHTML = show.map(i => card(i)).join('') || '<span class="empty">소식이 없어요</span>';
-    $('chips').innerHTML = REGIONS.map(r => `<button class="chip${r === cur ? ' on' : ''}" data-r="${r}">${r}</button>`).join('');
+      ${i.mind ? `<div class="mind">${press ? '📝' : '💭'} ${esc(i.mind)}</div>` : ''}
+      ${foot}
+    </div>`;
   };
-  $('chips').addEventListener('click', e => { const r = e.target.dataset && e.target.dataset.r; if (r) { cur = r; render(); } });
+  const dayName = d => { const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth()+1}/${t.getUTCDate()}(${'일월화수목금토'[t.getUTCDay()]})`; };
+  const todayKey = (() => { const k = up && !isNaN(up) ? kst(up) : kst(new Date()); return k.toISOString().slice(0,10); })();
+
+  let cur = '전체', tab = 'date', day = null, maker = null;
+  const inRegion = list => cur === '전체' ? list : list.filter(i => i.region === cur);
+  const render = () => {
+    const all = inRegion(items);
+    const news = all.filter(i => i.kind !== 'press');
+    tick(news.filter(i => i.new).length ? news.filter(i => i.new) : news);
+    const tops = news.filter(i => i.top).sort((a, b) => a.top - b.top).slice(0, 3);
+    $('topWrap').style.display = tops.length && tab === 'date' && (!day || day === todayKey) ? '' : 'none';
+    $('top').innerHTML = tops.map((i, n) => card(i, n + 1)).join('');
+    let sub = '', list = [], title = '', note = '';
+    if (tab === 'date') {
+      const days = [...new Set(all.map(i => i.added))].sort().reverse();
+      if (!day || !days.includes(day)) day = days[0];
+      sub = days.map(d => `<button class="chip${d === day ? ' on' : ''}" data-day="${d}">${d === todayKey ? '오늘 ' : ''}${dayName(d)}<b>${all.filter(i => i.added === d).length}</b></button>`).join('');
+      list = all.filter(i => i.added === day && !(day === todayKey && tops.includes(i)));
+      title = day === todayKey ? '🆕 금일 뉴스' : `📅 ${dayName(day)} 들어온 소식`;
+      note = `${all.filter(i => i.added === day).length}건 · 카드의 분홍 버튼으로 바로 영상화를 정해요`;
+    } else if (tab === 'maker') {
+      const cnt = {}; all.forEach(i => (i.makers || []).forEach(m => cnt[m] = (cnt[m] || 0) + 1));
+      const ms = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'ko'));
+      if (!maker || !ms.includes(maker)) maker = ms[0];
+      sub = ms.map(m => `<button class="chip${m === maker ? ' on' : ''}" data-mk="${esc(m)}">${esc(m)}<b>${cnt[m]}</b></button>`).join('');
+      list = all.filter(i => (i.makers || []).includes(maker)).sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date));
+      title = `🏭 ${maker || ''} 팔로업`;
+      note = '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요';
+    } else {
+      list = all.filter(i => i.status);
+      title = '🎬 영상화 후보';
+      note = list.length ? `${list.length}건 · 노션에서 결정한 소식이 모여요` : '아직 결정한 소식이 없어요';
+    }
+    $('sub').innerHTML = sub; $('sub').style.display = sub ? '' : 'none';
+    $('secTitle').textContent = title; $('secSub').textContent = note;
+    let html = '', last = '';
+    list.forEach(i => { if (tab !== 'date' && i.added !== last) { html += `<div class="daylabel">${dayName(i.added)}</div>`; last = i.added; } html += card(i); });
+    $('grid').innerHTML = html || '<span class="empty">소식이 없어요</span>';
+    $('chips').innerHTML = REGIONS.map(r => `<button class="chip${r === cur ? ' on' : ''}" data-r="${r}">${r}</button>`).join('');
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+  };
+  document.body.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.r) cur = b.dataset.r;
+    else if (b.dataset.t) tab = b.dataset.t;
+    else if (b.dataset.day) day = b.dataset.day;
+    else if (b.dataset.mk) maker = b.dataset.mk;
+    else return;
+    render();
+  });
   render();
 })();
 </script>
