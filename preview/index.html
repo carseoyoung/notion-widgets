@@ -78,7 +78,8 @@
   .cmt{font-size:11.5px;color:#00696C;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap}
   .cmt:hover{background:#D9FFFE}
   .qline{font-size:12.5px;line-height:1.45;color:#5C5357}
-  .yt{font-size:13px;line-height:1.45;font-weight:700;color:#00393A;border-left:3px solid #00FEFC;padding-left:8px}
+  .yt{font-weight:700;color:#00393A}
+  .tag.t-예상{background:#D9FFFE;color:#00696C}
   .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .viewsw{margin-left:auto;display:flex;gap:4px}
   .viewsw button{border:1px solid #D3F1F0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
@@ -138,7 +139,7 @@
     <span class="label">오늘의 흐름</span>
     <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
   </div>
-  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 별표 치고, "자세히 보기"를 누르면 가려운 곳·이어질 질문·추천 훅이 펼쳐져요.</div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 별표 치고, "자세히 보기"를 누르면 가려운 곳·도움 정보·예상 제목이 펼쳐져요.</div>
 
   <div id="topWrap">
     <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
@@ -226,17 +227,11 @@
     const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
     const one = press ? (i.mind ? `<div class="mind">${esc(i.mind)}</div>` : '') : [
       i.mind ? `<div class="bubble">💭 ${esc(i.mind)}</div>` : '',
-      i.q ? `<div class="qline">❓ ${esc(i.q)}</div>` : '',
-      i.ytitle ? `<div class="yt">✏️ ${esc(i.ytitle)}</div>` : ''
+      i.q ? `<div class="qline">❓ ${esc(i.q)}</div>` : ''
     ].join('');
     const mi = i.minds || {};
     const rows = ['가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
-    const deepHtml = press ? '' : [
-      rows,
-      (i.next && i.next.length) ? `<h4>이어질 질문</h4><ul>${i.next.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : '',
-      i.hook ? `<h4>추천 훅</h4><div class="hook">"${esc(i.hook)}"</div>` : '',
-      i.angle ? `<h4>영상 각도</h4><div>${esc(i.angle)}</div>` : ''
-    ].join('');
+    const deepHtml = press ? '' : rows + (i.ytitle ? `<div class="row"><span class="tag t-예상">예상 제목</span><span class="yt">${esc(i.ytitle)}</span></div>` : '');
     return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}${on ? ' starred' : ''}">
       ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
       <div class="tt">${title}</div>
