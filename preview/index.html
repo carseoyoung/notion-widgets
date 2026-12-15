@@ -139,7 +139,7 @@
     <span class="label">오늘의 흐름</span>
     <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
   </div>
-  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 별표 치고, "자세히 보기"를 누르면 가려운 곳·도움 정보·예상 제목이 펼쳐져요.</div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 별표 치고, "자세히 보기"를 누르면 예상 제목·가려운 곳·도움 정보가 펼쳐져요.</div>
 
   <div id="topWrap">
     <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
@@ -231,7 +231,7 @@
     ].join('');
     const mi = i.minds || {};
     const rows = ['가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
-    const deepHtml = press ? '' : rows + (i.ytitle ? `<div class="row"><span class="tag t-예상">예상 제목</span><span class="yt">${esc(i.ytitle)}</span></div>` : '');
+    const deepHtml = press ? '' : (i.ytitle ? `<div class="row"><span class="tag t-예상">예상 제목</span><span class="yt">${esc(i.ytitle)}</span></div>` : '') + rows;
     return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}${on ? ' starred' : ''}">
       ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
       <div class="tt">${title}</div>

@@ -1,110 +1,766 @@
 {
- "updated": "2026-12-15T22:40:00+09:00",
+ "updated": "2026-12-15T07:12:41+09:00",
  "items": [
-  {
-   "title": "현대차, 체코 노쇼비체 공장에 8억 2천만 유로 투자 · 차세대 전기차 생산",
-   "region": "유럽",
-   "src": "electrive",
-   "date": "12/14",
-   "url": "https://www.electrive.com/2026/12/14/hyundai-to-invest-e820-million-in-czech-plant/"
-  },
-  {
-   "title": "인피니티 Q50S 부활, 후륜구동·트윈터보 V6에 수동변속기까지",
-   "region": "미국",
-   "src": "Carscoops",
-   "date": "12/14",
-   "url": "https://www.carscoops.com/2343913/infiniti-q50s-manual-transmission-sports-sedan/"
-  },
-  {
-   "title": "중국발 PHEV 문제투성이, 고장 빈도 가솔린차보다 112% 잦아",
-   "region": "국내",
-   "src": "오토헤럴드",
-   "date": "12/14",
-   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62507"
-  },
-  {
-   "title": "닛산 신형 스카이라인 공개, 트윈터보 V6에 수동변속기 옵션",
-   "region": "일본",
-   "src": "Carscoops",
-   "date": "12/14",
-   "url": "https://www.carscoops.com/2344696/2027-nissan-skyline/"
-  },
-  {
-   "title": "테슬라, 중국을 FSD 구독 지역에 추가",
-   "region": "중국",
-   "src": "CnEVPost",
-   "date": "12/14",
-   "url": "https://cnevpost.com/2026/12/14/tesla-site-adds-china-fsd-subscription-regions/"
-  },
   {
    "title": "테슬라, 독일 그륀하이데 공장서 사이버캡 생산 준비",
    "region": "유럽",
    "src": "electrive",
    "date": "12/14",
-   "url": "https://www.electrive.com/2026/12/14/tesla-prepares-for-cybercab-production-in-grunheide/"
+   "url": "https://www.electrive.com/2026/12/14/tesla-prepares-for-cybercab-production-in-grunheide/",
+   "angle": "로보택시 경쟁 지도: 테슬라·리비안·현대차",
+   "mind": "핸들 없는 로보택시, 유럽에선 언제 달려?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a818683c7d94954c63b88",
+   "makers": [
+    "테슬라"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "핸들 없는 로보택시, 유럽에선 언제 달릴까?",
+    "가려운 곳": "결국 한국은 또 맨 마지막 아니야?",
+    "도움 정보": "테슬라·리비안·현대차 로보택시 현황 정리"
+   },
+   "next": [
+    "한국 법으로 운전석 없는 차가 다닐 수 있나?"
+   ],
+   "hook": "테슬라가 핸들 없는 차를 독일에서 만든대요",
+   "ytitle": "핸들 없는 테슬라, 진짜 만든다! 사이버캡 한국엔 언제?",
+   "q": "사이버캡 가격은 얼마쯤일까?"
   },
   {
    "title": "렉서스 뉴 RZ 500e 출시, 8,240만 원 럭셔리 전기 SUV",
    "region": "국내",
    "src": "모터그래프",
    "date": "12/14",
-   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45141"
+   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45141",
+   "angle": "같은 가격대 수입 전기 SUV와 비교 시승",
+   "mind": "8천만 원대 전기 SUV, 렉서스가 제값을 할까?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81a7bcbbe3b57521e448",
+   "top": 3,
+   "makers": [
+    "렉서스"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "8천만 원대 전기 SUV, 렉서스가 제값을 할까?",
+    "가려운 곳": "같은 돈이면 다른 수입 전기 SUV가 낫지 않나?",
+    "도움 정보": "경쟁 모델과 가격·주행거리 한눈에 비교"
+   },
+   "next": [
+    "렉서스 감성, 전기차에서도 살아 있을까?"
+   ],
+   "hook": "8,240만 원 렉서스 전기 SUV, 돈값 할까?",
+   "ytitle": "8,240만 원 렉서스 전기 SUV, 이 돈이면 이거 삽니다",
+   "q": "겨울 주행거리는 얼마나 줄까?"
   },
   {
    "title": "스바루 WRX 10대 한정판, 장인 6명이 엔진을 손으로 조립",
    "region": "일본",
    "src": "Carscoops",
    "date": "12/14",
-   "url": "https://www.carscoops.com/2344829/subaru-hand-built-engine-collector/"
+   "url": "https://www.carscoops.com/2344829/subaru-hand-built-engine-collector/",
+   "angle": "수제 엔진 한정판, 수집가들이 열광하는 이유",
+   "mind": "손으로 만든 엔진은 뭐가 다를까?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81b4b54edd07b4e4b552",
+   "makers": [
+    "스바루"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "손으로 만든 엔진은 뭐가 다를까?",
+    "가려운 곳": "한정판은 결국 부자들 이야기 아니야?",
+    "도움 정보": "수제 엔진 한정판이 비싸게 팔리는 이유"
+   },
+   "next": [
+    "수제 엔진은 정비가 더 어렵지 않을까?"
+   ],
+   "hook": "장인 6명이 손으로 만든 엔진, 딱 10대",
+   "ytitle": "장인 6명이 손으로 만든 엔진, 단 10대만 판다고?",
+   "q": "한국에도 이런 한정판이 들어올까?"
   },
   {
    "title": "전기 BMW M3, 2027 CES에서 데뷔",
    "region": "유럽",
    "src": "Carscoops",
    "date": "12/14",
-   "url": "https://www.carscoops.com/2345660/2028-bmw-m3-electric-debut-ces/"
+   "url": "https://www.carscoops.com/2345660/2028-bmw-m3-electric-debut-ces/",
+   "angle": "전기 M3에 기대하는 것과 걱정되는 것",
+   "mind": "엔진 소리 없는 M3도 M3라고 할 수 있을까?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81b7b232d44134a1ed72",
+   "makers": [
+    "BMW"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "엔진 소리 없는 M3도 M3라고 할 수 있을까?",
+    "가려운 곳": "내연기관 M3는 이제 끝나는 거야?",
+    "도움 정보": "전기 M3 공개 일정과 지금까지 알려진 정보"
+   },
+   "next": [
+    "현행 M3 중고값은 오를까?"
+   ],
+   "hook": "엔진 없는 M3, 팬들은 받아들일까?",
+   "ytitle": "엔진 없는 M3가 온다… 팬들은 받아들일까?",
+   "q": "가상 엔진 소리는 넣어 줄까?"
   },
   {
    "title": "닛산, 미국 전기차 공장을 V6 SUV·트럭 생산 거점으로 전환",
    "region": "미국",
    "src": "electrive",
    "date": "12/14",
-   "url": "https://www.electrive.com/2026/12/14/nissan-converts-former-us-ev-plant-into-hub-for-v6-suvs-and-trucks/"
+   "url": "https://www.electrive.com/2026/12/14/nissan-converts-former-us-ev-plant-into-hub-for-v6-suvs-and-trucks/",
+   "angle": "미국 완성차들의 전기차 속도 조절, 뭐가 달라졌나",
+   "mind": "전기차 시대라더니 다시 V6로 돌아가는 거야?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81c1b308d7a41b9b0aac",
+   "makers": [
+    "닛산"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "전기차 시대라더니 다시 V6로 돌아가는 거야?",
+    "가려운 곳": "지금 전기차 사면 손해 보는 거 아닐까?",
+    "도움 정보": "미국 완성차들의 전기차 속도 조절 흐름"
+   },
+   "next": [
+    "하이브리드가 당분간 정답일까?"
+   ],
+   "hook": "전기차 공장을 V6 공장으로 바꾼 닛산",
+   "ytitle": "전기차 공장을 V6 공장으로? 지금 전기차 사면 손해일까",
+   "q": "한국 브랜드도 전기차 속도를 늦출까?"
   },
   {
    "title": "헝다자동차, 시총 99% 증발 끝에 홍콩 증시 상장폐지",
    "region": "중국",
    "src": "CnEVPost",
    "date": "12/14",
-   "url": "https://cnevpost.com/2026/12/14/evergrande-auto-officially-delists-from-hkex/"
+   "url": "https://cnevpost.com/2026/12/14/evergrande-auto-officially-delists-from-hkex/",
+   "angle": "중국 전기차 구조조정, 살아남는 브랜드와 사라지는 브랜드",
+   "mind": "중국 전기차 회사들, 다 잘나가는 거 아니었어?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81e2988ffba3c478d26a",
+   "makers": [
+    "헝다"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "중국 전기차 회사들, 다 잘나가는 거 아니었어?",
+    "가려운 곳": "국내에 들어온 중국차, 회사가 망하면 AS는?",
+    "도움 정보": "중국 전기차 업계 구조조정 현황"
+   },
+   "next": [
+    "BYD는 괜찮을까?"
+   ],
+   "hook": "시총 99% 증발, 중국 전기차 회사의 몰락",
+   "ytitle": "시총 99% 증발… 중국 전기차 회사가 무너지는 진짜 이유",
+   "q": "살아남을 중국 브랜드는 어디일까?"
   },
   {
    "title": "중국, 2027년부터 자동차 소비세를 판매 단계에서 걷는다",
    "region": "중국",
    "src": "CnEVPost",
    "date": "12/14",
-   "url": "https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/"
+   "url": "https://cnevpost.com/2026/12/14/china-reforms-car-consumption-tax-collection/",
+   "angle": "중국 내수 부양책이 수출 가격에 미칠 영향",
+   "mind": "세금 걷는 방식이 바뀌면 차값도 달라질까?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81f0a598d17f83f2a830",
+   "makers": [],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "세금 걷는 방식이 바뀌면 차값도 달라질까?",
+    "가려운 곳": "중국차 수출 가격이 더 싸지는 거 아냐?",
+    "도움 정보": "중국 소비세 개편 핵심 3줄 정리"
+   },
+   "next": [
+    "중국 내수 판매는 늘어날까?"
+   ],
+   "hook": "중국이 자동차 세금 걷는 방식을 바꿔요",
+   "ytitle": "중국이 세금 방식을 바꾼다, 한국 들어오는 중국차 더 싸질까?",
+   "q": "한국에 들어오는 중국차 가격에도 영향이 있을까?"
+  },
+  {
+   "title": "현대차, 체코 노쇼비체 공장에 8억 2천만 유로 투자 · 차세대 전기차 생산",
+   "region": "유럽",
+   "src": "electrive",
+   "date": "12/14",
+   "url": "https://www.electrive.com/2026/12/14/hyundai-to-invest-e820-million-in-czech-plant/",
+   "angle": "현대차 유럽 공장 전략 한눈에 보기",
+   "mind": "현대차가 유럽에서 전기차를 얼마나 키우려는 거지?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a8109afb2d4da2bb6ac24",
+   "makers": [
+    "현대"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "현대차가 유럽에서 전기차를 얼마나 키우려는 거지?",
+    "가려운 곳": "한국 공장 일감이 줄어드는 건 아닐까?",
+    "도움 정보": "현대차 유럽 생산 거점 한눈에 보기"
+   },
+   "next": [
+    "유럽 전기차 시장에서 현대차 순위는?"
+   ],
+   "hook": "현대차가 체코에 1조 넘게 쏟는 이유",
+   "ytitle": "현대차가 체코에 1조 원을 쏟는 이유",
+   "q": "체코에서 만들 차는 어떤 모델일까?"
+  },
+  {
+   "title": "인피니티 Q50S 부활, 후륜구동·트윈터보 V6에 수동변속기까지",
+   "region": "미국",
+   "src": "Carscoops",
+   "date": "12/14",
+   "url": "https://www.carscoops.com/2343913/infiniti-q50s-manual-transmission-sports-sedan/",
+   "angle": "사라지던 수동 스포츠 세단이 돌아오는 이유",
+   "mind": "요즘 세상에 수동 후륜 세단이 다시 나온다고?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a81149ae3da28c813bd4f",
+   "makers": [
+    "인피니티"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "요즘 세상에 수동 후륜 세단이 다시 나온다고?",
+    "가려운 곳": "수동 차는 한국에선 사고 싶어도 못 사잖아",
+    "도움 정보": "수동 스포츠 세단이 돌아오는 이유"
+   },
+   "next": [
+    "수동 차 중고값은 오를까?"
+   ],
+   "hook": "수동에 후륜, 트윈터보 V6까지 돌아왔어요",
+   "ytitle": "수동·후륜·트윈터보 V6! 이런 세단이 다시 나온다고?",
+   "q": "한국 출시 가능성은 있을까?"
+  },
+  {
+   "title": "중국발 PHEV 문제투성이, 고장 빈도 가솔린차보다 112% 잦아",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/14",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62507",
+   "angle": "PHEV 살 때 꼭 따져 볼 내구성 체크리스트",
+   "mind": "싸고 연비 좋다는 중국 PHEV, 사도 고장 걱정 없을까?",
+   "type": "가려운 곳",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a811f8c9cf0e3446879bc",
+   "top": 2,
+   "makers": [],
+   "kind": "news",
+   "tag": "가려운 곳",
+   "minds": {
+    "궁금증": "싸고 연비 좋은 중국 PHEV, 고장은 괜찮을까?",
+    "가려운 곳": "샀다가 수리비 폭탄 맞을까 봐 걱정돼",
+    "도움 정보": "PHEV 살 때 꼭 확인할 보증·내구성 체크리스트"
+   },
+   "next": [
+    "보증 기간이 길면 좀 안심해도 될까?"
+   ],
+   "hook": "싸다고 덥석 샀다가… 고장 112% 더 잦대요",
+   "ytitle": "싸다고 샀다간 후회? 중국 PHEV 고장 112% 많은 이유",
+   "q": "국산·일본 PHEV는 고장률이 어떨까?"
+  },
+  {
+   "title": "닛산 신형 스카이라인 공개, 트윈터보 V6에 수동변속기 옵션",
+   "region": "일본",
+   "src": "Carscoops",
+   "date": "12/14",
+   "url": "https://www.carscoops.com/2344696/2027-nissan-skyline/",
+   "angle": "스카이라인 신형으로 본 일본 스포츠 세단의 고집",
+   "mind": "스카이라인이 아직도 수동으로 나온다고?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a8128b043fee5520f841b",
+   "makers": [
+    "닛산"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "스카이라인이 아직도 수동으로 나온다고?",
+    "가려운 곳": "GT-R 감성은 남아 있을까?",
+    "도움 정보": "신형 스카이라인 핵심 사양 정리"
+   },
+   "next": [
+    "가격은 얼마쯤일까?"
+   ],
+   "hook": "신형 스카이라인, 수동이 살아 있어요",
+   "ytitle": "2026년에 수동 스카이라인? 닛산의 마지막 고집",
+   "q": "한국에 인피니티로 들어올까?"
+  },
+  {
+   "title": "테슬라, 중국을 FSD 구독 지역에 추가",
+   "region": "중국",
+   "src": "CnEVPost",
+   "date": "12/14",
+   "url": "https://cnevpost.com/2026/12/14/tesla-site-adds-china-fsd-subscription-regions/",
+   "angle": "나라별 FSD 현황과 한국 도입 가능성",
+   "mind": "중국은 되는데 한국 FSD는 언제?",
+   "type": "궁금증",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a8133a3acd5612eb23be4",
+   "makers": [
+    "테슬라"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "중국은 되는데 한국 FSD는 언제?",
+    "가려운 곳": "돈 내고 산 FSD, 한국에선 반쪽이잖아",
+    "도움 정보": "나라별 FSD 지원 현황 정리"
+   },
+   "next": [
+    "구독료는 얼마일까?"
+   ],
+   "hook": "중국도 되는 FSD, 한국은 왜 안 될까",
+   "ytitle": "중국도 되는 FSD, 한국만 안 되는 진짜 이유",
+   "q": "한국에서 FSD가 막힌 진짜 이유는?"
   },
   {
    "title": "5년 뒤에도 몸값 잘 지키는 토요타 5종",
    "region": "미국",
    "src": "Carscoops",
    "date": "12/13",
-   "url": "https://www.carscoops.com/2340245/toyotas-maintain-5-year-value-best/"
+   "url": "https://www.carscoops.com/2340245/toyotas-maintain-5-year-value-best/",
+   "angle": "국내 중고 시세로 본 '감가 적은 차' 순위",
+   "mind": "되팔 때 손해 덜 보는 차는 뭘까?",
+   "type": "도움 정보",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a815d84e5f00e1ff5385c",
+   "makers": [
+    "토요타"
+   ],
+   "kind": "news",
+   "tag": "도움 정보",
+   "minds": {
+    "궁금증": "되팔 때 손해 덜 보는 차는 뭘까?",
+    "가려운 곳": "차 바꿀 때마다 감가 때문에 속상해",
+    "도움 정보": "국내 중고 시세로 본 감가 적은 차"
+   },
+   "next": [
+    "하이브리드가 감가에 유리할까?"
+   ],
+   "hook": "5년 타도 값이 안 떨어지는 차가 있대요",
+   "ytitle": "5년 타도 값이 안 떨어지는 차, 따로 있습니다",
+   "q": "국산차 중엔 어떤 차가 감가가 적을까?"
   },
   {
    "title": "현대차·기아 '셔클', 서울 상암 레벨4 자율주행택시 호출·관제 맡는다 (12/15부터)",
    "region": "국내",
    "src": "글로벌모터즈",
    "date": "12/13",
-   "url": "https://www.gpkorea.com/news/articleView.html?idxno=149581"
+   "url": "https://www.gpkorea.com/news/articleView.html?idxno=149581",
+   "angle": "상암 자율주행택시 직접 호출해서 타 보는 체험기",
+   "mind": "운전석 빈 택시, 진짜 타도 괜찮을까? 어떻게 부르지?",
+   "type": "도움 정보",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a8178bff5f0130aeafb37",
+   "top": 1,
+   "makers": [
+    "현대",
+    "기아"
+   ],
+   "kind": "news",
+   "tag": "도움 정보",
+   "minds": {
+    "궁금증": "운전석 빈 택시, 진짜 타도 안전할까?",
+    "가려운 곳": "어디서 어떻게 불러야 하는지 몰라 막막해",
+    "도움 정보": "상암에서 셔클 앱으로 호출하는 방법과 운행 구역"
+   },
+   "next": [
+    "비 오거나 눈 오는 날에도 달릴까?"
+   ],
+   "hook": "운전석이 텅 빈 택시, 제가 직접 불러 봤어요",
+   "ytitle": "운전석이 텅 빈 택시를 직접 불러 봤습니다 | 상암 자율주행택시 탑승기",
+   "q": "요금은 일반 택시보다 쌀까?"
   },
   {
    "title": "TRD, 1세대 토요타 86 기반 50주년 기념 콘셉트 준비",
    "region": "일본",
    "src": "Carscoops",
    "date": "12/13",
-   "url": "https://www.carscoops.com/2343128/trd-50th-anniversary-toyota-86-concept/"
+   "url": "https://www.carscoops.com/2343128/trd-50th-anniversary-toyota-86-concept/",
+   "angle": "토요타가 옛 명차를 계속 소환하는 이유",
+   "mind": "그 86이 다시 나온다면 살까?",
+   "type": "단신",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "https://www.notion.so/436ccf735c3a8198be67f22d4e5a3f29",
+   "makers": [
+    "토요타"
+   ],
+   "kind": "news",
+   "tag": "궁금증",
+   "minds": {
+    "궁금증": "그 86이 다시 나온다면 살까?",
+    "가려운 곳": "옛날 감성 차는 비싸기만 하잖아",
+    "도움 정보": "토요타가 옛 명차를 소환하는 이유"
+   },
+   "next": [
+    "한국에 들어올 가능성은?"
+   ],
+   "hook": "이니셜 D 그 차, 50주년에 돌아올까?",
+   "ytitle": "이니셜 D 그 차가 돌아온다? 토요타 86 50주년",
+   "q": "양산까지 이어질까?"
+  },
+  {
+   "title": "유럽 완성차 공장 다수, 가동률 저조",
+   "region": "유럽",
+   "src": "시나 재경",
+   "date": "12/13",
+   "url": "https://finance.sina.com.cn/jjxw/2026-12-13/doc-inkcyipk4645362.shtml",
+   "angle": "유럽 공장 위기가 국내 수입차 가격·할인에 미칠 영향",
+   "mind": "유럽차 회사들 진짜 위기야? 가격 내려가나?",
+   "type": "궁금증",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a8100afcdd36e190db8fa",
+   "makers": [],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "메르세데스-AMG CLE 646, 뉘르부르크링 7분 14초로 BMW M4 CSL 기록 경신",
+   "region": "유럽",
+   "src": "시나 재경",
+   "date": "12/13",
+   "url": "http://finance.sina.com.cn/tech/digi/2026-12-13/doc-inkcxsrp2426955.shtml",
+   "angle": "AMG vs M 라이벌 구도, 뉘르 랩타임 숫자로 비교하기",
+   "mind": "270kg 더 무거운데 어떻게 더 빨라?",
+   "type": "단신",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a810d9cced89cc0f9a20c",
+   "makers": [
+    "BMW",
+    "벤츠"
+   ],
+   "kind": "news"
+  },
+  {
+   "title": "제네시스는 왜 르망에 도전하나 · 자동차 회사가 레이스에 돈 쓰는 이유",
+   "region": "국내",
+   "src": "글로벌모터즈",
+   "date": "12/13",
+   "url": "https://www.gpkorea.com/news/articleView.html?idxno=149567",
+   "angle": "기자 출신 시선으로 푸는 '모터스포츠 투자가 양산차에 남기는 것'",
+   "mind": "레이스 나가면 내 차가 뭐가 좋아지는데?",
+   "type": "궁금증",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a8123bbcfc1e0f0f2b383",
+   "makers": [
+    "제네시스"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "벤츠 G바겐, 중국서 1년 새 최대 80만 위안 하락 · '차 재테크' 끝났나",
+   "region": "중국",
+   "src": "시나 재경",
+   "date": "12/13",
+   "url": "http://finance.sina.com.cn/wm/2026-12-13/doc-inkcxsrv3874220.shtml",
+   "angle": "중국 G바겐 폭락으로 보는 '감가 안 되는 차' 신화 점검",
+   "mind": "G바겐은 안 떨어진다더니? 한국 중고 시세는?",
+   "type": "가려운 곳",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a8150951af685a1dc5790",
+   "makers": [
+    "벤츠"
+   ],
+   "kind": "news",
+   "tag": "가려운 곳"
+  },
+  {
+   "title": "현대 넥쏘, 수소 다 쓰고도 더 달려 1,469km 세계 기록",
+   "region": "국내",
+   "src": "글로벌모터즈",
+   "date": "12/13",
+   "url": "https://www.gpkorea.com/news/articleView.html?idxno=149580",
+   "angle": "넥쏘 실주행 연비 직접 재 보고 기록 비결 따라 해 보기",
+   "mind": "수소차 진짜 그만큼 가? 충전소는 어쩌고?",
+   "type": "궁금증",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a817f8432dd7731cdc266",
+   "makers": [
+    "현대"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "사륜구동 SUV면 눈길도 안전할까 · 운전자들이 놓치는 제동거리",
+   "region": "국내",
+   "src": "글로벌모터즈",
+   "date": "12/12",
+   "url": "https://www.gpkorea.com/news/articleView.html?idxno=149569",
+   "angle": "4륜 vs 2륜, 윈터타이어 유무별 눈길 제동 비교 겨울 안전 꿀팁",
+   "mind": "4륜이면 겨울에 그냥 믿고 타도 되는 거 아냐?",
+   "type": "도움 정보",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a814a8fbceb5f3e5189ba",
+   "makers": [],
+   "kind": "news",
+   "tag": "도움 정보"
+  },
+  {
+   "title": "토요타 미드십 스포츠 'MR2' 부활 움직임? · GR야리스 M 콘셉트",
+   "region": "일본",
+   "src": "레스폰스",
+   "date": "12/12",
+   "url": "https://response.jp/article/2026/12/12/420127.html",
+   "angle": "MR2 부활설 정리와 국내 출시 가능성 예측",
+   "mind": "MR2 진짜 나오면 한국에도 팔까?",
+   "type": "궁금증",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a8143a435c84845acb6fe",
+   "makers": [
+    "토요타"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "컨슈머리포트 '가장 믿을 만한 차', 가장 믿을 만한 브랜드 차가 아니다",
+   "region": "미국",
+   "src": "Carscoops",
+   "date": "12/12",
+   "url": "https://www.carscoops.com/2337709/consumer-reports-most-reliable-car-vs-brand-subaru-toyota/",
+   "angle": "브랜드 신뢰도 vs 차종 신뢰도, 차 고를 때 진짜 봐야 할 것",
+   "mind": "브랜드만 보고 사면 안 된다는 거야?",
+   "type": "도움 정보",
+   "added": "2026-12-14",
+   "new": false,
+   "notion": "https://www.notion.so/435ccf735c3a81069421f9c22cb2c8d7",
+   "makers": [],
+   "kind": "news",
+   "tag": "도움 정보"
+  },
+  {
+   "title": "제네시스, 5년 만에 부분변경 '더 뉴 G90' 디자인 공개",
+   "region": "국내",
+   "src": "모터그래프",
+   "date": "12/11",
+   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45130",
+   "angle": "구형 vs 신형 G90 디자인 비교 + 'S클래스 대항마' 체크리스트",
+   "mind": "5년 만에 바뀐 플래그십, 벤츠 S클래스랑 붙어도 될 만큼 좋아졌을까?",
+   "type": "궁금증",
+   "added": "2026-12-12",
+   "new": false,
+   "notion": "https://www.notion.so/433ccf735c3a814aa000f4a8a95eef2d",
+   "makers": [
+    "제네시스"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "지리-르노 협력 확대, 르노코리아가 국내 지리차 공식 판매",
+   "region": "중국",
+   "src": "CnEVPost",
+   "date": "12/11",
+   "url": "https://cnevpost.com/2026/12/11/geely-renault-expand-cooperation-brazil-korea-argentina/",
+   "angle": "지리 국내 진출 시나리오와 BYD·지커와의 경쟁 구도",
+   "mind": "르노 매장에서 중국 지리차를 판다고? 가격은 얼마나 싸게 나올까",
+   "type": "궁금증",
+   "added": "2026-12-12",
+   "new": false,
+   "notion": "https://www.notion.so/433ccf735c3a81c9a8f3e27ed164e88c",
+   "makers": [
+    "지리",
+    "르노코리아"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "미 하원, 중국산 자동차 판매 2042년까지 금지 법안 통과",
+   "region": "미국",
+   "src": "Carscoops",
+   "date": "12/11",
+   "url": "https://www.carscoops.com/2343420/us-house-approves-chinese-car-ban-through-2042/",
+   "angle": "미국·유럽·한국의 중국차 대응 비교 (상원 통과 전이라는 점 명시)",
+   "mind": "미국은 중국차를 아예 막는데, 한국은 BYD가 들어와도 괜찮은 걸까?",
+   "type": "궁금증",
+   "added": "2026-12-12",
+   "new": false,
+   "notion": "https://www.notion.so/433ccf735c3a81c1904addbd26341006",
+   "makers": [],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "현대 '더 뉴 싼타페' 디자인 최초 공개",
+   "region": "국내",
+   "src": "모터그래프",
+   "date": "12/10",
+   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45122",
+   "angle": "부분변경 전후 비교와 '지금 계약 vs 신형 대기' 판단 가이드",
+   "mind": "호불호 갈렸던 뒷모습, 이번엔 고쳤을까? 지금 사야 하나 기다려야 하나",
+   "type": "궁금증",
+   "added": "2026-12-12",
+   "new": false,
+   "notion": "https://www.notion.so/433ccf735c3a813890b6d6699fea4d24",
+   "makers": [
+    "현대"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "EU 회원국, 내연기관 퇴출 완화 결정 연기",
+   "region": "유럽",
+   "src": "electrive",
+   "date": "12/10",
+   "url": "https://www.electrive.com/2026/12/10/eu-states-postpone-decision-on-relaxing-combustion-engine-phase-out/",
+   "angle": "내연기관 퇴출 규제 현황 3분 정리와 차 구매 타이밍 조언",
+   "mind": "2035년 내연기관 금지, 결국 바뀌는 거야 마는 거야? 지금 차 사도 되나",
+   "type": "가려운 곳",
+   "added": "2026-12-12",
+   "new": false,
+   "notion": "https://www.notion.so/433ccf735c3a81f784d0c4b133574fec",
+   "makers": [],
+   "kind": "news",
+   "tag": "가려운 곳"
+  },
+  {
+   "title": "사고차 중고 구매 고민, 조언 부탁드립니다",
+   "region": "국내",
+   "src": "보배드림 베스트",
+   "date": "12/09",
+   "url": "https://m.bobaedream.co.kr/board/bbs_view/best/1053843/2/2",
+   "angle": "단순 교환과 골격 사고 구분법, 사도 되는 사고차와 피해야 할 사고차",
+   "mind": "사고차 싸게 사도 괜찮은 거야?",
+   "type": "도움 정보",
+   "added": "2026-12-10",
+   "new": false,
+   "notion": "https://www.notion.so/2e22942f70af476185497e6f52c194bb",
+   "makers": [],
+   "kind": "news",
+   "tag": "도움 정보"
+  },
+  {
+   "title": "고속도로 1차로로 계속 달리면 이런 사고 납니다 (블랙박스)",
+   "region": "국내",
+   "src": "보배드림 베스트",
+   "date": "12/09",
+   "url": "https://m.bobaedream.co.kr/board/bbs_view/best/1053846/2/1",
+   "angle": "고속도로 지정차로·추월차로 규칙을 실제 블박 장면으로 1분 정리",
+   "mind": "1차로 계속 타면 안 되는 거야? 지정차로 규칙 헷갈려",
+   "type": "가려운 곳",
+   "added": "2026-12-10",
+   "new": false,
+   "notion": "https://www.notion.so/a4575f1cbc974a4e9b57e0f8f7bc4a55",
+   "makers": [],
+   "kind": "news",
+   "tag": "가려운 곳"
+  },
+  {
+   "title": "리비안, R2 기반 로보택시 'D2' 공개 · 원하는 곳까지 핸즈프리 주행",
+   "region": "미국",
+   "src": "Carscoops",
+   "date": "12/09",
+   "url": "https://www.carscoops.com/2340872/rivian-r2-d2-point-to-point-robotaxi/",
+   "angle": "미국 로보택시 경쟁과 국내 자율주행 현황 비교",
+   "mind": "한국에서도 로보택시 타볼 수 있는 날이 와?",
+   "type": "궁금증",
+   "added": "2026-12-10",
+   "new": false,
+   "notion": "https://www.notion.so/82bca31fdf8b4c1bbc91e8ccf88426cd",
+   "makers": [
+    "리비안"
+   ],
+   "kind": "news",
+   "tag": "궁금증"
+  },
+  {
+   "title": "NHTSA, 신형 테슬라 급발진 주장 조사 종결",
+   "region": "미국",
+   "src": "Carscoops",
+   "date": "12/09",
+   "url": "https://www.carscoops.com/2340765/tesla-nhtsa-unintended-acceleration/",
+   "angle": "미국 조사 결론과 국내 급발진 대비법(페달 블랙박스 등)",
+   "mind": "급발진은 결국 운전자 탓으로 끝나는 거야?",
+   "type": "가려운 곳",
+   "added": "2026-12-10",
+   "new": false,
+   "notion": "https://www.notion.so/c556ddd9e097491fbd25ecae10185302",
+   "makers": [
+    "테슬라"
+   ],
+   "kind": "news",
+   "tag": "가려운 곳"
+  },
+  {
+   "title": "시내버스 무리한 차선 변경, 이게 정상 운전인가요? (블랙박스)",
+   "region": "국내",
+   "src": "보배드림 베스트",
+   "date": "12/09",
+   "url": "https://m.bobaedream.co.kr/board/bbs_view/best/1053835/2/2",
+   "angle": "버스 끼어들기 사고 과실 비율을 실제 사례로 정리",
+   "mind": "버스가 갑자기 끼어들면 사고 나도 내 잘못이야?",
+   "type": "가려운 곳",
+   "added": "2026-12-10",
+   "new": false,
+   "notion": "https://www.notion.so/e9844021c0f94c46aa2829aa5f023acb",
+   "makers": [],
+   "kind": "news",
+   "tag": "가려운 곳"
+  },
+  {
+   "title": "아우디 코리아, '2026 아우디 겨울철 서비스 캠페인' 실시",
+   "region": "국내",
+   "src": "아우디 코리아",
+   "date": "12/14",
+   "url": "",
+   "angle": "",
+   "mind": "12/14~2027/1/8 전국 공식 서비스센터 겨울철 점검 캠페인",
+   "type": "",
+   "added": "2026-12-15",
+   "new": true,
+   "notion": "",
+   "makers": [
+    "아우디"
+   ],
+   "kind": "press"
   }
  ]
 }

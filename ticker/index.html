@@ -5,59 +5,324 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이슈 레이더</title>
 <style>
-  html,body{margin:0;height:100%;background:transparent;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif}
-  .bar{display:flex;align-items:center;gap:12px;height:42px;border-radius:10px;background:#2F2A2C;color:#fff;overflow:hidden;padding-left:14px}
-  .label{flex-shrink:0;font-size:12px;font-weight:700;color:#F7B6CB;white-space:nowrap}
+  html,body{margin:0;background:transparent;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:#2F2A2C}
+  *{box-sizing:border-box}
+  .wrap{padding:4px 2px 8px}
+  .head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
+  .title{font-size:17px;font-weight:800;letter-spacing:-.3px}
+  .title span{color:#007C80}
+  .upd{font-size:12.5px;color:#8A7F84;background:#E6FFFE;border-radius:999px;padding:4px 10px}
+  .upd b{color:#007C80}
+  .stale{background:#FFF4E0;color:#B5671B}
+  .chips{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+  .chip{border:1px solid #D3F1F0;background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:#5C5357;font-family:inherit}
+  .chip.on{background:#2F2A2C;color:#fff;border-color:#2F2A2C}
+  .bar{display:flex;align-items:center;gap:12px;height:50px;border-radius:14px;background:#2F2A2C;color:#fff;overflow:hidden;padding-left:16px}
+  .label{flex-shrink:0;font-size:13px;font-weight:800;color:#00FEFC;white-space:nowrap}
   .viewport{flex:1;min-width:0;overflow:hidden}
-  .track{display:flex;width:max-content;animation:roll var(--dur,40s) linear infinite}
+  .track{display:flex;width:max-content;animation:roll var(--dur,60s) linear infinite}
   .bar:hover .track{animation-play-state:paused}
   @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.track{animation:none}}
-  a{display:inline-flex;align-items:center;gap:8px;padding:0 22px;white-space:nowrap;color:#fff;font-size:13px;text-decoration:none;border-right:1px solid #4A4346}
-  a:hover{color:#F7B6CB}
-  .src{font-size:11.5px;padding:1px 7px;border-radius:5px;background:#F7B6CB;color:#2F2A2C;white-space:nowrap}
-  .src.r-미국{background:#BFD3F5}.src.r-유럽{background:#BFE3C9}.src.r-중국{background:#F7D4A8}.src.r-일본{background:#DCC8EC}
-  .flag{font-size:11px;color:#B8AEB2}
+  .track a{display:inline-flex;align-items:center;gap:8px;padding:0 24px;white-space:nowrap;color:#fff;font-size:14.5px;text-decoration:none;border-right:1px solid #4A4346}
+  .track a:hover{color:#00FEFC}
+  .track .tip{font-size:12.5px;color:#00FEFC;opacity:.9}
+  .src{font-size:11.5px;padding:2px 8px;border-radius:6px;background:#A6FBFA;color:#2F2A2C;white-space:nowrap;font-weight:600}
+  .r-미국{background:#BFD3F5}.r-유럽{background:#BFE3C9}.r-중국{background:#F7D4A8}.r-일본{background:#DCC8EC}
   .date{color:#B8AEB2;font-size:12px}
+  .new{white-space:nowrap;font-size:10.5px;font-weight:800;color:#00393A;background:#00FEFC;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
   .empty{font-size:13px;color:#B8AEB2}
-  .tiles{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin-top:10px;padding:2px}
-  .tiles::-webkit-scrollbar{height:4px}.tiles::-webkit-scrollbar-thumb{background:#E8E2E4;border-radius:2px}
-  .grp{flex-shrink:0;display:flex;align-items:center;padding:0 4px 0 2px;font-size:11px;font-weight:700;color:#B8255A;letter-spacing:.5px;writing-mode:horizontal-tb}
-  .grp+.tile{margin-left:-2px}
-  a.tile{flex-shrink:0;display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;border:1px solid #F0E6EA;color:#2F2A2C;text-decoration:none;box-shadow:0 1px 2px rgba(47,42,44,.06);transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease}
-  a.tile:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(184,37,90,.16);border-color:#F7B6CB}
-  .badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff;letter-spacing:-.3px;flex-shrink:0}
+  .hint{font-size:11.5px;color:#A89EA2;margin:5px 4px 0}
+  .sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
+  .sec h3{margin:0;font-size:15px;font-weight:800}
+  .sec small{font-size:12px;color:#9A9094}
+  .grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+  .top{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+  div.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #D3F1F0;text-decoration:none;color:#2F2A2C;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  div.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,160,163,.18);border-color:#00FEFC}
+  div.card.is-new{background:linear-gradient(180deg,#F0FFFF 0,#fff 60%)}
+  .top div.card{border:2px solid #00FEFC;background:linear-gradient(160deg,#D9FFFE 0,#fff 70%);padding:14px 16px}
+  .top .tt{font-size:16px}
+  .rank{position:absolute;top:-9px;left:12px;background:#007C80;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
+  .meta{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A7F84}
+  .meta .date{margin-left:auto;color:#B0A6AA}
+  .tt a{color:inherit;text-decoration:none}.tt a:hover{color:#007C80}
+  .tt{font-size:14.5px;font-weight:700;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .angle{font-size:12.5px;line-height:1.4;color:#00696C;background:#E6FFFE;border-radius:8px;padding:5px 8px}
+  .mind{font-size:12px;line-height:1.4;color:#7A7074}
+  .tabs{display:flex;gap:4px;margin:16px 0 6px;border-bottom:2px solid #D3F1F0}
+  .tab{border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:#9A9094;padding:8px 14px;cursor:pointer;border-radius:10px 10px 0 0}
+  .tab.on{color:#007C80;background:#E6FFFE}
+  .sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+  .sub .chip b{color:#007C80;margin-left:3px}
+  .sub .chip.on b{color:#00FEFC}
+  .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
+  .mk{font-size:11px;color:#5C5357;background:#F4F1F2;border-radius:5px;padding:1px 6px}
+  .st{font-size:11.5px;border-radius:999px;padding:2px 8px;background:#F4F1F2;color:#8A7F84}
+  .st.idea{background:#FFF4D6;color:#A86A00}.st.shoot{background:#E2F6EA;color:#1E7A45}
+  .go{margin-left:auto;font-size:12px;font-weight:700;color:#00393A;background:#00FEFC;border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+  .go:hover{background:#00D9D7}
+  .press{font-size:10px;font-weight:800;color:#fff;background:#5B7BE0;border-radius:5px;padding:1px 5px;white-space:nowrap;flex-shrink:0}
+  .meta>*{flex-shrink:0}.meta{white-space:nowrap;overflow:hidden}
+  .st.research{background:#FFF4D6;color:#8A5A00}
+  .mail{font-size:11px;color:#5B7BE0;white-space:nowrap}
+  .card.is-press{background:linear-gradient(180deg,#F1F4FF 0,#fff 60%);border-color:#DCE3FA}
+  .daylabel{grid-column:1/-1;font-size:13px;font-weight:800;color:#5C5357;margin:6px 2px 0}
+  .bubble{position:relative;align-self:flex-start;font-size:13px;line-height:1.45;color:#00393A;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:12px 12px 12px 4px;padding:6px 10px}
+  .star{margin-left:6px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#B0A6AA;padding:0}
+  .star.on{color:#00B3B0}
+  .card.starred{border:2px solid #00FEFC}
+  .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
+  .nlink:hover{text-decoration:underline}
+  .chip.zero{opacity:.45}
+  .cmt{font-size:11.5px;color:#00696C;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap}
+  .cmt:hover{background:#D9FFFE}
+  .qline{font-size:12.5px;line-height:1.45;color:#5C5357}
+  .yt{font-weight:700;color:#00393A}
+  .tag.t-예상{background:#D9FFFE;color:#00696C}
+  .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .viewsw{margin-left:auto;display:flex;gap:4px}
+  .viewsw button{border:1px solid #D3F1F0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
+  .viewsw button.on{background:#00393A;color:#fff;border-color:#00393A}
+  .grid.compact{display:flex;flex-direction:column;gap:0;border:1px solid #D3F1F0;border-radius:12px;overflow:hidden;background:#fff}
+  .grid.compact .daylabel{margin:0;padding:6px 12px;background:#F4FBFB}
+  .lrow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #EEF7F7;font-size:13.5px}
+  .lrow:first-child{border-top:0}
+  .lrow .lt{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2F2A2C;text-decoration:none;font-weight:600}
+  .lrow .lt:hover{color:#007C80}
+  .lrow .lm{margin-left:auto;color:#8A7F84;font-size:12px;white-space:nowrap}
+  .cart{position:sticky;bottom:8px;margin-top:14px;display:none;align-items:center;gap:10px;background:#2F2A2C;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;z-index:5}
+  .cart b{color:#00FEFC}
+  .cart button{border:0;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .cart .c1{margin-left:auto;background:#00FEFC;color:#00393A}
+  .cart .c2{background:#4A4346;color:#fff}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+  .tools button{border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .tools .c1{background:#00FEFC;color:#00393A}.tools .c2{background:#F4F1F2;color:#5C5357}
+  .tools small{font-size:12px;color:#8A7F84;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#00393A;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;display:none;z-index:9}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:5px;background:#F3EEF0;color:#6B6165}
+  .tag.t-궁금증{background:#E8F0FF;color:#2F55B0}.tag.t-가려운{background:#FFEBDD;color:#B5531B}.tag.t-도움{background:#E2F6EA;color:#1E7A45}
+  .more{border:0;background:none;font-family:inherit;font-size:12px;color:#00696C;cursor:pointer;padding:0;text-align:left}
+  .deep{display:none;flex-direction:column;gap:7px;padding:10px 11px;border-radius:10px;background:#F4FBFB;font-size:12.5px;line-height:1.45}
+  .card.open .deep{display:flex}
+  .deep .row{display:flex;gap:6px}
+  .deep .row .tag{flex-shrink:0;margin-top:1px}
+  .deep h4{margin:2px 0 0;font-size:11.5px;color:#9A9094;font-weight:700}
+  .deep ul{margin:0;padding-left:16px}
+  .deep .hook{font-weight:700;color:#00696C}
+  details{margin-top:12px}
+  summary{cursor:pointer;font-size:12.5px;color:#8A7F84;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary:before{content:"▸ "}
+  details[open] summary:before{content:"▾ "}
+  .tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:2px}
+  .grp{display:flex;align-items:center;padding:0 4px 0 2px;font-size:11px;font-weight:700;color:#00696C}
+  a.tile{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;border:1px solid #D3F1F0;color:#2F2A2C;text-decoration:none}
+  a.tile:hover{border-color:#00FEFC}
+  .badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff}
   .tx{display:flex;flex-direction:column;line-height:1.25}
-  .tx b{font-size:12.5px;font-weight:700;white-space:nowrap}
+  .tx b{font-size:12.5px;white-space:nowrap}
   .tx i{font-style:normal;font-size:11px;color:#9A9094;white-space:nowrap}
-  .sep{flex-shrink:0;width:1px;background:#F0E6EA;margin:4px 2px}
+  .sep{width:1px;background:#D3F1F0;margin:4px 2px}
 </style>
 </head>
 <body>
-<div class="bar">
-  <span class="label">이슈 레이더</span>
-  <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
+<div class="wrap">
+  <div class="head">
+    <div class="title">📡 이슈 <span>레이더</span></div>
+    <div class="upd" id="upd">불러오는 중…</div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="bar">
+    <span class="label">오늘의 흐름</span>
+    <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
+  </div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 별표 치고, "자세히 보기"를 누르면 예상 제목·가려운 곳·도움 정보가 펼쳐져요.</div>
+
+  <div id="topWrap">
+    <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
+    <div class="grid top" id="top"></div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab on" data-t="date">날짜별</button>
+    <button class="tab" data-t="maker">제조사별</button>
+    <button class="tab" data-t="pick" title="별표 친 소식">★ <span id="pickN"></span></button>
+  </div>
+  <div class="sub" id="sub"></div>
+  <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small><div class="viewsw"><button data-view="card" class="on">카드</button><button data-view="list">한 줄 목록</button></div></div>
+  <div class="grid" id="grid"></div>
+  <div id="moreWrap"></div>
+
+  <div class="cart" id="cart">★ 별표 친 소식 <b id="cartN">0</b>개<button class="c1" data-act="copy">🔍 취재함으로 넘기기</button><button class="c2" data-act="view">목록 보기</button></div>
+  <div class="toast" id="toast"></div>
+
+  <details>
+    <summary>뉴스 사이트 바로가기</summary>
+    <div class="tiles"><span class="grp">국내</span><a class="tile" href="https://news.naver.com/breakingnews/section/103/239" target="_blank" rel="noopener"><span class="badge" style="background:#03C75A">N</span><span class="tx"><b>네이버 자동차</b><i>뉴스 · 시승기</i></span></a><a class="tile" href="https://m.bobaedream.co.kr/board/new_writing/best" target="_blank" rel="noopener"><span class="badge" style="background:#1F4E9E">보</span><span class="tx"><b>보배드림</b><i>커뮤니티 베스트</i></span></a><a class="tile" href="https://www.clien.net/service/board/cm_car" target="_blank" rel="noopener"><span class="badge" style="background:#4A6CD4">C</span><span class="tx"><b>클리앙</b><i>굴러간당</i></span></a><a class="tile" href="https://www.motorgraph.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E2231A">M</span><span class="tx"><b>모터그래프</b><i>많이 본 뉴스</i></span></a><span class="sep"></span><span class="grp">해외</span><a class="tile" href="https://www.motor1.com/news/" target="_blank" rel="noopener"><span class="badge" style="background:#D0021B">M1</span><span class="tx"><b>Motor1</b><i>미국</i></span></a><a class="tile" href="https://www.carscoops.com/" target="_blank" rel="noopener"><span class="badge" style="background:#2F2A2C">CS</span><span class="tx"><b>Carscoops</b><i>미국 · 스파이샷</i></span></a><a class="tile" href="https://www.topgear.com/car-news" target="_blank" rel="noopener"><span class="badge" style="background:#F2B705">TG</span><span class="tx"><b>Top Gear</b><i>영국</i></span></a><a class="tile" href="https://cnevpost.com/" target="_blank" rel="noopener"><span class="badge" style="background:#0A7CFF">EV</span><span class="tx"><b>CnEVPost</b><i>중국 전기차</i></span></a><a class="tile" href="https://carnewschina.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E4572E">CN</span><span class="tx"><b>CarNewsChina</b><i>중국 신차</i></span></a><span class="sep"></span><span class="grp">트렌드</span><a class="tile" href="https://trends.google.com/trending?geo=KR&category=1" target="_blank" rel="noopener"><span class="badge" style="background:#4285F4">G</span><span class="tx"><b>구글 트렌드</b><i>자동차 · 한국</i></span></a><a class="tile" href="https://datalab.naver.com/" target="_blank" rel="noopener"><span class="badge" style="background:#00B85C">D</span><span class="tx"><b>네이버 데이터랩</b><i>검색어 트렌드</i></span></a></div>
+  </details>
 </div>
-<div class="tiles"><span class="grp">국내</span><a class="tile" href="https://news.naver.com/breakingnews/section/103/239" target="_blank" rel="noopener"><span class="badge" style="background:#03C75A">N</span><span class="tx"><b>네이버 자동차</b><i>뉴스 · 시승기</i></span></a><a class="tile" href="https://m.bobaedream.co.kr/board/new_writing/best" target="_blank" rel="noopener"><span class="badge" style="background:#1F4E9E">보</span><span class="tx"><b>보배드림</b><i>커뮤니티 베스트</i></span></a><a class="tile" href="https://www.clien.net/service/board/cm_car" target="_blank" rel="noopener"><span class="badge" style="background:#4A6CD4">C</span><span class="tx"><b>클리앙</b><i>굴러간당</i></span></a><a class="tile" href="https://www.motorgraph.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E2231A">M</span><span class="tx"><b>모터그래프</b><i>많이 본 뉴스</i></span></a><span class="sep"></span><span class="grp">해외</span><a class="tile" href="https://www.motor1.com/news/" target="_blank" rel="noopener"><span class="badge" style="background:#D0021B">M1</span><span class="tx"><b>Motor1</b><i>미국</i></span></a><a class="tile" href="https://www.carscoops.com/" target="_blank" rel="noopener"><span class="badge" style="background:#2F2A2C">CS</span><span class="tx"><b>Carscoops</b><i>미국 · 스파이샷</i></span></a><a class="tile" href="https://www.topgear.com/car-news" target="_blank" rel="noopener"><span class="badge" style="background:#F2B705">TG</span><span class="tx"><b>Top Gear</b><i>영국</i></span></a><a class="tile" href="https://www.auto-motor-und-sport.de/news/" target="_blank" rel="noopener"><span class="badge" style="background:#B0122B">ams</span><span class="tx"><b>auto motor und sport</b><i>독일</i></span></a><a class="tile" href="https://cnevpost.com/" target="_blank" rel="noopener"><span class="badge" style="background:#0A7CFF">EV</span><span class="tx"><b>CnEVPost</b><i>중국 전기차</i></span></a><a class="tile" href="https://carnewschina.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E4572E">CN</span><span class="tx"><b>CarNewsChina</b><i>중국 신차</i></span></a><span class="sep"></span><span class="grp">트렌드</span><a class="tile" href="https://trends.google.com/trending?geo=KR&category=1" target="_blank" rel="noopener"><span class="badge" style="background:#4285F4">G</span><span class="tx"><b>구글 트렌드</b><i>자동차 · 한국</i></span></a><a class="tile" href="https://datalab.naver.com/" target="_blank" rel="noopener"><span class="badge" style="background:#00B85C">D</span><span class="tx"><b>네이버 데이터랩</b><i>검색어 트렌드</i></span></a><a class="tile" href="https://trends.realize.com/trending-topics" target="_blank" rel="noopener"><span class="badge" style="background:#0B5D4B">R</span><span class="tx"><b>Realize Trends</b><i>해외 인기 토픽</i></span></a></div>
 <script>
 (async () => {
-  const track = document.getElementById('track');
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const DATA_URL = location.pathname.includes('/preview') ? './radar.json' : '../data/radar.json';
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const safe = u => /^https?:\/\//.test(u || '') ? esc(u) : '#';
+  const REGIONS = ['전체','국내','미국','유럽','중국','일본'];
+  let data;
   try {
-    const res = await fetch('../data/radar.json?t=' + Date.now(), { cache: 'no-store' });
-    const data = await res.json();
-    let items = (data.items || []).filter(i => i && i.title && i.kind !== 'press');
-    const fresh = items.filter(i => i.new); items = (fresh.length ? fresh : items).slice(0, 20);
-    if (!items.length) { track.innerHTML = '<span class="empty">오늘 수집된 이슈가 없어요</span>'; return; }
-    const html = items.map(i => {
-      const href = /^https?:\/\//.test(i.url || '') ? esc(i.url) : '#';
-      return `<a href="${href}" target="_blank" rel="noopener"><span class="src r-${esc(i.region || '국내')}">${esc(i.region ? i.region + ' · ' : '')}${esc(i.src || '')}</span>${esc(i.title)}<span class="date">${esc(i.date || '')}</span></a>`;
-    }).join('');
-    track.innerHTML = html + html;
-    track.style.setProperty('--dur', Math.max(20, items.length * 8) + 's');
+    data = await (await fetch(DATA_URL + '?t=' + Date.now(), { cache: 'no-store' })).json();
   } catch (e) {
-    track.innerHTML = '<span class="empty">이슈를 불러오지 못했어요</span>';
+    $('track').innerHTML = '<span class="empty">이슈를 불러오지 못했어요</span>';
+    $('upd').textContent = '불러오기 실패';
+    return;
   }
+  const items = (data.items || []).filter(i => i && i.title);
+  const newCount = items.filter(i => i.new).length;
+
+  const kst = d => new Date(d.getTime() + 9 * 36e5);
+  const up = data.updated ? new Date(data.updated) : null;
+  if (up && !isNaN(up)) {
+    const k = kst(up), now = kst(new Date());
+    const wd = '일월화수목금토'[k.getUTCDay()];
+    const hm = String(k.getUTCHours()).padStart(2,'0') + ':' + String(k.getUTCMinutes()).padStart(2,'0');
+    $('upd').innerHTML = `${k.getUTCMonth()+1}/${k.getUTCDate()}(${wd}) ${hm} 업데이트 · 오늘 새 소식 <b>${newCount}건</b>`;
+    if (k.toISOString().slice(0,10) !== now.toISOString().slice(0,10)) { $('upd').classList.add('stale'); $('upd').innerHTML += ' · 아직 오늘 업데이트 전이에요'; }
+  } else {
+    $('upd').textContent = `새 소식 ${newCount}건`;
+  }
+
+  const tick = list => {
+    if (!list.length) { $('track').innerHTML = '<span class="empty">이 지역 소식은 아직 없어요</span>'; return; }
+    const html = list.map(i => `<a href="${safe(i.url)}" target="_blank" rel="noopener">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)} · ${esc(i.src)}</span>${esc(i.title)}<span class="date">${esc(i.date)}</span></a>`).join('');
+    $('track').innerHTML = html + html;
+    $('track').style.setProperty('--dur', Math.max(40, list.length * 12) + 's');
+  };
+
+  const KEY = 'carseoyoung-radar-picks';
+  let picks = []; try { picks = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const savePicks = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
+  const toast = t => { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2600); };
+  const pickedItems = () => items.filter(i => picks.includes(i.notion || i.url || i.title));
+  const copyText = () => 'Claude, 이 소식들 🔍 취재함에 넣고 자료 조사해 줘.\n' + pickedItems().map(i => `- ${i.title} (${i.src}, ${i.date})${i.url ? ' ' + i.url : ''}${i.notion ? ' | 노션: ' + i.notion : ''}`).join('\n');
+  const doCopy = async () => {
+    const t = copyText();
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+    toast('복사했어요! Claude 채팅에 붙여 넣어 주세요');
+  };
+    const card = (i, rank) => {
+    const press = i.kind === 'press';
+    const id = i.notion || i.url || i.title;
+    const on = picks.includes(id);
+    const head = `<div class="meta">${press ? '<span class="press">보도자료</span>' : ''}${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${esc(i.src)}<span class="date">${esc(i.date)}</span><button class="star${on ? ' on' : ''}" data-star="${esc(id)}" title="별표">${on ? '★' : '☆'}</button></div>`;
+    const title = i.url ? `<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
+    const mk = (i.makers || []).map(m => `<span class="mk">${esc(m)}</span>`).join('');
+    const foot = press
+      ? `<div class="foot">${mk}<span class="mail">✉ 메일</span></div>`
+      : `<div class="foot">${mk}${i.notion ? `<a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 ›</a>` : ''}</div>`;
+    const tagCls = t => 't-' + String(t || '').split(' ')[0];
+    const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
+    const one = press ? (i.mind ? `<div class="mind">${esc(i.mind)}</div>` : '') : [
+      i.mind ? `<div class="bubble">💭 ${esc(i.mind)}</div>` : '',
+      i.q ? `<div class="qline">❓ ${esc(i.q)}</div>` : ''
+    ].join('');
+    const mi = i.minds || {};
+    const rows = ['가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
+    const deepHtml = press ? '' : (i.ytitle ? `<div class="row"><span class="tag t-예상">예상 제목</span><span class="yt">${esc(i.ytitle)}</span></div>` : '') + rows;
+    return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}${on ? ' starred' : ''}">
+      ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
+      <div class="tt">${title}</div>
+      ${one}
+      ${deepHtml ? `<button class="more" data-more="1">자세히 보기 ▾</button><div class="deep">${deepHtml}</div>` : ''}
+      ${foot}
+    </div>`;
+  };
+  const GROUPS = [
+    ['국산', ['현대','기아','제네시스','KGM','르노코리아','쉐보레']],
+    ['독일', ['BMW','MINI','벤츠','아우디','폭스바겐','포르쉐']],
+    ['기타 유럽', ['볼보','폴스타','랜드로버','푸조','마세라티','페라리','람보르기니','벤틀리','롤스로이스','맥라렌','애스턴마틴']],
+    ['미국', ['테슬라','캐딜락','GMC','포드','링컨','지프']],
+    ['일본', ['토요타','렉서스','혼다']],
+    ['중국', ['BYD','지커','지리']],
+  ];
+  const groupOf = m => (GROUPS.find(g => g[1].includes(m)) || ['해외 전용'])[0];
+  const dayName = d => { const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth()+1}/${t.getUTCDate()}(${'일월화수목금토'[t.getUTCDay()]})`; };
+  const todayKey = (() => { const k = up && !isNaN(up) ? kst(up) : kst(new Date()); return k.toISOString().slice(0,10); })();
+
+  let cur = '전체', tab = 'date', day = null, maker = null, grp = null, view = 'card', showAll = false, box = null; const LIMIT = 9;
+  const inRegion = list => cur === '전체' ? list : list.filter(i => i.region === cur);
+  const render = () => {
+    const all = inRegion(items);
+    const news = all.filter(i => i.kind !== 'press');
+    tick(news.filter(i => i.new).length ? news.filter(i => i.new) : news);
+    const tops = news.filter(i => i.top).sort((a, b) => a.top - b.top).slice(0, 3);
+    $('topWrap').style.display = tops.length && tab === 'date' && (!day || day === todayKey) ? '' : 'none';
+    $('top').innerHTML = tops.map((i, n) => card(i, n + 1)).join('');
+    let sub = '', list = [], title = '', note = '';
+    if (tab === 'date') {
+      const days = [...new Set(all.map(i => i.added))].sort().reverse();
+      if (!day || !days.includes(day)) day = days[0];
+      sub = days.map(d => `<button class="chip${d === day ? ' on' : ''}" data-day="${d}">${d === todayKey ? '오늘 ' : ''}${dayName(d)}<b>${all.filter(i => i.added === d).length}</b></button>`).join('');
+      list = all.filter(i => i.added === day && !(day === todayKey && tops.includes(i)));
+      title = day === todayKey ? '🆕 금일 뉴스' : `📅 ${dayName(day)} 들어온 소식`;
+      note = `${all.filter(i => i.added === day).length}건 · 마음에 드는 소식은 ☆로 별표 쳐 두세요`;
+    } else if (tab === 'maker') {
+      const cnt = {}; all.forEach(i => (i.makers || []).forEach(m => cnt[m] = (cnt[m] || 0) + 1));
+      const gnames = [...GROUPS.map(g => g[0]), '해외 전용'];
+      const gcnt = g => Object.keys(cnt).filter(m => groupOf(m) === g).reduce((a, m) => a + cnt[m], 0);
+      if (!grp) grp = gnames.find(g => gcnt(g)) || '국산';
+      const brands = grp === '해외 전용' ? Object.keys(cnt).filter(m => groupOf(m) === '해외 전용') : GROUPS.find(g => g[0] === grp)[1];
+      const live = brands.filter(m => cnt[m]);
+      const quiet = [];
+      if (!maker || !brands.includes(maker)) maker = live.sort((a, b) => cnt[b] - cnt[a])[0] || brands[0];
+      sub = `<div style="display:flex;gap:6px;flex-wrap:wrap;width:100%">${gnames.map(g => `<button class="chip${g === grp ? ' on' : ''}" data-grp="${g}">${g}<b>${gcnt(g) || ''}</b></button>`).join('')}</div>`
+        + `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px">${brands.map(m => `<button class="chip${m === maker ? ' on' : ''}${cnt[m] ? '' : ' zero'}" data-mk="${esc(m)}">${esc(m)}${cnt[m] ? `<b>${cnt[m]}</b>` : ''}</button>`).join('')}${quiet.length ? `<span style="font-size:11.5px;color:#B0A6AA;margin-left:4px">소식 없음: ${quiet.map(esc).join(' · ')}</span>` : ''}</div>`;
+      list = maker ? all.filter(i => (i.makers || []).includes(maker)).sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date)) : [];
+      title = maker ? `🏭 ${maker} 팔로업` : `🏭 ${grp}`;
+      note = cnt[maker] ? '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요' : '최근 1주일 동안 들어온 소식이 아직 없어요';
+    } else {
+      list = all.filter(i => picks.includes(i.notion || i.url || i.title)); title = '★ 별표 친 소식'; note = list.length ? `${list.length}건` : '카드 오른쪽 위 ☆를 누르면 여기로 모여요';
+      if (list.length) sub = `<div class="tools"><button class="c1" data-act="copy">🔍 취재함으로 넘기기</button><button class="c2" data-act="clear">별표 비우기</button><small>별표는 이 브라우저에만 저장되고 다른 사람에겐 안 보여요. 넘기기를 누르면 목록이 복사돼요. Claude 채팅에 붙여 넣으면 노션 🔍 취재함 카드로 만들어 드려요.</small></div>`;
+    }
+    $('sub').innerHTML = sub; $('sub').style.display = sub ? '' : 'none';
+    $('secTitle').textContent = title; $('secSub').textContent = note;
+    const row = i => { const id = i.notion || i.url || i.title, on = picks.includes(id);
+      return `<div class="lrow">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${i.url ? `<a class="lt" href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : `<span class="lt">${esc(i.title)}</span>`}<span class="lm">${esc(i.src)} · ${esc(i.date)}</span><button class="star${on ? ' on' : ''}" data-star="${esc(id)}" title="별표">${on ? '★' : '☆'}</button></div>`; };
+    const shown = showAll ? list : list.slice(0, LIMIT);
+    let html = '', last = '';
+    shown.forEach(i => { if (tab !== 'date' && i.added !== last) { html += `<div class="daylabel">${dayName(i.added)}</div>`; last = i.added; } html += view === 'list' ? row(i) : card(i); });
+    $('grid').className = 'grid' + (view === 'list' ? ' compact' : '');
+    $('grid').innerHTML = (html || '<span class="empty">소식이 없어요</span>') + '';
+    const rest = list.length - shown.length;
+    $('moreWrap').innerHTML = rest > 0 ? `<button class="moreall" data-all="1">더 보기 +${rest}건</button>` : (showAll && list.length > LIMIT ? `<button class="moreall" data-all="0">접기</button>` : '');
+    document.querySelectorAll('[data-view]').forEach(b => b.classList.toggle('on', b.dataset.view === view));
+    $('chips').innerHTML = REGIONS.map(r => `<button class="chip${r === cur ? ' on' : ''}" data-r="${r}">${r}</button>`).join('');
+    document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    const n = pickedItems().length; $('cartN').textContent = n; $('pickN').textContent = n || ''; $('cart').style.display = n && tab !== 'pick' ? 'flex' : 'none';
+  };
+  document.body.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.star) { const id = b.dataset.star; picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; savePicks(); render(); return; }
+    if (b.dataset.act === 'copy') { doCopy(); return; }
+    if (b.dataset.act === 'view') { tab = 'pick'; box = 'pick'; render(); document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (b.dataset.act === 'clear') { picks = []; savePicks(); render(); return; }
+    if (b.dataset.more) { const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? '접기 ▴' : '자세히 보기 ▾'; return; }
+    if (b.dataset.box) { box = b.dataset.box; showAll = false; render(); return; }
+    if (b.dataset.view) { view = b.dataset.view; render(); return; }
+    if (b.dataset.all) { showAll = b.dataset.all === '1'; render(); return; }
+    showAll = false;
+    if (b.dataset.r) cur = b.dataset.r;
+    else if (b.dataset.t) tab = b.dataset.t;
+    else if (b.dataset.day) day = b.dataset.day;
+    else if (b.dataset.mk) maker = b.dataset.mk;
+    else if (b.dataset.grp) { grp = b.dataset.grp; maker = null; }
+    else return;
+    render();
+  });
+  render();
 })();
 </script>
 </body>
