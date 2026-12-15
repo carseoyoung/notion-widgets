@@ -222,7 +222,7 @@
       : `<div class="foot">${mk}${st[0] ? `<span class="st ${st[1]}">${st[0]}</span>` : ''}${i.notion ? `<a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 카드 ›</a>` : ''}</div>`;
     const tagCls = t => 't-' + String(t || '').split(' ')[0];
     const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
-    const one = i.mind ? `<div class="bubble">💭 ${esc(i.mind)}</div>` : '';
+    const one = !i.mind ? '' : press ? `<div class="mind">${esc(i.mind)}</div>` : `<div class="bubble">💭 ${esc(i.mind)}</div>`;
     const mi = i.minds || {};
     const rows = ['궁금증','가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
     const deepHtml = press ? '' : [
