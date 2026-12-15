@@ -75,6 +75,8 @@
   .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
   .nlink:hover{text-decoration:underline}
   .chip.zero{opacity:.45}
+  .cmt{font-size:11.5px;color:#00696C;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap}
+  .cmt:hover{background:#D9FFFE}
   .qline{font-size:12.5px;line-height:1.45;color:#5C5357}
   .yt{font-size:13px;line-height:1.45;font-weight:700;color:#00393A;border-left:3px solid #00FEFC;padding-left:8px}
   .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
@@ -146,7 +148,7 @@
   <div class="tabs" id="tabs">
     <button class="tab on" data-t="date">날짜별</button>
     <button class="tab" data-t="maker">제조사별</button>
-    <button class="tab" data-t="pick">서영픽 <span id="pickN"></span></button>
+    <button class="tab" data-t="pick">서영Pick! <span id="pickN"></span></button>
   </div>
   <div class="sub" id="sub"></div>
   <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small><div class="viewsw"><button data-view="card" class="on">카드</button><button data-view="list">한 줄 목록</button></div></div>
@@ -221,7 +223,7 @@
     const mk = (i.makers || []).map(m => `<span class="mk">${esc(m)}</span>`).join('');
     const foot = press
       ? `<div class="foot">${mk}<span class="mail">✉ 메일</span></div>`
-      : `<div class="foot">${mk}${st[0] ? `<span class="st ${st[1]}">${st[0]}</span>` : ''}${i.notion ? `<a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 카드 ›</a>` : ''}</div>`;
+      : `<div class="foot">${mk}${st[0] ? `<span class="st ${st[1]}">${st[0]}</span>` : ''}${i.notion ? `<a class="cmt" href="${safe(i.notion)}" target="_blank" rel="noopener" title="노션 카드에서 댓글 달기">💬 ${i.comments ? '댓글 ' + i.comments : '댓글'}</a><a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 ›</a>` : ''}</div>`;
     const tagCls = t => 't-' + String(t || '').split(' ')[0];
     const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
     const one = press ? (i.mind ? `<div class="mind">${esc(i.mind)}</div>` : '') : [
