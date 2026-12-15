@@ -65,6 +65,17 @@
   .press{font-size:10.5px;font-weight:800;color:#fff;background:#5B7BE0;border-radius:5px;padding:1px 6px}
   .card.is-press{background:linear-gradient(180deg,#F1F4FF 0,#fff 60%);border-color:#DCE3FA}
   .daylabel{grid-column:1/-1;font-size:13px;font-weight:800;color:#5C5357;margin:6px 2px 0}
+  .one{font-size:13px;line-height:1.45;color:#5C5357}
+  .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:5px;background:#F3EEF0;color:#6B6165}
+  .tag.t-궁금증{background:#EEE6FA;color:#6B3FB0}.tag.t-가려운{background:#FFEBDD;color:#B5531B}.tag.t-도움{background:#E2F6EA;color:#1E7A45}
+  .more{border:0;background:none;font-family:inherit;font-size:12px;color:#B8255A;cursor:pointer;padding:0;text-align:left}
+  .deep{display:none;flex-direction:column;gap:7px;padding:10px 11px;border-radius:10px;background:#FBF8F9;font-size:12.5px;line-height:1.45}
+  .card.open .deep{display:flex}
+  .deep .row{display:flex;gap:6px}
+  .deep .row .tag{flex-shrink:0;margin-top:1px}
+  .deep h4{margin:2px 0 0;font-size:11.5px;color:#9A9094;font-weight:700}
+  .deep ul{margin:0;padding-left:16px}
+  .deep .hook{font-weight:700;color:#B8255A}
   details{margin-top:12px}
   summary{cursor:pointer;font-size:12.5px;color:#8A7F84;list-style:none}
   summary::-webkit-details-marker{display:none}
@@ -93,7 +104,7 @@
     <span class="label">오늘의 흐름</span>
     <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
   </div>
-  <div class="hint">띠에 마우스를 올리면 멈추고, 제목을 누르면 기사가 열려요.</div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 "자세히 보기"를 누르면 시청자 속마음과 추천 훅이 펼쳐져요.</div>
 
   <div id="topWrap">
     <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
@@ -146,7 +157,7 @@
 
   const tick = list => {
     if (!list.length) { $('track').innerHTML = '<span class="empty">이 지역 소식은 아직 없어요</span>'; return; }
-    const html = list.map(i => `<a href="${safe(i.url)}" target="_blank" rel="noopener">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)} · ${esc(i.src)}</span>${esc(i.title)}${i.angle ? `<span class="tip">🎬 ${esc(i.angle)}</span>` : ''}<span class="date">${esc(i.date)}</span></a>`).join('');
+    const html = list.map(i => `<a href="${safe(i.url)}" target="_blank" rel="noopener">${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)} · ${esc(i.src)}</span>${esc(i.title)}<span class="date">${esc(i.date)}</span></a>`).join('');
     $('track').innerHTML = html + html;
     $('track').style.setProperty('--dur', Math.max(40, list.length * 12) + 's');
   };
@@ -159,20 +170,40 @@
     const title = i.url ? `<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
     const mk = (i.makers || []).map(m => `<span class="mk">${esc(m)}</span>`).join('');
     const foot = press
-      ? `<div class="foot">${mk}<span class="st">📧 메일로 받은 보도자료</span></div>`
+      ? `<div class="foot">${mk}<span class="st">메일로 받은 보도자료</span></div>`
       : `<div class="foot">${mk}<span class="st ${st[1]}">${st[0]}</span>${i.notion ? `<a class="go" href="${safe(i.notion)}" target="_blank" rel="noopener">${i.status ? '노션에서 보기' : '🎬 영상화 결정하기'}</a>` : ''}</div>`;
+    const tagCls = t => 't-' + String(t || '').split(' ')[0];
+    const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
+    const one = i.mind ? `<div class="one">${i.tag && !press ? tagged(i.tag, i.mind) : esc(i.mind)}</div>` : '';
+    const mi = i.minds || {};
+    const rows = ['궁금증','가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
+    const deepHtml = press ? '' : [
+      rows,
+      (i.next && i.next.length) ? `<h4>이어질 질문</h4><ul>${i.next.map(q => `<li>${esc(q)}</li>`).join('')}</ul>` : '',
+      i.hook ? `<h4>추천 훅</h4><div class="hook">"${esc(i.hook)}"</div>` : '',
+      i.angle ? `<h4>영상 각도</h4><div>${esc(i.angle)}</div>` : ''
+    ].join('');
     return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}">
       ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
       <div class="tt">${title}</div>
-      ${i.angle ? `<div class="angle">🎬 ${esc(i.angle)}</div>` : ''}
-      ${i.mind ? `<div class="mind">${press ? '📝' : '💭'} ${esc(i.mind)}</div>` : ''}
+      ${one}
+      ${deepHtml ? `<button class="more" data-more="1">자세히 보기 ▾</button><div class="deep">${deepHtml}</div>` : ''}
       ${foot}
     </div>`;
   };
+  const GROUPS = [
+    ['국산', ['현대','기아','제네시스','KGM','르노코리아','쉐보레']],
+    ['독일', ['BMW','MINI','벤츠','아우디','폭스바겐','포르쉐']],
+    ['기타 유럽', ['볼보','폴스타','랜드로버','푸조','마세라티','페라리','람보르기니','벤틀리','롤스로이스','맥라렌','애스턴마틴']],
+    ['미국', ['테슬라','포드','링컨','캐딜락','지프','GMC']],
+    ['일본', ['토요타','렉서스','혼다']],
+    ['중국', ['BYD','지커','지리']],
+  ];
+  const groupOf = m => (GROUPS.find(g => g[1].includes(m)) || ['해외 전용'])[0];
   const dayName = d => { const t = new Date(d + 'T00:00:00Z'); return `${t.getUTCMonth()+1}/${t.getUTCDate()}(${'일월화수목금토'[t.getUTCDay()]})`; };
   const todayKey = (() => { const k = up && !isNaN(up) ? kst(up) : kst(new Date()); return k.toISOString().slice(0,10); })();
 
-  let cur = '전체', tab = 'date', day = null, maker = null;
+  let cur = '전체', tab = 'date', day = null, maker = null, grp = null;
   const inRegion = list => cur === '전체' ? list : list.filter(i => i.region === cur);
   const render = () => {
     const all = inRegion(items);
@@ -191,12 +222,18 @@
       note = `${all.filter(i => i.added === day).length}건 · 카드의 분홍 버튼으로 바로 영상화를 정해요`;
     } else if (tab === 'maker') {
       const cnt = {}; all.forEach(i => (i.makers || []).forEach(m => cnt[m] = (cnt[m] || 0) + 1));
-      const ms = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a] || a.localeCompare(b, 'ko'));
-      if (!maker || !ms.includes(maker)) maker = ms[0];
-      sub = ms.map(m => `<button class="chip${m === maker ? ' on' : ''}" data-mk="${esc(m)}">${esc(m)}<b>${cnt[m]}</b></button>`).join('');
-      list = all.filter(i => (i.makers || []).includes(maker)).sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date));
-      title = `🏭 ${maker || ''} 팔로업`;
-      note = '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요';
+      const gnames = [...GROUPS.map(g => g[0]), '해외 전용'];
+      const gcnt = g => Object.keys(cnt).filter(m => groupOf(m) === g).reduce((a, m) => a + cnt[m], 0);
+      if (!grp) grp = gnames.find(g => gcnt(g)) || '국산';
+      const brands = grp === '해외 전용' ? Object.keys(cnt).filter(m => groupOf(m) === '해외 전용') : GROUPS.find(g => g[0] === grp)[1];
+      const live = brands.filter(m => cnt[m]).sort((a, b) => cnt[b] - cnt[a]);
+      const quiet = brands.filter(m => !cnt[m]);
+      if (!maker || !live.includes(maker)) maker = live[0] || null;
+      sub = `<div style="display:flex;gap:6px;flex-wrap:wrap;width:100%">${gnames.map(g => `<button class="chip${g === grp ? ' on' : ''}" data-grp="${g}">${g}<b>${gcnt(g) || ''}</b></button>`).join('')}</div>`
+        + `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px">${live.map(m => `<button class="chip${m === maker ? ' on' : ''}" data-mk="${esc(m)}">${esc(m)}<b>${cnt[m]}</b></button>`).join('')}${quiet.length ? `<span style="font-size:11.5px;color:#B0A6AA;margin-left:4px">소식 없음: ${quiet.map(esc).join(' · ')}</span>` : ''}</div>`;
+      list = maker ? all.filter(i => (i.makers || []).includes(maker)).sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date)) : [];
+      title = maker ? `🏭 ${maker} 팔로업` : `🏭 ${grp}`;
+      note = maker ? '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요' : '이 묶음은 아직 소식이 없어요';
     } else {
       list = all.filter(i => i.status);
       title = '🎬 영상화 후보';
@@ -212,10 +249,12 @@
   };
   document.body.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.more) { const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? '접기 ▴' : '자세히 보기 ▾'; return; }
     if (b.dataset.r) cur = b.dataset.r;
     else if (b.dataset.t) tab = b.dataset.t;
     else if (b.dataset.day) day = b.dataset.day;
     else if (b.dataset.mk) maker = b.dataset.mk;
+    else if (b.dataset.grp) { grp = b.dataset.grp; maker = null; }
     else return;
     render();
   });
