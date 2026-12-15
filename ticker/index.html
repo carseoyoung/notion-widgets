@@ -46,7 +46,8 @@
   try {
     const res = await fetch('../data/radar.json?t=' + Date.now(), { cache: 'no-store' });
     const data = await res.json();
-    const items = (data.items || []).filter(i => i && i.title);
+    let items = (data.items || []).filter(i => i && i.title && i.kind !== 'press');
+    const fresh = items.filter(i => i.new); items = (fresh.length ? fresh : items).slice(0, 20);
     if (!items.length) { track.innerHTML = '<span class="empty">오늘 수집된 이슈가 없어요</span>'; return; }
     const html = items.map(i => {
       const href = /^https?:\/\//.test(i.url || '') ? esc(i.url) : '#';
