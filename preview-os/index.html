@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>업무 OS 시안 컬러 미리보기</title>
+<style>
+  html,body{margin:0;background:#F7FBFB;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:#2F2A2C}
+  *{box-sizing:border-box}
+  .top{max-width:960px;margin:0 auto;padding:22px 18px 6px}
+  h1{font-size:22px;margin:0 0 6px;letter-spacing:-.4px}
+  h1 span{color:#007C80}
+  .sub{font-size:14px;color:#5C5357;margin:0 0 14px;line-height:1.6}
+  .tabs{display:flex;gap:8px;margin-bottom:14px}
+  .tab{border:1px solid #D3F1F0;background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;font-family:inherit;color:#5C5357}
+  .tab.on{background:#00393A;color:#fff;border-color:#00393A}
+  .tab.on.old{background:#C14C8A;border-color:#C14C8A}
+
+  /* 노션 페이지 흉내 */
+  .page{max-width:960px;margin:0 auto 26px;background:#fff;border-radius:16px;box-shadow:0 2px 14px rgba(0,57,58,.08);overflow:hidden}
+  .cover{height:200px;background-size:cover;background-position:center 62%}
+  .cover.none{height:56px;background:#fff}
+  .body{padding:0 44px 30px;position:relative}
+  .icon{width:86px;height:86px;margin-top:-44px;display:block;background:#fff;border-radius:14px}
+  .cover.none + .body .icon{margin-top:0}
+  .ptitle{font-size:32px;font-weight:800;margin:10px 0 14px;letter-spacing:-.6px}
+  .quote{border-left:3px solid currentColor;padding:2px 0 2px 14px;margin:0 0 14px;font-size:15.5px}
+  .callout{display:flex;gap:10px;border-radius:8px;padding:14px 16px;margin:14px 0;font-size:14.5px;line-height:1.6}
+  .callout .e{font-size:20px;line-height:1.3}
+  .flow{font-size:14px;margin:12px 0 6px;line-height:1.7}
+  hr{border:0;border-top:1px solid #EDEBE9;margin:18px 0}
+  .h2{font-size:19px;font-weight:700;border-radius:6px;padding:5px 10px;margin:22px 0 8px}
+  .db{border:1px dashed #DDD8DA;border-radius:8px;padding:14px;font-size:13px;color:#9A9094;background:#FCFCFB}
+  .pagelink{font-size:15px;padding:6px 2px;text-decoration:underline;text-decoration-color:#DDD8DA;text-underline-offset:4px}
+  .note{font-size:12.5px;color:#8A7F84;margin-top:6px}
+  iframe{width:100%;border:0;height:420px;display:block}
+  .ph{border-radius:12px;height:120px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#8A7F84;background:#F4F1F2}
+
+  /* 색 규칙 표 */
+  .rules{max-width:960px;margin:0 auto 40px;padding:0 18px}
+  .rules h2{font-size:18px;margin:0 0 10px}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid #EEF6F6;text-align:left;vertical-align:middle}
+  th{background:#E6FFFE;color:#00393A;font-weight:700}
+  .sw{display:inline-block;width:16px;height:16px;border-radius:4px;vertical-align:-3px;margin-right:6px;border:1px solid rgba(0,0,0,.08)}
+  .chipset{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 16px}
+  .chipc{background:#fff;border-radius:12px;padding:10px 12px;font-size:13px;display:flex;align-items:center;gap:8px;box-shadow:0 1px 6px rgba(0,57,58,.06)}
+  .chipc i{width:28px;height:28px;border-radius:8px;display:block}
+  @media (max-width:640px){.body{padding:0 18px 24px}.ptitle{font-size:25px}.cover{height:130px}}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1>🩵 업무 OS <span>시안 컬러</span> 미리보기</h1>
+  <p class="sub">노션 홈을 아침 방송 컬러 <b>#00FEFC</b>로 바꾸면 이렇게 보여요. 아직 노션에는 아무것도 안 바꿨어요.<br>위 버튼으로 <b>바꾼 뒤</b> ↔ <b>지금(핑크)</b>를 비교해 보세요.</p>
+  <div class="tabs">
+    <button class="tab on" data-v="new">✨ 바꾼 뒤</button>
+    <button class="tab old" data-v="old">🌸 지금</button>
+  </div>
+</div>
+
+<div class="page" id="page">
+  <div class="cover" id="cover"></div>
+  <div class="body">
+    <img class="icon" id="icon" alt="">
+    <div class="ptitle">차봤서영 업무 OS</div>
+    <div class="quote" id="quote">🚗💨 오늘도 차봤서영 출동! 아이디어는 인박스에 툭, 일정은 캘린더에 콕, 영상은 칸반에서 쭉 ✨</div>
+    <iframe src="../ticker/" title="이슈 레이더" loading="lazy"></iframe>
+    <div class="callout" id="callout"><span class="e" id="calloutE"></span><span>차봤서영(최서영) 채널의 모든 일 — 아이디어 · 일정 · 영상 제작 · 광고 · 댓글 · 연락처 · 문서 · 인사 — 을 한 화면에서. 들어오는 건 전부 📥 인박스에 먼저 던지고, 아래 보드에서 처리합니다.</span></div>
+    <div class="flow"><b>업무 흐름</b> 📥 수집 → 🗂 분류 → 📅 일정 → 🎬 제작 칸반 → ✅ 업로드 → 📊 성과 추적 → 💰 광고 정산</div>
+    <hr>
+    <div id="sections"></div>
+  </div>
+</div>
+
+<div class="rules">
+  <h2>🎨 이렇게 맞출게요</h2>
+  <div class="chipset">
+    <div class="chipc"><i style="background:#00FEFC"></i>메인 시안 #00FEFC</div>
+    <div class="chipc"><i style="background:#007C80"></i>글자 청록 #007C80</div>
+    <div class="chipc"><i style="background:#00393A"></i>진한 청록 #00393A</div>
+    <div class="chipc"><i style="background:#E6FFFE"></i>연한 바탕 #E6FFFE</div>
+  </div>
+  <table>
+    <tr><th>바꿀 곳</th><th>지금</th><th>바꾼 뒤</th></tr>
+    <tr><td>맨 위 커버</td><td>없음</td><td>시안 그라데이션 + 웃는 자동차 (새로 그림)</td></tr>
+    <tr><td>페이지 아이콘</td><td>핑크 헤드폰</td><td>같은 그림, 헤드폰만 시안으로</td></tr>
+    <tr><td>인사말 인용</td><td><span class="sw" style="background:#C14C8A"></span>핑크 글자</td><td><span class="sw" style="background:#337EA9"></span>파랑 글자</td></tr>
+    <tr><td>안내 상자</td><td>🌸 <span class="sw" style="background:#FBEFF4"></span>핑크 바탕</td><td>🩵 <span class="sw" style="background:#E7F3F8"></span>파랑 바탕</td></tr>
+    <tr><td>구역 제목 띠</td><td>노랑·파랑·보라·핑크·회색·주황 섞임</td><td>전부 <span class="sw" style="background:#E7F3F8"></span>파랑 바탕으로 통일</td></tr>
+    <tr><td>이슈 레이더</td><td colspan="2">이미 시안이라 그대로 ✅</td></tr>
+    <tr><td>채널 성과 · 경쟁 채널 레이더</td><td colspan="2">경범님 위젯이라 이번엔 안 건드려요 (원하시면 따로 여쭤볼게요)</td></tr>
+  </table>
+  <p class="note">노션 기본 색에는 시안이 없어서, 띠·상자는 가장 가까운 노션 "파랑"으로 맞추고 정확한 #00FEFC는 커버·아이콘·위젯에서 살려요. 아래 하위 페이지(인박스·칸반·매뉴얼 등)도 같은 규칙으로 맞출 수 있어요.</p>
+</div>
+
+<script>
+const SECTIONS=[
+  {t:"📥 인박스 — 처리 대기",o:"yellow",kind:"db"},
+  {t:"📅 일정 캘린더",o:"blue",kind:"db"},
+  {t:"🎬 영상 제작 칸반",o:"purple",kind:"db"},
+  {t:"🔒 광고·정산 (서영·경범 전용)",kind:"link"},
+  {t:"📊 채널 성과",o:"pink",kind:"widget"},
+  {t:"📡 경쟁 채널 레이더",o:"gray",kind:"widget"},
+  {t:"📰 인사이트 피드",o:"orange",kind:"db"},
+  {t:"💬 미처리 댓글",o:"none",kind:"db"},
+  {t:"🔗 바로가기",o:"gray",kind:"none"},
+  {t:"🔍 취재함",o:"blue",kind:"db"}
+];
+const BG={yellow:"#FBF3DB",blue:"#E7F3F8",purple:"#F6F3F9",pink:"#FBEFF4",gray:"#F1F1EF",orange:"#FAEBDD",none:"transparent"};
+const THEME={
+  new:{cover:"url(cover-cyan.png)",icon:"icon-cyan.png",quote:"#337EA9",callBg:"#E7F3F8",callE:"🩵",h:()=> "blue"},
+  old:{cover:null,icon:"https://s3-us-west-2.amazonaws.com/public.notion-static.com/fe369eab-17be-456f-9d4a-197964dff9c7/9cd9d965-378b-4c0d-a3ad-bdae97ffc3ec.png",quote:"#C14C8A",callBg:"#FBEFF4",callE:"🌸",h:s=>s.o}
+};
+function render(v){
+  const T=THEME[v];
+  const c=document.getElementById('cover');
+  if(T.cover){c.className='cover';c.style.backgroundImage=T.cover}else{c.className='cover none';c.style.backgroundImage=''}
+  document.getElementById('icon').src=T.icon;
+  document.getElementById('quote').style.color=T.quote;
+  document.getElementById('callout').style.background=T.callBg;
+  document.getElementById('calloutE').textContent=T.callE;
+  document.getElementById('sections').innerHTML=SECTIONS.map(s=>{
+    if(s.kind==="link") return `<div class="pagelink">${s.t}</div>`;
+    const col=T.h(s);
+    let inner=s.kind==="db"?`<div class="db">표·보드가 여기 그대로 있어요</div>`:s.kind==="widget"?`<div class="ph">경범님 위젯 (색 그대로)</div>`:"";
+    return `<div class="h2" style="background:${BG[col]||'transparent'}">${s.t}</div>${inner}`;
+  }).join("");
+  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>render(b.dataset.v));
+render('new');
+</script>
+</body>
+</html>
