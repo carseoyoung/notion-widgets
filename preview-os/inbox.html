@@ -53,6 +53,22 @@
   table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px}
   th,td{padding:10px 12px;border-bottom:1px solid #EEF6F6;text-align:left;vertical-align:top}
   th{background:#E6FFFE;color:#00393A}
+
+  .rows{border-top:1px solid #EDECE9}
+  .gh{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:10px 2px 6px;color:#37352F}
+  .gh .tri{color:#9B9A97;width:12px}
+  .gh .n{color:#9B9A97}
+  .row{display:grid;grid-template-columns:26px minmax(0,1fr) auto auto auto;align-items:center;gap:8px;padding:7px 4px;border-bottom:1px solid #F1F1EF;font-size:13.5px}
+  .row .tt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}
+  .row .sm{font-size:12px;color:#9B9A97;white-space:nowrap}
+  .more{font-size:13px;color:#9B9A97;padding:8px 4px}
+  .closed{color:#9B9A97}
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .vs .box{border-radius:12px;background:#F7FBFB;padding:12px;font-size:13px;line-height:1.6}
+  .tall{height:250px;overflow:hidden;position:relative}
+  .tall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(transparent,#fff)}
+  .b-old{background:#F4EEEE;color:#8A6048}
+  @media (max-width:700px){.vs{grid-template-columns:1fr}.row{grid-template-columns:22px minmax(0,1fr) auto}.row .hide-m{display:none}}
   @media (max-width:640px){.page{padding:16px 14px}}
 </style>
 </head>
@@ -108,6 +124,29 @@
     </div>
   </div>
 
+
+  <div class="label lab-new">💡 검토할 게 많을 때 — 이렇게 제안해요</div>
+  <div class="page new">
+    <div class="h2" style="background:#E7F3F8">📥 인박스</div>
+    <div class="flow"><b>🆕 새로 들어옴</b><i>→</i><b>👀 보는 중</b><i>→</i><b>📅 일정 잡힘</b><i>→</i><b>✅ 넘김 완료</b></div>
+    <div class="tabs"><span class="on">📋 한눈에</span><span>📥 보드</span><span>⏰ 마감 임박</span><span>💌 광고·섭외</span><span>💡 영상 아이디어</span><span>🗂 전체</span></div>
+    <div class="rows">
+      <div class="gh"><span class="tri">▼</span><span class="tag o-blue" style="margin:0">🆕 새로 들어옴</span><span class="n">2</span></div>
+      <div class="row"><span>💌</span><span class="tt">브랜드 A 신차 광고 협업 문의</span><span class="badge b-new" style="margin:0">NEW</span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 오늘</span></div>
+      <div class="row"><span>💡</span><span class="tt">겨울 타이어 비교 영상 아이디어</span><span class="badge b-new" style="margin:0">NEW</span><span class="tag o-yellow hide-m" style="margin:0">⭐ 중요</span><span class="sm hide-m">✉ 어제</span></div>
+      <div class="gh"><span class="tri">▼</span><span class="tag o-yellow" style="margin:0">👀 보는 중</span><span class="n">12</span><span class="sm" style="margin-left:6px">급한 것·중요한 것이 위로</span></div>
+      <div class="row"><span>💌</span><span class="tt">브랜드 B 시승 콘텐츠 제안</span><span class="badge b-dday" style="margin:0">⏰ D-4</span><span class="tag o-yellow hide-m" style="margin:0">⭐ 중요</span><span class="sm hide-m">✉ 12/12</span></div><div class="row"><span>🎤</span><span class="tt">연말 시상식 MC 섭외</span><span class="badge b-dday" style="margin:0">⏰ D-6</span><span class="tag o-yellow hide-m" style="margin:0">⭐ 중요</span><span class="sm hide-m">✉ 12/13</span></div><div class="row"><span>💌</span><span class="tt">브랜드 D 겨울 캠페인 문의</span><span class="badge b-dsoft" style="margin:0">D-12</span><span class="tag o-yellow hide-m" style="margin:0">⭐ 중요</span><span class="sm hide-m">✉ 12/11</span></div><div class="row"><span>💌</span><span class="tt">브랜드 C 런칭 행사 초대</span><span class="badge b-dsoft" style="margin:0">D-12</span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/10</span></div><div class="row"><span>🎤</span><span class="tt">모터쇼 MC 섭외 문의</span><span></span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/11</span></div><div class="row"><span>💌</span><span class="tt">브랜드 E 용품 협찬 제안</span><span></span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/09</span></div><div class="row"><span>💌</span><span class="tt">브랜드 F 인플루언서 행사</span><span class="badge b-old" style="margin:0">💤 2주째</span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/01</span></div><div class="row"><span>🧾</span><span class="tt">세금계산서 확인 요청</span><span></span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/08</span></div><div class="row"><span>💌</span><span class="tt">브랜드 G 시승차 대여 안내</span><span class="badge b-old" style="margin:0">💤 2주째</span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 11/30</span></div>
+      <div class="row"><span>🤝</span><span class="tt">유튜버 합동 촬영 미팅 제안</span><span></span><span class="tag o-gray hide-m" style="margin:0">보통</span><span class="sm hide-m">✉ 12/07</span></div><div class="more">↓ 2개 더 보기</div>
+      <div class="gh closed"><span class="tri">▶</span><span class="tag o-green" style="margin:0">📅 일정 잡힘</span><span class="n">0</span><span class="sm" style="margin-left:6px">접어 둠</span></div>
+    </div>
+    <div class="vs" style="margin-top:18px">
+      <div class="box"><b>왜 한 줄 목록?</b><br>카드는 한 개에 3~4줄이라 9개면 화면 두 번을 내려야 해요. 한 줄로 보면 같은 9개가 반 화면에 들어와요.</div>
+      <div class="box"><b>순서는 자동으로</b><br>⏰ 마감 가까운 것 → ⭐ 중요 → 오래된 것 순이에요. 위에서부터 처리하면 돼요. 10개가 넘으면 "더 보기"로 접혀요.</div>
+      <div class="box"><b>💤 2주째 꼬리표</b><br>2주 넘게 "보는 중"에 있으면 회갈색 꼬리표가 붙어요. 보류할지 드롭할지 정하라는 신호예요. 쌓이지 않게 도와줘요.</div>
+      <div class="box"><b>보드는 탭으로 남겨요</b><br>카드를 끌어서 옮기고 싶을 땐 "📥 보드" 탭을 누르면 돼요. 홈 첫 화면만 짧은 목록으로 바꿔요.</div>
+    </div>
+  </div>
+
   <table>
     <tr><th>바꾸는 것</th><th>어떻게</th></tr>
     <tr><td>위쪽 이름</td><td>"인박스 (아이디어·요청 수집) 보기" → 짧게 <b>📥 인박스</b>, 제목 띠와 이름이 두 번 나오지 않게</td></tr>
@@ -116,7 +155,8 @@
     <tr><td>꼬리표</td><td>레이더처럼 <b>NEW</b>(2일 안에 들어온 것), <b>⏰ D-n</b>(마감 7일 안은 빨강, 그 밖은 회색) 자동 표시</td></tr>
     <tr><td>색 정리</td><td>빨강이 너무 많아서(새로 들어옴·광고 문의) 파랑·노랑·초록 위주로. 빨강은 마감 임박·🔥 긴급에만</td></tr>
     <tr><td>상태 이름</td><td>🔍 검토중 → 👀 보는 중 · 📅 일정 확정 → 📅 일정 잡힘 · ➡️ 전환 완료 → ✅ 넘김 완료 (보류·드롭은 그대로 숨김)</td></tr>
-    <tr><td>보기 탭</td><td>📥 처리 대기(보드) · ⏰ 마감 임박 · 💌 광고·섭외 · 💡 영상 아이디어 · 🗂 전체(표)</td></tr>
+    <tr><td>보기 탭</td><td>📋 한눈에(첫 화면, 한 줄 목록) · 📥 보드 · ⏰ 마감 임박 · 💌 광고·섭외 · 💡 영상 아이디어 · 🗂 전체(표)</td></tr>
+    <tr><td>길어짐 막기</td><td>첫 화면은 한 줄 목록 + 급한 순 정렬 + 상태별 10개까지만, 일정 잡힘은 접어 두기, 2주 넘은 건 💤 꼬리표</td></tr>
     <tr><td>카드에서 빼는 것</td><td>유입경로 꼬리표는 작은 회색 글씨(✉ 메일 · 날짜)로 낮춰서 덜 복잡하게</td></tr>
   </table>
   <p class="note">노션은 카드 모양·글꼴을 마음대로 못 바꿔서 레이더와 100% 같진 않아요. 대신 색·아이콘·꼬리표·흐름 띠로 최대한 비슷한 느낌을 냈어요. 🔒 메일 원문·단가는 지금처럼 광고·정산 쪽에만 둬요.</p>
