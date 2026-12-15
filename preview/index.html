@@ -65,7 +65,23 @@
   .press{font-size:10.5px;font-weight:800;color:#fff;background:#5B7BE0;border-radius:5px;padding:1px 6px}
   .card.is-press{background:linear-gradient(180deg,#F1F4FF 0,#fff 60%);border-color:#DCE3FA}
   .daylabel{grid-column:1/-1;font-size:13px;font-weight:800;color:#5C5357;margin:6px 2px 0}
-  .one{font-size:13px;line-height:1.45;color:#5C5357}
+  .bubble{position:relative;align-self:flex-start;font-size:13px;line-height:1.45;color:#00393A;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:12px 12px 12px 4px;padding:6px 10px}
+  .star{margin-left:6px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#B0A6AA;padding:0}
+  .star.on{color:#00B3B0}
+  .card.starred{border:2px solid #00FEFC}
+  .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
+  .nlink:hover{text-decoration:underline}
+  .chip.zero{opacity:.45}
+  .cart{position:sticky;bottom:8px;margin-top:14px;display:none;align-items:center;gap:10px;background:#2F2A2C;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;z-index:5}
+  .cart b{color:#00FEFC}
+  .cart button{border:0;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+  .cart .c1{margin-left:auto;background:#00FEFC;color:#00393A}
+  .cart .c2{background:#4A4346;color:#fff}
+  .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
+  .tools button{border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .tools .c1{background:#00FEFC;color:#00393A}.tools .c2{background:#F4F1F2;color:#5C5357}
+  .tools small{font-size:12px;color:#8A7F84;line-height:1.5}
+  .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#00393A;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;display:none;z-index:9}
   .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:5px;background:#F3EEF0;color:#6B6165}
   .tag.t-궁금증{background:#E8F0FF;color:#2F55B0}.tag.t-가려운{background:#FFEBDD;color:#B5531B}.tag.t-도움{background:#E2F6EA;color:#1E7A45}
   .more{border:0;background:none;font-family:inherit;font-size:12px;color:#00696C;cursor:pointer;padding:0;text-align:left}
@@ -104,7 +120,7 @@
     <span class="label">오늘의 흐름</span>
     <div class="viewport"><div class="track" id="track"><span class="empty">불러오는 중…</span></div></div>
   </div>
-  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 "자세히 보기"를 누르면 시청자 속마음과 추천 훅이 펼쳐져요.</div>
+  <div class="hint">띠에 마우스를 올리면 멈춰요. 카드의 ☆로 찜하고, "자세히 보기"를 누르면 궁금증·추천 훅이 펼쳐져요.</div>
 
   <div id="topWrap">
     <div class="sec"><h3>⭐ 오늘의 TOP 3</h3><small>영상으로 만들기 좋은 소식</small></div>
@@ -114,11 +130,14 @@
   <div class="tabs" id="tabs">
     <button class="tab on" data-t="date">📅 날짜별</button>
     <button class="tab" data-t="maker">🏭 제조사별</button>
-    <button class="tab" data-t="pick">🎬 영상화 후보</button>
+    <button class="tab" data-t="pick">☆ 찜한 소식 <span id="pickN"></span></button>
   </div>
   <div class="sub" id="sub"></div>
   <div class="sec"><h3 id="secTitle"></h3><small id="secSub"></small></div>
   <div class="grid" id="grid"></div>
+
+  <div class="cart" id="cart">☆ 찜한 소식 <b id="cartN">0</b>개<button class="c1" data-act="copy">콘텐츠 제작으로 넘기기</button><button class="c2" data-act="view">목록 보기</button></div>
+  <div class="toast" id="toast"></div>
 
   <details>
     <summary>뉴스 사이트 바로가기</summary>
@@ -162,19 +181,33 @@
     $('track').style.setProperty('--dur', Math.max(40, list.length * 12) + 's');
   };
 
+  const KEY = 'carseoyoung-radar-picks';
+  let picks = []; try { picks = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  const savePicks = () => { try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) {} };
+  const toast = t => { const el = $('toast'); el.textContent = t; el.style.display = 'block'; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = 'none', 2600); };
+  const pickedItems = () => items.filter(i => picks.includes(i.notion || i.url || i.title));
+  const copyText = () => 'Claude, 이 소식들 콘텐츠 제작 칸반 "기획"으로 넘겨 줘.\n' + pickedItems().map(i => `- ${i.title} (${i.src}, ${i.date})${i.url ? ' ' + i.url : ''}${i.notion ? ' | 노션: ' + i.notion : ''}`).join('\n');
+  const doCopy = async () => {
+    const t = copyText();
+    try { await navigator.clipboard.writeText(t); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = t; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} ta.remove(); }
+    toast('복사했어요! Claude 채팅에 붙여 넣어 주세요');
+  };
   const ST = { '': ['아직 안 정함',''], idea: ['💡 아이디어로 보냄','idea'], shoot: ['🎬 영상화 결정','shoot'] };
   const card = (i, rank) => {
     const press = i.kind === 'press';
     const st = ST[i.status || ''] || ST[''];
-    const head = `<div class="meta">${press ? '<span class="press">보도자료</span>' : ''}${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${esc(i.src)}<span class="date">${esc(i.date)}</span></div>`;
+    const id = i.notion || i.url || i.title;
+    const on = picks.includes(id);
+    const head = `<div class="meta">${press ? '<span class="press">보도자료</span>' : ''}${i.new ? '<span class="new">NEW</span>' : ''}<span class="src r-${esc(i.region)}">${esc(i.region)}</span>${esc(i.src)}<span class="date">${esc(i.date)}</span><button class="star${on ? ' on' : ''}" data-star="${esc(id)}" title="찜하기">${on ? '★' : '☆'}</button></div>`;
     const title = i.url ? `<a href="${safe(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title);
     const mk = (i.makers || []).map(m => `<span class="mk">${esc(m)}</span>`).join('');
     const foot = press
       ? `<div class="foot">${mk}<span class="st">메일로 받은 보도자료</span></div>`
-      : `<div class="foot">${mk}<span class="st ${st[1]}">${st[0]}</span>${i.notion ? `<a class="go" href="${safe(i.notion)}" target="_blank" rel="noopener">${i.status ? '노션에서 보기' : '🎬 영상화 결정하기'}</a>` : ''}</div>`;
+      : `<div class="foot">${mk}${i.status ? `<span class="st ${st[1]}">${st[0]}</span>` : ''}${i.notion ? `<a class="nlink" href="${safe(i.notion)}" target="_blank" rel="noopener">노션 카드 ›</a>` : ''}</div>`;
     const tagCls = t => 't-' + String(t || '').split(' ')[0];
     const tagged = (t, txt) => `<span class="tag ${tagCls(t)}">${esc(t)}</span>${esc(txt)}`;
-    const one = i.mind ? `<div class="one">${i.tag && !press ? tagged(i.tag, i.mind) : esc(i.mind)}</div>` : '';
+    const one = i.mind ? `<div class="bubble">💭 ${esc(i.mind)}</div>` : '';
     const mi = i.minds || {};
     const rows = ['궁금증','가려운 곳','도움 정보'].filter(k => mi[k]).map(k => `<div class="row"><span class="tag ${tagCls(k)}">${k}</span><span>${esc(mi[k])}</span></div>`).join('');
     const deepHtml = press ? '' : [
@@ -183,7 +216,7 @@
       i.hook ? `<h4>추천 훅</h4><div class="hook">"${esc(i.hook)}"</div>` : '',
       i.angle ? `<h4>영상 각도</h4><div>${esc(i.angle)}</div>` : ''
     ].join('');
-    return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}">
+    return `<div class="card${i.new ? ' is-new' : ''}${press ? ' is-press' : ''}${on ? ' starred' : ''}">
       ${rank ? `<span class="rank">TOP ${rank}</span>` : ''}${head}
       <div class="tt">${title}</div>
       ${one}
@@ -195,7 +228,7 @@
     ['국산', ['현대','기아','제네시스','KGM','르노코리아','쉐보레']],
     ['독일', ['BMW','MINI','벤츠','아우디','폭스바겐','포르쉐']],
     ['기타 유럽', ['볼보','폴스타','랜드로버','푸조','마세라티','페라리','람보르기니','벤틀리','롤스로이스','맥라렌','애스턴마틴']],
-    ['미국', ['테슬라','포드','링컨','캐딜락','지프','GMC']],
+    ['미국', ['테슬라','캐딜락','GMC','포드','링컨','지프']],
     ['일본', ['토요타','렉서스','혼다']],
     ['중국', ['BYD','지커','지리']],
   ];
@@ -219,25 +252,26 @@
       sub = days.map(d => `<button class="chip${d === day ? ' on' : ''}" data-day="${d}">${d === todayKey ? '오늘 ' : ''}${dayName(d)}<b>${all.filter(i => i.added === d).length}</b></button>`).join('');
       list = all.filter(i => i.added === day && !(day === todayKey && tops.includes(i)));
       title = day === todayKey ? '🆕 금일 뉴스' : `📅 ${dayName(day)} 들어온 소식`;
-      note = `${all.filter(i => i.added === day).length}건 · 카드의 하늘색 버튼으로 바로 영상화를 정해요`;
+      note = `${all.filter(i => i.added === day).length}건 · 마음에 드는 소식은 ☆로 찜해 두세요`;
     } else if (tab === 'maker') {
       const cnt = {}; all.forEach(i => (i.makers || []).forEach(m => cnt[m] = (cnt[m] || 0) + 1));
       const gnames = [...GROUPS.map(g => g[0]), '해외 전용'];
       const gcnt = g => Object.keys(cnt).filter(m => groupOf(m) === g).reduce((a, m) => a + cnt[m], 0);
       if (!grp) grp = gnames.find(g => gcnt(g)) || '국산';
       const brands = grp === '해외 전용' ? Object.keys(cnt).filter(m => groupOf(m) === '해외 전용') : GROUPS.find(g => g[0] === grp)[1];
-      const live = brands.filter(m => cnt[m]).sort((a, b) => cnt[b] - cnt[a]);
-      const quiet = brands.filter(m => !cnt[m]);
-      if (!maker || !live.includes(maker)) maker = live[0] || null;
+      const live = brands.filter(m => cnt[m]);
+      const quiet = [];
+      if (!maker || !brands.includes(maker)) maker = live.sort((a, b) => cnt[b] - cnt[a])[0] || brands[0];
       sub = `<div style="display:flex;gap:6px;flex-wrap:wrap;width:100%">${gnames.map(g => `<button class="chip${g === grp ? ' on' : ''}" data-grp="${g}">${g}<b>${gcnt(g) || ''}</b></button>`).join('')}</div>`
-        + `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px">${live.map(m => `<button class="chip${m === maker ? ' on' : ''}" data-mk="${esc(m)}">${esc(m)}<b>${cnt[m]}</b></button>`).join('')}${quiet.length ? `<span style="font-size:11.5px;color:#B0A6AA;margin-left:4px">소식 없음: ${quiet.map(esc).join(' · ')}</span>` : ''}</div>`;
+        + `<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;margin-top:4px">${brands.map(m => `<button class="chip${m === maker ? ' on' : ''}${cnt[m] ? '' : ' zero'}" data-mk="${esc(m)}">${esc(m)}${cnt[m] ? `<b>${cnt[m]}</b>` : ''}</button>`).join('')}${quiet.length ? `<span style="font-size:11.5px;color:#B0A6AA;margin-left:4px">소식 없음: ${quiet.map(esc).join(' · ')}</span>` : ''}</div>`;
       list = maker ? all.filter(i => (i.makers || []).includes(maker)).sort((a, b) => (b.added + b.date).localeCompare(a.added + a.date)) : [];
       title = maker ? `🏭 ${maker} 팔로업` : `🏭 ${grp}`;
-      note = maker ? '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요' : '이 묶음은 아직 소식이 없어요';
+      note = cnt[maker] ? '뉴스와 보도자료를 날짜순으로 한 줄에 모아 봐요' : '최근 1주일 동안 들어온 소식이 아직 없어요';
     } else {
-      list = all.filter(i => i.status);
-      title = '🎬 영상화 후보';
-      note = list.length ? `${list.length}건 · 노션에서 결정한 소식이 모여요` : '아직 결정한 소식이 없어요';
+      list = all.filter(i => picks.includes(i.notion || i.url || i.title));
+      title = '☆ 찜한 소식';
+      note = list.length ? `${list.length}건` : '카드 오른쪽 위 ☆를 누르면 여기로 모여요';
+      sub = list.length ? `<div class="tools"><button class="c1" data-act="copy">콘텐츠 제작으로 넘기기</button><button class="c2" data-act="clear">찜 비우기</button><small>찜은 이 브라우저에만 저장돼요. "넘기기"를 누르면 목록이 복사되고, Claude 채팅에 붙여 넣으면 칸반 "기획" 카드로 만들어 드려요.</small></div>` : '';
     }
     $('sub').innerHTML = sub; $('sub').style.display = sub ? '' : 'none';
     $('secTitle').textContent = title; $('secSub').textContent = note;
@@ -246,9 +280,14 @@
     $('grid').innerHTML = html || '<span class="empty">소식이 없어요</span>';
     $('chips').innerHTML = REGIONS.map(r => `<button class="chip${r === cur ? ' on' : ''}" data-r="${r}">${r}</button>`).join('');
     document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
+    const n = pickedItems().length; $('cartN').textContent = n; $('pickN').textContent = n ? n : ''; $('cart').style.display = n && tab !== 'pick' ? 'flex' : 'none';
   };
   document.body.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.star) { const id = b.dataset.star; picks = picks.includes(id) ? picks.filter(x => x !== id) : [...picks, id]; savePicks(); render(); return; }
+    if (b.dataset.act === 'copy') { doCopy(); return; }
+    if (b.dataset.act === 'view') { tab = 'pick'; render(); document.getElementById('tabs').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (b.dataset.act === 'clear') { picks = []; savePicks(); render(); return; }
     if (b.dataset.more) { const c = b.closest('.card'); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? '접기 ▴' : '자세히 보기 ▾'; return; }
     if (b.dataset.r) cur = b.dataset.r;
     else if (b.dataset.t) tab = b.dataset.t;
