@@ -1,6 +1,533 @@
 {
- "updated": "2026-12-17T06:08:24+09:00",
+ "updated": "2026-12-18T06:07:41+09:00",
  "items": [
+  {
+   "title": "제네시스 G80 하이브리드 판매 시작 · 352마력, 1회 주유 1,029km",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62561",
+   "kind": "news",
+   "makers": [
+    "제네시스"
+   ],
+   "type": "도움 정보",
+   "mind": "드디어 G80도 하이브리드… 가솔린 계약한 사람은 억울하겠다",
+   "q": "6,880만 원부터인데 세제혜택 받으면 가솔린과 실제 차이는 얼마일까?",
+   "ytitle": "G80 하이브리드 나왔다, 가솔린 대신 이걸 사야 하는 이유",
+   "minds": {
+    "가려운 곳": "가솔린 G80과 하이브리드 중 뭘 사야 할지 가격·연비로 판단이 안 됨",
+    "도움 정보": "출력 16%·연비 34% 개선, 복합연비 14.1km/L(18인치 2WD), 6,880만 원부터(세제혜택 전)"
+   },
+   "next": [
+    "GV80 하이브리드와 같은 시스템일까?",
+    "출고 대기는 얼마나 걸릴까?"
+   ],
+   "hook": "G80 사려고 기다리던 분들, 오늘이 바로 그날이에요.",
+   "angle": "가솔린 vs 하이브리드 총비용 비교와 기자 출신 시선의 구매 타이밍 정리",
+   "top": 1,
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81acb5d6d434407645eb"
+  },
+  {
+   "title": "현대차·GM, 신차 공동 개발 2년 만에 중단",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62563",
+   "kind": "news",
+   "makers": [
+    "현대",
+    "쉐보레"
+   ],
+   "type": "궁금증",
+   "mind": "요란하게 손잡더니 결국 없던 일이 됐네",
+   "q": "공동 개발하던 픽업·전기 밴은 이제 현대차 혼자 만들까?",
+   "ytitle": "현대차와 GM이 갈라선 진짜 이유, 연 80만 대 계획은 어디로",
+   "minds": {
+    "가려운 곳": "제휴가 깨지면 국내 소비자에게 뭐가 달라지는지 모름",
+    "도움 정보": "연 80만 대 규모 5종 공동 개발이 의사결정 속도·전기차 수요 둔화로 멈춤. 다른 협력은 계속 논의"
+   },
+   "next": [
+    "한국GM 국내 생산에는 영향이 있을까?",
+    "중남미 픽업 계획은 백지화일까?"
+   ],
+   "hook": "세계 3위와 5위 자동차 회사의 동맹이 2년 만에 끝났어요.",
+   "angle": "자동차 동맹이 깨지는 패턴과 한국GM·현대차에 남는 숙제",
+   "top": 2,
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a8191ae70da68844c225b"
+  },
+  {
+   "title": "미국 상원, 중국차 판매 금지법 만장일치 통과 · 최소 2042년까지",
+   "region": "미국",
+   "src": "한국경제",
+   "date": "12/17",
+   "url": "https://www.hankyung.com/article/202612177420i",
+   "kind": "news",
+   "makers": [
+    "BYD",
+    "지리",
+    "볼보",
+    "벤츠"
+   ],
+   "type": "궁금증",
+   "mind": "미국은 중국차를 아예 막는데 한국은 들어오게 두네",
+   "q": "중국 지분이 있는 볼보·벤츠도 미국에서 못 팔게 될까?",
+   "ytitle": "미국은 중국차를 2042년까지 막았다, 한국은 괜찮을까",
+   "minds": {
+    "가려운 곳": "중국차 규제가 현대차·기아와 한국 소비자에게 어떤 의미인지 헷갈림",
+    "도움 정보": "커넥티드차량 보안법: 중국 설계·제조 차 판매 금지, 상무부가 무기한 연장 가능. 하원 표결·대통령 서명 남음"
+   },
+   "next": [
+    "중국 지분 기준은 몇 %부터 적용될까?",
+    "한국에 들어온 BYD·지커는 영향이 있을까?"
+   ],
+   "hook": "미국 국회가 여야 한 명도 빠짐없이 찬성했어요.",
+   "angle": "미국·유럽·한국의 중국차 대응 비교와 국내 시장에 미칠 영향",
+   "top": 3,
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81cd8bc5e56b7e204d78"
+  },
+  {
+   "title": "현대차그룹 임원 232명 인사 · 41%가 기술통, 삼성 출신 AI 전문가 영입",
+   "region": "국내",
+   "src": "한국경제",
+   "date": "12/17",
+   "url": "https://www.hankyung.com/article/2026121772631",
+   "kind": "news",
+   "makers": [
+    "현대",
+    "기아"
+   ],
+   "type": "단신",
+   "mind": "차는 엔지니어가, 소프트웨어는 외부 사람이 맡는 구조구나",
+   "q": "삼성 출신이 맡는 현대오토에버는 차 소프트웨어를 어떻게 바꿀까?",
+   "ytitle": "현대차가 삼성 사람을 데려온 이유, 내 차 소프트웨어가 바뀐다",
+   "minds": {
+    "가려운 곳": "임원 인사가 실제 차 품질·업데이트와 무슨 관계인지 모름",
+    "도움 정보": "신규 임원 179명 중 27%가 R&D·품질·생산기술. 현대오토에버 대표 신계영(전 삼성SDS)"
+   },
+   "next": [
+    "품질본부장 승진이 리콜 감소로 이어질까?"
+   ],
+   "hook": "현대차 인사 명단을 보면 내년 신차가 보여요.",
+   "angle": "인사로 읽는 현대차그룹의 SDV 전략",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a819aab6ff61cd5d48c7d"
+  },
+  {
+   "title": "'제네시스 V8의 부활' 마그마 GT, 고성능 브랜드 확장 가능성",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62568",
+   "kind": "news",
+   "makers": [
+    "제네시스"
+   ],
+   "type": "궁금증",
+   "mind": "제네시스가 V8 슈퍼카라니, 진짜 나오면 대박이다",
+   "q": "마그마 GT는 실제 양산까지 갈 수 있을까?",
+   "ytitle": "제네시스가 V8을 다시 꺼냈다, 마그마 GT는 진짜 나올까",
+   "minds": {
+    "가려운 곳": "콘셉트카인지 양산차인지, 언제 살 수 있는지 정보가 흩어져 있음",
+    "도움 정보": "마그마 GT를 출발점으로 제네시스 고성능 라인 확장 가능성 분석"
+   },
+   "next": [
+    "가격대는 포르쉐 911과 비슷할까?"
+   ],
+   "hook": "사라졌던 제네시스 V8이 돌아올지도 몰라요.",
+   "angle": "제네시스 마그마 전략 정리와 해외 고성능 브랜드 비교",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a8199a45ee2db22e8c46e"
+  },
+  {
+   "title": "아이오닉 소형부터 대형까지 충돌 평가 별 다섯",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62562",
+   "kind": "news",
+   "makers": [
+    "현대"
+   ],
+   "type": "도움 정보",
+   "mind": "전기차 화재가 무서웠는데 안전 평가는 좋네",
+   "q": "해외 별 다섯인데 국내 평가는 왜 등급이 다르게 나올까?",
+   "ytitle": "아이오닉 전 차종 별 다섯, 전기차 안전 걱정 덜어도 될까",
+   "minds": {
+    "가려운 곳": "충돌 평가 등급이 실제 안전과 어떻게 이어지는지 모름",
+    "도움 정보": "아이오닉 라인업 전반이 해외 충돌 평가에서 최고 등급 확보"
+   },
+   "next": [
+    "배터리 화재 안전도 평가에 들어갈까?"
+   ],
+   "hook": "작은 차든 큰 차든 별 다섯이에요.",
+   "angle": "KNCAP·유로NCAP·IIHS 기준 차이와 아이오닉 성적표",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81389088ea43f3a452ed"
+  },
+  {
+   "title": "벤츠 AMG G 63 마누팍투어 다크 나이트 에디션 국내 출시",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62553",
+   "kind": "news",
+   "makers": [
+    "벤츠"
+   ],
+   "type": "단신",
+   "mind": "유광·무광 섞은 검은 G바겐, 사진만 봐도 멋있다",
+   "q": "한정판이면 몇 대만 들어오고 가격은 얼마나 더 비쌀까?",
+   "ytitle": "G바겐 끝판왕 다크 나이트, 일반 G 63과 뭐가 다를까",
+   "minds": {
+    "가려운 곳": "스페셜 에디션이 일반 모델과 무엇이 다른지 한눈에 안 보임",
+    "도움 정보": "유광·무광 조합 외장의 G 63 마누팍투어 에디션 국내 출시"
+   },
+   "next": [
+    "중고 시세가 잘 지켜질까?"
+   ],
+   "hook": "G바겐을 검정 하나로 이렇게 다르게 만들 수 있어요.",
+   "angle": "스페셜 에디션 디테일 비교와 국내 G바겐 수요",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a813890d0c8e7f0a9606e"
+  },
+  {
+   "title": "MINI, 아마존 생성형 AI로 '대화하는' 음성 비서 탑재",
+   "region": "유럽",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62564",
+   "kind": "news",
+   "makers": [
+    "MINI",
+    "BMW"
+   ],
+   "type": "궁금증",
+   "mind": "차에서 말로 다 되면 편하겠지만 한국어는 잘 알아들을까?",
+   "q": "국내 MINI에도 한국어로 들어올까?",
+   "ytitle": "MINI가 말을 알아듣기 시작했다, 차 안 AI 비서 어디까지 왔나",
+   "minds": {
+    "가려운 곳": "차 음성 비서가 늘 명령어만 알아들어 답답함",
+    "도움 정보": "아마존 생성형 AI 기반으로 명령이 아닌 대화형 음성 제어로 진화"
+   },
+   "next": [
+    "BMW 다른 차에도 들어갈까?",
+    "대화 내용은 어디에 저장될까?"
+   ],
+   "hook": "이제 차한테 명령하지 말고 그냥 말 거세요.",
+   "angle": "브랜드별 차량 AI 비서 비교(현대·BMW·벤츠·테슬라)",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81eba363c7be00cb6855"
+  },
+  {
+   "title": "리비안, 월 6만 7천 원 주행보조 배포 · 테슬라 FSD에 도전",
+   "region": "미국",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62566",
+   "kind": "news",
+   "makers": [
+    "테슬라"
+   ],
+   "type": "궁금증",
+   "mind": "이제 주행보조도 넷플릭스처럼 구독하는 시대네",
+   "q": "구독형 주행보조가 국내 브랜드에도 생길까?",
+   "ytitle": "주행보조도 월 구독? 리비안이 테슬라 FSD에 도전장",
+   "minds": {
+    "가려운 곳": "FSD류 기능을 사야 할지 구독해야 할지 판단이 어려움",
+    "도움 정보": "리비안이 월 구독형 고급 주행보조 배포, FSD와 가격 경쟁"
+   },
+   "next": [
+    "테슬라 FSD 구독료와 비교하면?"
+   ],
+   "hook": "한 달 6만 원이면 차가 알아서 달려요. 진짜일까요?",
+   "angle": "구독형 자율주행 비교와 한국 도입 가능성",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a810d8382e9e27add30ec"
+  },
+  {
+   "title": "현대차 로봇 아틀라스, 떨어진 부품 줍고 스스로 분류",
+   "region": "미국",
+   "src": "오토헤럴드",
+   "date": "12/17",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62559",
+   "kind": "news",
+   "makers": [
+    "현대"
+   ],
+   "type": "단신",
+   "mind": "로봇이 눈치까지 생기면 공장 사람은 어떻게 되지",
+   "q": "아틀라스는 언제 현대차 공장에 실제로 투입될까?",
+   "ytitle": "눈치 생긴 로봇 아틀라스, 현대차 공장은 이렇게 바뀐다",
+   "minds": {
+    "가려운 곳": "로봇 공장이 차 품질·가격에 무슨 영향인지 모름",
+    "도움 정보": "보스턴다이나믹스 아틀라스, 떨어진 부품 인식·회수·분류 시연"
+   },
+   "next": [
+    "테슬라 옵티머스와 비교하면?"
+   ],
+   "hook": "떨어뜨린 부품을 로봇이 알아서 주워요.",
+   "angle": "자동차 공장 휴머노이드 경쟁(현대·테슬라·볼보)",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a8198bf71ee0d11d4bc6d"
+  },
+  {
+   "title": "이탈리아 정부, 내년 1월 스텔란티스 불러 국내 계획 점검",
+   "region": "유럽",
+   "src": "로이터",
+   "date": "12/17",
+   "url": "https://www.reuters.com/world/italy-government-summon-stellantis-january-review-company-plans-country-2026-12-17/",
+   "kind": "news",
+   "makers": [
+    "지프",
+    "푸조",
+    "마세라티"
+   ],
+   "type": "단신",
+   "mind": "스텔란티스 진짜 위기구나",
+   "q": "마세라티·지프 국내 판매에도 영향이 올까?",
+   "ytitle": "정부가 직접 부른다, 스텔란티스에 무슨 일이",
+   "minds": {
+    "가려운 곳": "스텔란티스 브랜드 차를 사도 되는지 불안함",
+    "도움 정보": "이탈리아 정부가 1월 스텔란티스를 소환해 생산 계획 점검 예정"
+   },
+   "next": [
+    "이탈리아 공장 축소 계획이 있을까?"
+   ],
+   "hook": "한 나라 정부가 자동차 회사를 불러 세웠어요.",
+   "angle": "스텔란티스 위기 총정리와 국내 브랜드 영향",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81df86a3d82385315ef5"
+  },
+  {
+   "title": "폭스바겐 투자자들, 포르쉐·피에히 가문 승계에 반기",
+   "region": "유럽",
+   "src": "로이터",
+   "date": "12/17",
+   "url": "https://www.reuters.com/business/finance/volkswagen-investors-challenge-porsche-piech-dynasty-over-succession-2026-12-17/",
+   "kind": "news",
+   "makers": [
+    "폭스바겐",
+    "포르쉐"
+   ],
+   "type": "단신",
+   "mind": "폭스바겐도 결국 가문 회사였구나",
+   "q": "가문 지배가 흔들리면 포르쉐·폭스바겐 전략도 바뀔까?",
+   "ytitle": "폭스바겐을 지배하는 두 가문, 투자자들이 반기를 들었다",
+   "minds": {
+    "가려운 곳": "폭스바겐그룹 지배구조가 복잡해 이해가 어려움",
+    "도움 정보": "투자자들이 포르쉐-피에히 가문의 승계 구도에 이의 제기(로이터 단독)"
+   },
+   "next": [
+    "폭스바겐 임금 협상 결렬과도 연결될까?"
+   ],
+   "hook": "세계 2위 자동차 그룹 뒤에는 두 가문이 있어요.",
+   "angle": "폭스바겐그룹 지배구조와 연말 위기 이슈 묶음",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a818ca3e2dc8b58581560"
+  },
+  {
+   "title": "BYD, 영국 중국산 전기차 관세 인상 타격 경고",
+   "region": "유럽",
+   "src": "Automotive News",
+   "date": "12/17",
+   "url": "https://www.autonews.com/byd/ane-byd-uk-tariff-warning-china-evs-1217/",
+   "kind": "news",
+   "makers": [
+    "BYD"
+   ],
+   "type": "단신",
+   "mind": "미국·유럽 다 막히면 BYD가 한국에 더 힘주겠네",
+   "q": "관세 막힌 중국차가 한국으로 몰려올까?",
+   "ytitle": "영국까지 관세 올린다, 갈 곳 잃은 중국 전기차는 한국으로?",
+   "minds": {
+    "가려운 곳": "중국 전기차 가격이 한국에서 더 내려갈지 궁금함",
+    "도움 정보": "BYD가 영국의 중국산 EV 관세 인상에 따른 실적 타격 경고"
+   },
+   "next": [
+    "BYD 국내 가격 정책이 바뀔까?"
+   ],
+   "hook": "중국 전기차가 갈 수 있는 나라가 줄고 있어요.",
+   "angle": "각국 중국차 관세 지도와 한국 시장 영향",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81ccbbe9d5e5e71bf2f6"
+  },
+  {
+   "title": "샤오미 자동차, 영국 출시 준비",
+   "region": "유럽",
+   "src": "오토카",
+   "date": "12/17",
+   "url": "https://www.autocar.co.uk/car-news/new-cars/chinas-xiaomi-brand-gears-uk-launch",
+   "kind": "news",
+   "makers": [],
+   "type": "궁금증",
+   "mind": "샤오미 SU7 한국에서도 보고 싶다",
+   "q": "유럽 다음은 한국 진출일까?",
+   "ytitle": "샤오미 자동차가 유럽 간다, 한국 출시는 언제?",
+   "minds": {
+    "가려운 곳": "샤오미 차를 한국에서 살 수 있는지 모름",
+    "도움 정보": "샤오미가 영국 시장 출시를 준비 중"
+   },
+   "next": [
+    "영국 가격은 테슬라 모델 3보다 쌀까?"
+   ],
+   "hook": "스마트폰 회사 샤오미가 유럽 도로를 달려요.",
+   "angle": "중국 IT 기업 자동차의 해외 진출 순서와 한국 가능성",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81aa87dbce92f4c9bcfc"
+  },
+  {
+   "title": "BYD, 말레이시아 첫 현지 조립차로 하이브리드 픽업 선택",
+   "region": "중국",
+   "src": "닛케이",
+   "date": "12/17",
+   "url": "https://asia.nikkei.com/business/automobiles/why-byd-chose-a-hybrid-pickup-for-its-1st-malaysia-assembled-vehicle",
+   "kind": "news",
+   "makers": [
+    "BYD"
+   ],
+   "type": "단신",
+   "mind": "BYD가 전기차만 파는 줄 알았는데 픽업까지",
+   "q": "BYD 하이브리드 픽업이 한국에도 들어올까?",
+   "ytitle": "BYD가 픽업트럭을? 동남아에서 벌어지는 일",
+   "minds": {
+    "가려운 곳": "BYD 라인업이 어디까지 넓어지는지 모름",
+    "도움 정보": "BYD 말레이시아 첫 조립 차종은 하이브리드 픽업(샤크)"
+   },
+   "next": [
+    "KGM 픽업과 경쟁할 수 있을까?"
+   ],
+   "hook": "전기차 회사 BYD가 픽업트럭으로 승부를 걸어요.",
+   "angle": "동남아 픽업 시장과 BYD 전략",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a819fa3d8ffaa2c4808e9"
+  },
+  {
+   "title": "BYD, 베트남에 1억 3천만 달러 배터리 공장 가동",
+   "region": "중국",
+   "src": "로이터",
+   "date": "12/17",
+   "url": "https://www.reuters.com/markets/emerging/kim-long-byd-open-130-million-ev-battery-plant-vietnam-2026-12-17/",
+   "kind": "news",
+   "makers": [
+    "BYD"
+   ],
+   "type": "단신",
+   "mind": "BYD가 동남아를 다 잡으려는구나",
+   "q": "동남아 공장이 늘면 BYD 차 값이 더 내려갈까?",
+   "ytitle": "BYD가 베트남에 배터리 공장, 동남아 장악 시작",
+   "minds": {
+    "가려운 곳": "중국 밖 BYD 생산이 어디까지 늘었는지 모름",
+    "도움 정보": "베트남 킴롱과 BYD가 1억 3천만 달러 규모 EV 배터리 공장 가동"
+   },
+   "next": [
+    "한국 배터리 업체에 위협이 될까?"
+   ],
+   "hook": "BYD 공장 지도가 빠르게 넓어지고 있어요.",
+   "angle": "BYD 해외 생산 거점 정리",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81719f57d5dfcdd98aff"
+  },
+  {
+   "title": "테슬라, 캘리포니아에 운전자 없는 차 시험 허가 신청",
+   "region": "미국",
+   "src": "블룸버그",
+   "date": "12/17",
+   "url": "https://news.bloomberglaw.com/california-brief/tesla-seeks-californias-blessing-to-test-driverless-cars-1",
+   "kind": "news",
+   "makers": [
+    "테슬라"
+   ],
+   "type": "궁금증",
+   "mind": "유럽 FSD 승인에 이어 무인 테스트까지 빠르다",
+   "q": "한국 FSD는 감독형인데 무인까지 오려면 얼마나 걸릴까?",
+   "ytitle": "테슬라가 운전석을 비우려 한다, 캘리포니아 허가 신청",
+   "minds": {
+    "가려운 곳": "테슬라 자율주행 단계가 어디까지 왔는지 헷갈림",
+    "도움 정보": "테슬라가 캘리포니아 차량국에 무인 자율주행 시험 허가 신청"
+   },
+   "next": [
+    "웨이모와는 어떤 차이가 있을까?"
+   ],
+   "hook": "테슬라가 운전석 없는 시험을 하겠다고 나섰어요.",
+   "angle": "테슬라 자율주행 진행표(미국·유럽·한국)",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a81c0866ae43ff2e07f89"
+  },
+  {
+   "title": "스텔란티스 재고 과잉, 미국 판매 반등 어려워져",
+   "region": "미국",
+   "src": "Automotive News",
+   "date": "12/17",
+   "url": "https://www.autonews.com/stellantis/an-stellantis-production-downtime-sales-performace-1217/",
+   "kind": "news",
+   "makers": [
+    "지프"
+   ],
+   "type": "단신",
+   "mind": "재고 많으면 지프 할인 더 하겠네",
+   "q": "미국 재고 문제가 국내 지프 할인으로 이어질까?",
+   "ytitle": "지프 재고가 넘친다, 지금 사면 이득일까",
+   "minds": {
+    "가려운 곳": "수입차 할인 시기를 언제 잡아야 할지 모름",
+    "도움 정보": "재고 과잉으로 2018년 이후 첫 미국 판매 증가 가능성이 낮아짐"
+   },
+   "next": [
+    "국내 연말 지프 프로모션은?"
+   ],
+   "hook": "차가 너무 많이 남아서 공장이 멈췄어요.",
+   "angle": "재고와 할인 관계, 연말 수입차 구매 팁",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a813789ffe4b26c77ce08"
+  },
+  {
+   "title": "미국 BMW 딜러, 무단 신용조회로 60만 달러 배상 판결",
+   "region": "미국",
+   "src": "Automotive News",
+   "date": "12/17",
+   "url": "https://www.autonews.com/retail/an-bmw-dealership-credit-report-verdict-1217/",
+   "kind": "news",
+   "makers": [
+    "BMW"
+   ],
+   "type": "가려운 곳",
+   "mind": "차 보러 갔다가 내 신용정보가 털릴 수도 있구나",
+   "q": "한국 전시장에서도 동의 없이 신용조회를 할 수 있을까?",
+   "ytitle": "차 보러 갔는데 신용조회? 미국 딜러 8억 배상 판결",
+   "minds": {
+    "가려운 곳": "전시장 상담 때 개인정보를 어디까지 줘야 하는지 모름",
+    "도움 정보": "고객 동의 없는 신용조회에 60만 달러 배상 판결"
+   },
+   "next": [
+    "국내 할부 상담 때 신용조회는 언제 하나?"
+   ],
+   "hook": "차 견적만 받았는데 신용조회가 됐다면요?",
+   "angle": "전시장 상담 시 개인정보·신용조회 체크리스트",
+   "added": "2026-12-18",
+   "new": true,
+   "notion": "https://www.notion.so/439ccf735c3a8122955fe9e04048f4e7"
+  },
   {
    "title": "현대차 '더 뉴 싼타페' 공개 · 242마력 차세대 하이브리드, 복합연비 15.6km/L",
    "region": "국내",
@@ -27,7 +554,7 @@
    "angle": "고양 전시차 실물 리뷰 + 쏘렌토 하이브리드와 숫자 비교",
    "top": 1,
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81e38690eb586d7eed69"
   },
   {
@@ -54,7 +581,7 @@
    "angle": "중국산 PHEV vs 국산 하이브리드, 같은 돈이면 뭘 살까",
    "top": 2,
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81a88479eae1e81cdb2a"
   },
   {
@@ -85,8 +612,38 @@
    "angle": "전기차 오너 충전 불편 해결 가이드 + PnC 실사용",
    "top": 3,
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81bba09aef259a6c8045"
+  },
+  {
+   "title": "아우디 코리아, '아우디 A6' 2026 자동차안전도평가 최고 등급 '1등급' 획득",
+   "region": "국내",
+   "src": "아우디",
+   "date": "12/16",
+   "url": "",
+   "kind": "press",
+   "makers": [
+    "아우디"
+   ],
+   "mind": "아우디 A6가 2026 자동차안전도평가(KNCAP)에서 종합 1등급을 받았다는 소식",
+   "added": "2026-12-17",
+   "new": false,
+   "notion": ""
+  },
+  {
+   "title": "볼보자동차코리아, 한국영유아보육·교육진흥원에 패밀리 세이프티 캠페인 운영 기금 전달",
+   "region": "국내",
+   "src": "볼보",
+   "date": "12/16",
+   "url": "",
+   "kind": "press",
+   "makers": [
+    "볼보"
+   ],
+   "mind": "볼보자동차코리아가 어린이 교통안전 캠페인 운영 기금을 전달했다는 소식",
+   "added": "2026-12-17",
+   "new": false,
+   "notion": ""
   },
   {
    "title": "폭스바겐 임금 협상 결렬 · 1월 파업 가능성",
@@ -112,7 +669,7 @@
    "hook": "폭스바겐 노사가 협상 테이블을 떠났어요.",
    "angle": "국내외 완성차 노사 갈등 비교",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81569433e3633f42a2ee"
   },
   {
@@ -139,7 +696,7 @@
    "hook": "중국에선 이 가격에 505km 전기 세단을 팝니다.",
    "angle": "중국 전기차 가격 경쟁 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81bd8d79cf8189f7aa40"
   },
   {
@@ -166,7 +723,7 @@
    "hook": "폭스바겐 두뇌가 중국에서 옵니다.",
    "angle": "자동차 소프트웨어 주도권 이야기",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81db911bdcf4a1789404"
   },
   {
@@ -193,7 +750,7 @@
    "hook": "고장 안 나기로 유명한 토요타가 엔진 문제를 인정했어요.",
    "angle": "국내 리콜 확인하는 법 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81e2b847eb41807c3833"
   },
   {
@@ -221,7 +778,7 @@
    "hook": "중국 차 사면 내 정보가 넘어갈까? 지커에게 직접 물었어요.",
    "angle": "중국차 보안 걱정 팩트체크",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81fe8525e128de0b1f16"
   },
   {
@@ -250,7 +807,7 @@
    "hook": "유럽 27개국이 테슬라 손을 들어줬어요. 이제 한국 차례일까요?",
    "angle": "테슬라 vs 현대차 자율주행 시간표 비교",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81109dddf6753005e1f6"
   },
   {
@@ -277,7 +834,7 @@
    "hook": "작동은 확인됐는데, 원인은 아무도 몰라요.",
    "angle": "주행보조 안전하게 쓰는 법",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a811294b1f9b5b969aba4"
   },
   {
@@ -302,7 +859,7 @@
    "hook": "콘셉트카가 그대로 도로에 나온다면 믿으시겠어요?",
    "angle": "유럽 레트로 소형차 붐 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a811f9e58c2428a5e637a"
   },
   {
@@ -327,7 +884,7 @@
    "hook": "내연기관 사형 선고, 유예될 수도 있어요.",
    "angle": "내연기관 규제 변화와 내 차 고르기",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a812582f1da683e4db1d9"
   },
   {
@@ -355,7 +912,7 @@
    "hook": "아우디가 처음으로 미국에 공장을 짓습니다.",
    "angle": "관세 시대 완성차 공장 이동 정리",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a813eb695e69851f54782"
   },
   {
@@ -382,7 +939,7 @@
    "hook": "사람보다 먼저 이상을 알아챈 건 네 발 달린 로봇이었어요.",
    "angle": "현대차그룹 로봇 공장 현황 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a814aaae0d10d4a2bbcf7"
   },
   {
@@ -407,7 +964,7 @@
    "hook": "별 2개, 숫자만 보고 판단하면 안 돼요.",
    "angle": "충돌평가 별점 읽는 법(국내 평가와 비교)",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a815b9a14e1490b0bdc91"
   },
   {
@@ -435,7 +992,7 @@
    "hook": "BMW 디자인을 18년 이끈 사람이 바뀝니다.",
    "angle": "BMW 디자인 변천사 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a8187ac37ce918a991f8d"
   },
   {
@@ -462,7 +1019,7 @@
    "hook": "911만큼은 끝까지 엔진입니다.",
    "angle": "스포츠카 전동화 흐름 정리",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a818d8da6fd2ac6b2903b"
   },
   {
@@ -490,7 +1047,7 @@
    "hook": "전기차, 올해 살까 내년에 살까. 답이 숫자로 나왔어요.",
    "angle": "전기차 구매 타이밍 가이드(보조금·세액공제·배터리 구독)",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a8192a0e9ddeac6f87236"
   },
   {
@@ -517,7 +1074,7 @@
    "hook": "북미 공장 9곳이 한꺼번에 멈춥니다.",
    "angle": "스텔란티스 위기 쇼츠",
    "added": "2026-12-17",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/438ccf735c3a81b0a27cf247df4c830a"
   },
   {
