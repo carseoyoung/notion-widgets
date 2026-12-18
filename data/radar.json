@@ -1,6 +1,490 @@
 {
- "updated": "2026-12-18T06:07:41+09:00",
+ "updated": "2026-12-19T06:08:51+09:00",
  "items": [
+  {
+   "title": "현대차 '더 뉴 싼타페' 계약 시작 · 가솔린 3,856만 원·하이브리드 4,314만 원부터",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62584",
+   "kind": "news",
+   "makers": [
+    "현대"
+   ],
+   "type": "도움 정보",
+   "mind": "페이스리프트인데 값은 얼마나 올랐지? 지금 사도 되나?",
+   "q": "하이브리드 15.6km/L, 쏘렌토 하이브리드랑 비교하면 어느 쪽이 나을까?",
+   "ytitle": "더 뉴 싼타페 가격 나왔다! 트림별로 뭘 사야 이득일까",
+   "minds": {
+    "가려운 곳": "트림 5개·파워트레인 2개라 어떤 조합이 가성비인지 헷갈림",
+    "도움 정보": "전 트림 12.9인치 플레오스 커넥트·글레오 AI·에어백 10개 기본, 하이브리드는 시스템 출력 242마력"
+   },
+   "next": [
+    "테일게이트 장애물 감지는 실제로 얼마나 쓸모 있을까?",
+    "출고는 언제부터 시작될까?"
+   ],
+   "hook": "싼타페가 바뀌었는데, 제일 싼 트림부터 다 기본이 달라졌어요.",
+   "angle": "트림별 가격표 풀이 + 쏘렌토와 1:1 비교로 추천 트림 고르기",
+   "top": 1,
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a8157911bea8edade428b"
+  },
+  {
+   "title": "현대차 N, 후륜구동 GT 레이싱카 'Project N GT' 개발 선언",
+   "region": "국내",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/202612188242g",
+   "kind": "news",
+   "makers": [
+    "현대"
+   ],
+   "type": "궁금증",
+   "mind": "현대가 드디어 후륜 스포츠카를 만든다고?",
+   "q": "레이싱카가 나오면 도로용 후륜 N 스포츠카도 따라 나올까?",
+   "ytitle": "현대 N이 후륜 GT카를 만든다, 진짜 스포츠카의 시작일까",
+   "minds": {
+    "가려운 곳": "TCR 다음 단계가 뭔지, 왜 GT 레이스인지 설명이 부족함",
+    "도움 정보": "앞 엔진·뒷바퀴 굴림, 모터스포츠 전용 신규 플랫폼으로 개발하고 상세 사양·출전 시리즈는 내년에 공개"
+   },
+   "next": [
+    "어떤 GT 클래스(GT4·GT3)에 나갈까?",
+    "마그마 GT 콘셉트와는 어떤 관계일까?"
+   ],
+   "hook": "현대가 앞바퀴 굴림 레이스를 졸업합니다.",
+   "angle": "i30 N TCR부터 Project N GT까지 현대 모터스포츠 10년 흐름 정리",
+   "top": 2,
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a810694cefa7749660fa4"
+  },
+  {
+   "title": "BMW 신형 iX3, 생산 누적 10만 대 돌파 · 국내 인증 611km",
+   "region": "유럽",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62579",
+   "kind": "news",
+   "makers": [
+    "BMW"
+   ],
+   "type": "궁금증",
+   "mind": "노이어 클라쎄 iX3, 한국에선 언제 살 수 있지?",
+   "q": "국내 가격이 정해지면 테슬라 모델 Y보다 쌀까 비쌀까?",
+   "ytitle": "BMW iX3가 만들기 무섭게 팔리는 이유, 한국 인증 611km",
+   "minds": {
+    "가려운 곳": "국내 출시일·가격 정보가 아직 없음",
+    "도움 정보": "800V·원통형 셀 6세대 eDrive, 10→80% 충전 약 21분(최대 400kW), 국내 인증 주행거리 611km"
+   },
+   "next": [
+    "국내 충전기에서도 400kW 급속을 쓸 수 있을까?"
+   ],
+   "hook": "BMW 전기차가 공장을 24시간 돌려도 모자랍니다.",
+   "angle": "iX3 핵심 스펙과 국내 인증 숫자로 보는 '출시 전 체크리스트'",
+   "top": 3,
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a818e971fdca01d52614b"
+  },
+  {
+   "title": "현대차그룹, 새만금 AI 데이터센터 투자 5.8조→10조로 확대",
+   "region": "국내",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/2026121895611",
+   "kind": "news",
+   "makers": [
+    "현대",
+    "기아"
+   ],
+   "type": "궁금증",
+   "mind": "자동차 회사가 왜 데이터센터에 10조를 써?",
+   "q": "이 데이터센터가 생기면 자율주행이 실제로 빨라질까?",
+   "ytitle": "현대차가 새만금에 10조 붓는 진짜 이유",
+   "minds": {
+    "가려운 곳": "피지컬 AI가 자동차와 어떤 관계인지 와닿지 않음",
+    "도움 정보": "내년 3월 착공·2029년 가동 목표, 자율주행·로봇 데이터 학습용"
+   },
+   "next": [
+    "테슬라 도조 같은 슈퍼컴퓨터와 비슷한 역할일까?"
+   ],
+   "hook": "현대차의 다음 공장은 차를 안 만듭니다.",
+   "angle": "자율주행·로봇 경쟁에서 데이터센터가 왜 필요한지 쉽게 풀기",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a8128b5f9db7c49543388"
+  },
+  {
+   "title": "현대모비스 램프사업 분할 반대 매수청구 1.6조 · 자사주 소각 기대",
+   "region": "국내",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/2026121881096",
+   "kind": "news",
+   "makers": [
+    "현대"
+   ],
+   "type": "단신",
+   "mind": "램프 사업 판다더니 오히려 주주들한테 좋아졌다고?",
+   "q": "램프를 프랑스 회사가 만들면 현대차 헤드램프 품질은 달라질까?",
+   "ytitle": "현대모비스가 헤드램프 사업을 판다, 내 차엔 무슨 일이?",
+   "minds": {
+    "가려운 곳": "부품사 지분 이야기라 소비자 입장에서 의미를 알기 어려움",
+    "도움 정보": "램프 부문은 프랑스 OP모빌리티에 매각 추진, 매수가는 주당 40만 8,394원"
+   },
+   "next": [
+    "램프 부품 A/S 가격에도 영향이 있을까?"
+   ],
+   "hook": "현대차 헤드램프, 앞으로는 프랑스 회사가 만들 수도 있어요.",
+   "angle": "부품사 재편이 차 값·A/S에 주는 영향",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81eaa9e3df063132724c"
+  },
+  {
+   "title": "하나은행·현대차·기아, 해외 진출 협력사에 최대 4,000억 원 자금 지원",
+   "region": "국내",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/202612188344i",
+   "kind": "news",
+   "makers": [
+    "현대",
+    "기아"
+   ],
+   "type": "단신",
+   "mind": "협력사가 해외로 나가야 할 만큼 상황이 급한가?",
+   "q": "관세 때문에 부품사도 미국으로 옮겨야 하는 걸까?",
+   "ytitle": "현대차 협력사들이 해외로 가는 이유",
+   "minds": {
+    "가려운 곳": "협력사 해외 진출이 국내 일자리와 차 값에 어떤 영향인지 모름",
+    "도움 정보": "하나은행·현대차·기아가 각 100억 원씩 무역보험공사에 출연, 최대 4,000억 원 우대 보증"
+   },
+   "next": [
+    "국내 부품 공장은 줄어들게 될까?"
+   ],
+   "hook": "현대차가 부품사 이사 비용을 대신 내 줍니다.",
+   "angle": "관세 시대 부품 공급망 이동 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a819fbf6bc4ab7ca13e65"
+  },
+  {
+   "title": "볼보 ES90·EX90, 프리미엄 수입 전기차 시장 1위",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62532",
+   "kind": "news",
+   "makers": [
+    "볼보"
+   ],
+   "type": "도움 정보",
+   "mind": "7천만 원 넘는 볼보 전기차가 이렇게 잘 팔린다고?",
+   "q": "벤츠 EQE·BMW i5 대신 ES90을 고르는 이유는 뭘까?",
+   "ytitle": "볼보 ES90이 벤츠·BMW 전기차를 이긴 이유",
+   "minds": {
+    "가려운 곳": "플래그십 전기차 가격 대비 무엇이 다른지 비교 정보가 부족함",
+    "도움 정보": "9~11월 수입 전기차 3위·프리미엄 1위, ES90 인도 두 달 906대, 가격 7,294만~9,541만 원"
+   },
+   "next": [
+    "ES90 실제 겨울 주행거리는 얼마나 될까?"
+   ],
+   "hook": "수입 전기차 순위에 벤츠·BMW보다 볼보가 먼저 나옵니다.",
+   "angle": "ES90 vs 독일 프리미엄 전기 세단 가격·옵션 비교",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81abad0cfd843da645c0"
+  },
+  {
+   "title": "유럽 전기차 94%가 한·중 배터리 · 한국산 57%",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62570",
+   "kind": "news",
+   "makers": [],
+   "type": "도움 정보",
+   "mind": "K배터리가 아직 유럽에서 1등이네?",
+   "q": "그런데 왜 국내 전기차엔 중국 배터리가 점점 늘어날까?",
+   "ytitle": "유럽 전기차 절반 이상이 한국 배터리, 내 차는?",
+   "minds": {
+    "가려운 곳": "내 전기차에 어느 나라 배터리가 들어갔는지 확인하기 어려움",
+    "도움 정보": "프라운호퍼 ISI 조사, 2025년 유럽 신규 전기차 약 180만 대 중 한국산 57%·중국산 37%"
+   },
+   "next": [
+    "LFP 시대에도 한국 점유율이 유지될까?"
+   ],
+   "hook": "유럽 전기차 두 대 중 한 대에 한국 배터리가 들어가 있어요.",
+   "angle": "국내 판매 전기차별 배터리 제조사 지도",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a8168bb74d1dfa0862cbc"
+  },
+  {
+   "title": "르노 트윙고 전기차, 유로 NCAP 별 2개 · 측면 충돌 때 뒷문 열려",
+   "region": "유럽",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62574",
+   "kind": "news",
+   "makers": [
+    "르노코리아"
+   ],
+   "type": "가려운 곳",
+   "mind": "싸게 만들려고 안전을 뺀 거 아냐?",
+   "q": "국내에서 파는 저가 전기차들은 안전 평가가 어떨까?",
+   "ytitle": "2천만 원대 전기차의 함정, 유로 NCAP 별 2개",
+   "minds": {
+    "가려운 곳": "싼 전기차를 살 때 안전을 어떻게 확인해야 할지 모름",
+    "도움 정보": "충돌 보호 74%·사고 회피 43%, 운전자 보조 부족과 측면 충돌 시 뒷문 열림이 감점"
+   },
+   "next": [
+    "국내 KNCAP 결과는 어디서 볼 수 있을까?"
+   ],
+   "hook": "2만 유로도 안 되는 전기차, 안전 점수는 별 두 개였습니다.",
+   "angle": "저가 전기차 살 때 안전 체크 포인트",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a815fa0d5f2d8fb83c232"
+  },
+  {
+   "title": "BYD 덴자 Z, 뉘르부르크링 6분 50초 · 양산 전기차 최고 기록",
+   "region": "중국",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62580",
+   "kind": "news",
+   "makers": [
+    "BYD"
+   ],
+   "type": "궁금증",
+   "mind": "중국 전기차가 포르쉐 기록을 깼다고?",
+   "q": "이 정도 성능이면 BYD가 고성능 브랜드도 한국에 들여올까?",
+   "ytitle": "포르쉐를 이긴 중국 전기차, 덴자 Z의 정체",
+   "minds": {
+    "가려운 곳": "뉘르 기록이 실제 차 실력을 얼마나 보여 주는지 헷갈림",
+    "도움 정보": "덴자 Z 레이싱 6분 50.964초로 포르쉐 타이칸 터보 GT(6분 55.533초)를 앞섬, 최고 1,604마력"
+   },
+   "next": [
+    "양왕 U9 기록과는 어떻게 다를까?"
+   ],
+   "hook": "뉘르부르크링 양산 전기차 1등이 중국차로 바뀌었습니다.",
+   "angle": "중국 고성능 전기차 경쟁(덴자·양왕·샤오미) 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81dd8001fa522b52127d"
+  },
+  {
+   "title": "미국 하원도 중국차 금지법 통과 · 트럼프 서명만 남아",
+   "region": "미국",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/202612189180i",
+   "kind": "news",
+   "makers": [],
+   "type": "궁금증",
+   "mind": "미국은 중국차를 아예 막는데 한국은 괜찮을까?",
+   "q": "미국에 못 가는 중국차가 한국 시장으로 더 몰려올까?",
+   "ytitle": "미국은 중국차를 막았다, 한국은 어떻게 될까",
+   "minds": {
+    "가려운 곳": "미국 법이 한국 시장과 무슨 상관인지 연결이 안 됨",
+    "도움 정보": "하원 405대 7 통과, 최소 2042년까지 중국산 차 수입·생산·판매 금지, 상무부가 5년씩 연장 가능"
+   },
+   "next": [
+    "미국에서 생산하는 볼보·폴스타 차량도 영향이 있을까?"
+   ],
+   "hook": "미국 의회가 405대 7로 중국차 문을 닫았습니다.",
+   "angle": "미·유럽·한국의 중국차 대응 비교",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81e8aa60d1271707d128"
+  },
+  {
+   "title": "폭스바겐 독일 임금협상 또 결렬 · 1월 파업 가능성",
+   "region": "유럽",
+   "src": "한국경제",
+   "date": "12/18",
+   "url": "https://www.hankyung.com/article/2026121895071",
+   "kind": "news",
+   "makers": [
+    "폭스바겐"
+   ],
+   "type": "단신",
+   "mind": "폭스바겐이 그렇게 어렵나?",
+   "q": "독일 공장 파업이 국내 폭스바겐 출고에도 영향을 줄까?",
+   "ytitle": "폭스바겐이 임금 동결을 요구한 이유",
+   "minds": {
+    "가려운 곳": "독일 노사 문제가 국내 소비자에게 어떤 의미인지 알기 어려움",
+    "도움 정보": "회사는 임금 동결·수당 폐지·주 35시간 유연 근무를 요구, 다음 협상은 1월 7일"
+   },
+   "next": [
+    "국내 수입 모델 중 독일 생산 차종은 무엇일까?"
+   ],
+   "hook": "폭스바겐이 직원들에게 월급을 올려 줄 수 없다고 했습니다.",
+   "angle": "유럽 완성차 구조조정 흐름 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81f39aaad084232fd9d4"
+  },
+  {
+   "title": "포드 머스탱 34만 대 리콜 · 조수석 에어백 커버 안 열릴 수 있어",
+   "region": "미국",
+   "src": "로이터",
+   "date": "12/18",
+   "url": "https://www.claimsjournal.com/news/national/2026/12/18/341939.htm",
+   "kind": "news",
+   "makers": [
+    "포드"
+   ],
+   "type": "도움 정보",
+   "mind": "국내에 들어온 머스탱도 해당될까?",
+   "q": "에어백 커버가 안 열리면 실제로 얼마나 위험할까?",
+   "ytitle": "머스탱 34만 대 리콜, 내 차도 해당될까",
+   "minds": {
+    "가려운 곳": "국내 차주는 리콜 대상인지 확인하는 방법을 모름",
+    "도움 정보": "2018~2023년 생산 일부 머스탱, 조수석 에어백 도어가 절개선대로 안 열릴 수 있음, 수리 방법은 아직 개발 중"
+   },
+   "next": [
+    "국내 리콜 여부는 자동차리콜센터에서 확인할 수 있을까?"
+   ],
+   "hook": "머스탱 조수석 에어백, 터져도 제대로 안 열릴 수 있습니다.",
+   "angle": "리콜 확인 방법과 국내 적용 절차 안내",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81418971e69bf78a93c8"
+  },
+  {
+   "title": "볼보, 청두 공장·벨기에 겐트 공장 지분 75%를 지리에 매각",
+   "region": "유럽",
+   "src": "CnEVPost",
+   "date": "12/18",
+   "url": "https://cnevpost.com/2026/12/18/volvo-sell-chengdu-plant-ghent-stake-geely/",
+   "kind": "news",
+   "makers": [
+    "볼보",
+    "지리"
+   ],
+   "type": "궁금증",
+   "mind": "볼보가 공장까지 팔 정도로 힘든가?",
+   "q": "공장이 지리 소유가 되면 볼보 품질은 그대로일까?",
+   "ytitle": "볼보가 공장을 지리에 판다, 볼보는 괜찮을까",
+   "minds": {
+    "가려운 곳": "볼보와 지리의 관계가 복잡해 이해하기 어려움",
+    "도움 정보": "겐트 지분 75%는 3억 4,300만 유로, 청두 공장은 14억 2,800만 위안, 두 곳 모두 위탁 생산은 계속"
+   },
+   "next": [
+    "국내에 들어오는 볼보는 어느 공장에서 만들까?"
+   ],
+   "hook": "볼보가 자기 공장을 지리에 팝니다.",
+   "angle": "볼보·지리·폴스타 지배 구조와 생산지 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a812f90e6d6cd4ba8fcb2"
+  },
+  {
+   "title": "중국 12월 신에너지차 소매 124만 대 예상 · 12개월 연속 감소",
+   "region": "중국",
+   "src": "CnEVPost",
+   "date": "12/18",
+   "url": "https://cnevpost.com/2026/12/18/cpca-forecasts-china-dec-nev-retail-1-24-million/",
+   "kind": "news",
+   "makers": [],
+   "type": "단신",
+   "mind": "중국 전기차도 이제 꺾이는 거야?",
+   "q": "내수가 줄면 중국 업체들이 해외 공세를 더 세게 할까?",
+   "ytitle": "중국 전기차 판매가 1년째 줄고 있다",
+   "minds": {
+    "가려운 곳": "중국 시장 숫자가 한국 시장과 어떤 관계인지 알기 어려움",
+    "도움 정보": "전년 대비 7.26% 감소 예상, 신에너지차 침투율은 11월 72.6%에서 68.1%로 낮아질 전망"
+   },
+   "next": [
+    "BYD 한국 판매 전략에도 변화가 생길까?"
+   ],
+   "hook": "중국 전기차 판매가 12달 연속 줄고 있어요.",
+   "angle": "중국 내수 둔화 → 수출 확대 흐름",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81cf9d0ef991b5acec3a"
+  },
+  {
+   "title": "CATL, '중국 군사기업' 지정 취소 요구하며 미 국방부 제소",
+   "region": "중국",
+   "src": "CnEVPost",
+   "date": "12/18",
+   "url": "https://cnevpost.com/2026/12/18/catl-sues-pentagon-military-designation/",
+   "kind": "news",
+   "makers": [],
+   "type": "단신",
+   "mind": "배터리 회사가 군사기업이라고?",
+   "q": "CATL 배터리를 쓰는 국내 판매 전기차에도 영향이 있을까?",
+   "ytitle": "세계 1위 배터리 회사가 미국 국방부를 고소했다",
+   "minds": {
+    "가려운 곳": "미·중 갈등이 내 전기차 배터리와 무슨 상관인지 모름",
+    "도움 정보": "2025년 1월 지정에 대해 '자의적'이라며 워싱턴 연방법원에 소송, 미국 사업은 정상 운영 중이라고 밝힘"
+   },
+   "next": [
+    "국내 판매 차 중 CATL 배터리 탑재 모델은 무엇일까?"
+   ],
+   "hook": "전기차 배터리 1위 회사가 미국 국방부와 법정에 섭니다.",
+   "angle": "미·중 배터리 갈등 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a814f8a66ebe09fb32b9c"
+  },
+  {
+   "title": "전기차 전용 플랫폼에 엔진을 얹는다 · 르노·지리 호스 F20",
+   "region": "유럽",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62576",
+   "kind": "news",
+   "makers": [
+    "지리"
+   ],
+   "type": "도움 정보",
+   "mind": "전기차 플랫폼에 엔진을 넣으면 그게 무슨 차야?",
+   "q": "이런 방식이면 EREV(주행거리 연장형)가 대세가 될까?",
+   "ytitle": "전기차 플랫폼에 엔진을? 달라지는 전동화 공식",
+   "minds": {
+    "가려운 곳": "HEV·PHEV·EREV 차이가 헷갈림",
+    "도움 정보": "2.0L 4기통+800V 일체형 파워트레인, 약 248마력, 2028년 스웨덴 셰브데에서 생산 예정"
+   },
+   "next": [
+    "현대차도 EREV를 준비 중일까?"
+   ],
+   "hook": "전기차 전용 플랫폼에 다시 엔진이 들어갑니다.",
+   "angle": "HEV·PHEV·EREV 차이를 쉽게 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81d8ae59f457c1b6a87d"
+  },
+  {
+   "title": "[기자수첩] 밖에선 '한국산' 인정 요구, 안에선 '국산차' 우대 정책",
+   "region": "국내",
+   "src": "오토헤럴드",
+   "date": "12/18",
+   "url": "https://www.autoherald.co.kr/news/articleView.html?idxno=62577",
+   "kind": "news",
+   "makers": [],
+   "type": "가려운 곳",
+   "mind": "국산차 기준이 도대체 뭐야? 브랜드야, 공장이야?",
+   "q": "국내 생산 전기차 세제 지원이 생기면 수입 전기차 값은 어떻게 될까?",
+   "ytitle": "국산차의 기준이 흔들린다, 중국산 뷰익이 한국에 오는 시대",
+   "minds": {
+    "가려운 곳": "'국산차'와 '수입차'의 경계가 헷갈려 보조금·세금 기준을 이해하기 어려움",
+    "도움 정보": "EU는 산업가속화법으로 한·일 부품 동등 대우 제외를 검토 중, 한국은 국내 생산 전기차 세제 지원을 검토 중"
+   },
+   "next": [
+    "중국에서 만든 테슬라·볼보는 국산차 우대 정책에서 어떻게 분류될까?"
+   ],
+   "hook": "같은 차도 어디서 만들었냐에 따라 '국산'이 바뀝니다.",
+   "angle": "국산차·수입차 기준과 보조금·세제 정책 정리",
+   "added": "2026-12-19",
+   "new": true,
+   "notion": "https://www.notion.so/43accf735c3a81308a3dd89cd6822669"
+  },
   {
    "title": "제네시스 G80 하이브리드 판매 시작 · 352마력, 1회 주유 1,029km",
    "region": "국내",
@@ -27,7 +511,7 @@
    "angle": "가솔린 vs 하이브리드 총비용 비교와 기자 출신 시선의 구매 타이밍 정리",
    "top": 1,
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81acb5d6d434407645eb"
   },
   {
@@ -57,7 +541,7 @@
    "angle": "자동차 동맹이 깨지는 패턴과 한국GM·현대차에 남는 숙제",
    "top": 2,
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a8191ae70da68844c225b"
   },
   {
@@ -89,7 +573,7 @@
    "angle": "미국·유럽·한국의 중국차 대응 비교와 국내 시장에 미칠 영향",
    "top": 3,
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81cd8bc5e56b7e204d78"
   },
   {
@@ -117,7 +601,7 @@
    "hook": "현대차 인사 명단을 보면 내년 신차가 보여요.",
    "angle": "인사로 읽는 현대차그룹의 SDV 전략",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a819aab6ff61cd5d48c7d"
   },
   {
@@ -144,7 +628,7 @@
    "hook": "사라졌던 제네시스 V8이 돌아올지도 몰라요.",
    "angle": "제네시스 마그마 전략 정리와 해외 고성능 브랜드 비교",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a8199a45ee2db22e8c46e"
   },
   {
@@ -171,7 +655,7 @@
    "hook": "작은 차든 큰 차든 별 다섯이에요.",
    "angle": "KNCAP·유로NCAP·IIHS 기준 차이와 아이오닉 성적표",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81389088ea43f3a452ed"
   },
   {
@@ -198,7 +682,7 @@
    "hook": "G바겐을 검정 하나로 이렇게 다르게 만들 수 있어요.",
    "angle": "스페셜 에디션 디테일 비교와 국내 G바겐 수요",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a813890d0c8e7f0a9606e"
   },
   {
@@ -227,7 +711,7 @@
    "hook": "이제 차한테 명령하지 말고 그냥 말 거세요.",
    "angle": "브랜드별 차량 AI 비서 비교(현대·BMW·벤츠·테슬라)",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81eba363c7be00cb6855"
   },
   {
@@ -254,7 +738,7 @@
    "hook": "한 달 6만 원이면 차가 알아서 달려요. 진짜일까요?",
    "angle": "구독형 자율주행 비교와 한국 도입 가능성",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a810d8382e9e27add30ec"
   },
   {
@@ -281,7 +765,7 @@
    "hook": "떨어뜨린 부품을 로봇이 알아서 주워요.",
    "angle": "자동차 공장 휴머노이드 경쟁(현대·테슬라·볼보)",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a8198bf71ee0d11d4bc6d"
   },
   {
@@ -310,7 +794,7 @@
    "hook": "한 나라 정부가 자동차 회사를 불러 세웠어요.",
    "angle": "스텔란티스 위기 총정리와 국내 브랜드 영향",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81df86a3d82385315ef5"
   },
   {
@@ -338,7 +822,7 @@
    "hook": "세계 2위 자동차 그룹 뒤에는 두 가문이 있어요.",
    "angle": "폭스바겐그룹 지배구조와 연말 위기 이슈 묶음",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a818ca3e2dc8b58581560"
   },
   {
@@ -365,7 +849,7 @@
    "hook": "중국 전기차가 갈 수 있는 나라가 줄고 있어요.",
    "angle": "각국 중국차 관세 지도와 한국 시장 영향",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81ccbbe9d5e5e71bf2f6"
   },
   {
@@ -390,7 +874,7 @@
    "hook": "스마트폰 회사 샤오미가 유럽 도로를 달려요.",
    "angle": "중국 IT 기업 자동차의 해외 진출 순서와 한국 가능성",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81aa87dbce92f4c9bcfc"
   },
   {
@@ -417,7 +901,7 @@
    "hook": "전기차 회사 BYD가 픽업트럭으로 승부를 걸어요.",
    "angle": "동남아 픽업 시장과 BYD 전략",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a819fa3d8ffaa2c4808e9"
   },
   {
@@ -444,7 +928,7 @@
    "hook": "BYD 공장 지도가 빠르게 넓어지고 있어요.",
    "angle": "BYD 해외 생산 거점 정리",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81719f57d5dfcdd98aff"
   },
   {
@@ -471,7 +955,7 @@
    "hook": "테슬라가 운전석 없는 시험을 하겠다고 나섰어요.",
    "angle": "테슬라 자율주행 진행표(미국·유럽·한국)",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a81c0866ae43ff2e07f89"
   },
   {
@@ -498,7 +982,7 @@
    "hook": "차가 너무 많이 남아서 공장이 멈췄어요.",
    "angle": "재고와 할인 관계, 연말 수입차 구매 팁",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a813789ffe4b26c77ce08"
   },
   {
@@ -525,8 +1009,38 @@
    "hook": "차 견적만 받았는데 신용조회가 됐다면요?",
    "angle": "전시장 상담 시 개인정보·신용조회 체크리스트",
    "added": "2026-12-18",
-   "new": true,
+   "new": false,
    "notion": "https://www.notion.so/439ccf735c3a8122955fe9e04048f4e7"
+  },
+  {
+   "title": "아우디, 포뮬러 1 데뷔 시즌 마무리 · 2027년 도약 준비",
+   "region": "국내",
+   "src": "아우디",
+   "date": "12/17",
+   "url": "",
+   "kind": "press",
+   "makers": [
+    "아우디"
+   ],
+   "mind": "아우디가 F1 첫 시즌을 마치고 2027년 시즌을 준비한다는 소식",
+   "added": "2026-12-18",
+   "new": false,
+   "notion": ""
+  },
+  {
+   "title": "메르세데스-벤츠 코리아, 인천공항 출국장에 '에어포트 스튜디오' 개관",
+   "region": "국내",
+   "src": "벤츠",
+   "date": "12/17",
+   "url": "",
+   "kind": "press",
+   "makers": [
+    "벤츠"
+   ],
+   "mind": "인천국제공항 출국장에 벤츠 브랜드 공간이 새로 문을 열었다는 소식",
+   "added": "2026-12-18",
+   "new": false,
+   "notion": ""
   },
   {
    "title": "현대차 '더 뉴 싼타페' 공개 · 242마력 차세대 하이브리드, 복합연비 15.6km/L",
@@ -2384,231 +2898,6 @@
    "added": "2026-12-13",
    "new": false,
    "notion": "https://www.notion.so/435ccf735c3a81cebc18d4f9c532fb05"
-  },
-  {
-   "title": "스바루 신형 크로스트렉, 1.8L 터보 입문 모델 시승기",
-   "region": "일본",
-   "src": "Response",
-   "date": "12/10",
-   "url": "https://response.jp/article/2026/12/10/420068.html",
-   "kind": "news",
-   "makers": [],
-   "type": "도움 정보",
-   "mind": "작은 SUV인데 터보까지 달렸으면 눈길에 딱이겠는데?",
-   "angle": "겨울 시즌 소형 사륜 SUV 비교 (크로스트렉·코나·셀토스)",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a810ba690c91ef8436eed"
-  },
-  {
-   "title": "마세라티 걸윙 GT 콘셉트 '트리덴테'가 말해 주는 브랜드의 미래",
-   "region": "유럽",
-   "src": "Top Gear",
-   "date": "12/11",
-   "url": "https://www.topgear.com/car-news/concept/what-does-maseratis-new-tridente-gullwing-gt-tell-us-about-italian-brands-future",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "마세라티가 중국 기술을 쓴다는데, 이탈리아 감성은 남을까?",
-   "angle": "마세라티 부활 전략과 '중국 기술 쓰는 럭셔리 브랜드' 논쟁",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81258b13fd2a650e5143"
-  },
-  {
-   "title": "현대 '더 뉴 싼타페' 디자인 최초 공개",
-   "region": "국내",
-   "src": "모터그래프",
-   "date": "12/10",
-   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45122",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "호불호 갈렸던 뒷모습, 이번엔 고쳤을까? 지금 사야 하나 기다려야 하나",
-   "angle": "부분변경 전후 비교와 '지금 계약 vs 신형 대기' 판단 가이드",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a813890b6d6699fea4d24"
-  },
-  {
-   "title": "제네시스, 5년 만에 부분변경 '더 뉴 G90' 디자인 공개",
-   "region": "국내",
-   "src": "모터그래프",
-   "date": "12/11",
-   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45130",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "5년 만에 바뀐 플래그십, 벤츠 S클래스랑 붙어도 될 만큼 좋아졌을까?",
-   "angle": "구형 vs 신형 G90 디자인 비교 + 'S클래스 대항마' 체크리스트",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a814aa000f4a8a95eef2d"
-  },
-  {
-   "title": "BMW iX3, 일본 올해의 차 사상 첫 3관왕",
-   "region": "일본",
-   "src": "Response",
-   "date": "12/10",
-   "url": "https://response.jp/article/2026/12/10/420072.html",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "수입차에 깐깐한 일본에서 상을 휩쓸었다고? 얼마나 좋길래",
-   "angle": "신형 iX3가 일본에서 3관왕 받은 이유 분석 (국내 출시 연결)",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a816ea712e1fbacbfba0d"
-  },
-  {
-   "title": "혼다 신임 CEO 선임, 전기차 전략 재검토 예고",
-   "region": "일본",
-   "src": "Carscoops",
-   "date": "12/11",
-   "url": "https://www.carscoops.com/2343552/new-honda-ceo/",
-   "kind": "news",
-   "makers": [],
-   "type": "단신",
-   "mind": "혼다가 전기차를 늦추면 하이브리드는 더 좋아지려나?",
-   "angle": "일본 브랜드들의 '전기차 속도 조절' 흐름 정리",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a819baa5cc7773051c352"
-  },
-  {
-   "title": "닛산, 2029년 신형 엑스테라·프론티어와 프레임 SUV 예고",
-   "region": "미국",
-   "src": "Carscoops",
-   "date": "12/11",
-   "url": "https://www.carscoops.com/2342753/new-nissan-xterra-frontier-suv-mississippi/",
-   "kind": "news",
-   "makers": [],
-   "type": "단신",
-   "mind": "엑스테라가 돌아온다고? 정통 오프로더가 다시 유행인가",
-   "angle": "부활하는 프레임 SUV 트렌드 정리 (브롱코·FJ·엑스테라)",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a819eab95c6e768f94787"
-  },
-  {
-   "title": "BYD 3세대 친 플러스 EV, 12월 16일 출시",
-   "region": "중국",
-   "src": "CnEVPost",
-   "date": "12/11",
-   "url": "https://cnevpost.com/2026/12/11/byd-to-launch-3rd-gen-qin-plus-ev-dec-16/",
-   "kind": "news",
-   "makers": [],
-   "type": "단신",
-   "mind": "중국에서 얼마짜리길래 다들 사는 거야?",
-   "angle": "중국 현지 가격 vs 국산 전기 세단 가격 비교",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81a8a216d09c5af23cc2"
-  },
-  {
-   "title": "포드, 저가형 글로벌 작업용 트럭 '프론트라인' 개발 중",
-   "region": "미국",
-   "src": "Carscoops",
-   "date": "12/11",
-   "url": "https://www.carscoops.com/2343371/ford-frontline/",
-   "kind": "news",
-   "makers": [],
-   "type": "단신",
-   "mind": "싸고 튼튼한 픽업이면 국내에도 들어올까?",
-   "angle": "레인저·타스만과 비교한 '가성비 픽업' 시장 전망",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81a99fbfd9293527ebd6"
-  },
-  {
-   "title": "미 하원, 중국산 자동차 판매 2042년까지 금지 법안 통과",
-   "region": "미국",
-   "src": "Carscoops",
-   "date": "12/11",
-   "url": "https://www.carscoops.com/2343420/us-house-approves-chinese-car-ban-through-2042/",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "미국은 중국차를 아예 막는데, 한국은 BYD가 들어와도 괜찮은 걸까?",
-   "angle": "미국·유럽·한국의 중국차 대응 비교 (상원 통과 전이라는 점 명시)",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81c1904addbd26341006"
-  },
-  {
-   "title": "지리-르노 협력 확대, 르노코리아가 국내 지리차 공식 판매",
-   "region": "중국",
-   "src": "CnEVPost",
-   "date": "12/11",
-   "url": "https://cnevpost.com/2026/12/11/geely-renault-expand-cooperation-brazil-korea-argentina/",
-   "kind": "news",
-   "makers": [],
-   "type": "궁금증",
-   "mind": "르노 매장에서 중국 지리차를 판다고? 가격은 얼마나 싸게 나올까",
-   "angle": "지리 국내 진출 시나리오와 BYD·지커와의 경쟁 구도",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81c9a8f3e27ed164e88c"
-  },
-  {
-   "title": "BMW, 6세대 배터리 개발 뒷이야기 공개",
-   "region": "유럽",
-   "src": "electrive",
-   "date": "12/10",
-   "url": "https://www.electrive.com/2026/12/10/bmw-shares-insights-into-gen6-battery-development/",
-   "kind": "news",
-   "makers": [],
-   "type": "도움 정보",
-   "mind": "노이어 클라쎄 배터리는 뭐가 달라서 주행거리가 늘어난다는 거지?",
-   "angle": "원통형 셀·Gen6 배터리를 쉽게 풀어 주는 설명 영상",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81cb890fc0a819f12018"
-  },
-  {
-   "title": "샤오펑 모나 L05, 태국 첫 출시 후 1월 유럽 진출",
-   "region": "중국",
-   "src": "CnEVPost",
-   "date": "12/11",
-   "url": "https://cnevpost.com/2026/12/11/xpeng-launches-mona-l05-thailand-to-enter-europe-jan/",
-   "kind": "news",
-   "makers": [],
-   "type": "단신",
-   "mind": "샤오펑도 결국 한국에 오는 거 아냐?",
-   "angle": "중국 브랜드 해외 진출 순서로 보는 한국 상륙 예상",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81eeb6a3f638ae083f30"
-  },
-  {
-   "title": "12월 중고차 시세, 오너가 꼽은 '눈길에 몰기 좋은 차' 1위는 지프 체로키",
-   "region": "국내",
-   "src": "모터그래프",
-   "date": "12/10",
-   "url": "https://www.motorgraph.com/news/articleView.html?idxno=45124",
-   "kind": "news",
-   "makers": [],
-   "type": "도움 정보",
-   "mind": "겨울에 눈길 무서운데, 중고로 사도 괜찮은 차는 뭐지?",
-   "angle": "눈길 강한 중고차 TOP5와 사륜·타이어 체크 포인트",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81f6a81eda8ea5feff2a"
-  },
-  {
-   "title": "EU 회원국, 내연기관 퇴출 완화 결정 연기",
-   "region": "유럽",
-   "src": "electrive",
-   "date": "12/10",
-   "url": "https://www.electrive.com/2026/12/10/eu-states-postpone-decision-on-relaxing-combustion-engine-phase-out/",
-   "kind": "news",
-   "makers": [],
-   "type": "가려운 곳",
-   "mind": "2035년 내연기관 금지, 결국 바뀌는 거야 마는 거야? 지금 차 사도 되나",
-   "angle": "내연기관 퇴출 규제 현황 3분 정리와 차 구매 타이밍 조언",
-   "added": "2026-12-12",
-   "new": false,
-   "notion": "https://www.notion.so/433ccf735c3a81f784d0c4b133574fec"
   }
  ]
 }
