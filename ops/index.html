@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>콘텐츠 운영</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#0f1720;color:#e8f6f6;font-size:13px}
+.w{padding:14px 16px}
+.hd{display:flex;align-items:center;font-weight:800;font-size:15px}
+.hd small{margin-left:auto;font-weight:400;color:#8aa;font-size:11.5px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.tile{border-radius:10px;padding:9px 11px;background:#17222d;border:2px solid #3a4652;display:flex;align-items:center;gap:9px;min-width:0}
+.tile.g{border-color:#00FEFC}.tile.y{border-color:#ffd24d}.tile.r{border-color:#ff5c7a}.tile.n{border-style:dashed}
+.tile .n{font-size:24px;font-weight:800;white-space:nowrap}
+.tile.g .n{color:#00FEFC}.tile.y .n{color:#ffd24d}.tile.r .n{color:#ff5c7a}.tile.n .n{font-size:13px;color:#6b7885}
+.tile .l{font-size:11.5px;color:#9fb3b3;line-height:1.45;min-width:0}.tile .l b{color:#e8f6f6;font-size:12.5px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:10px}
+.pn{background:#17222d;border-radius:10px;padding:9px 12px;min-width:0}
+.pn h4{margin:0 0 6px;font-size:12.5px;color:#00FEFC}
+.ur{display:grid;grid-template-columns:42px 44px 40px auto 1fr;gap:6px;align-items:center;padding:4px 2px;border-bottom:1px solid #23313d;font-size:12px}
+.ur .a{color:#6f8484;font-size:11px}
+.fm{font-size:10.5px;border-radius:4px;padding:1px 4px;text-align:center;background:#1d4e5a;color:#9ff}.fm.S{background:#3a2c4a;color:#e3c8ff}
+.br{font-size:11px;border-radius:4px;padding:1px 5px;font-weight:700;color:#111;white-space:nowrap}
+.br.none{background:#2a3742;color:#7d8e8e;font-weight:400}
+.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dup{background:rgba(255,92,122,.14)}
+.bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11.5px}.bar b{width:58px;font-weight:600;white-space:nowrap;overflow:hidden}
+.bar .tr{flex:1;height:10px;background:#22303c;border-radius:3px}.bar .tr i{display:block;height:10px;border-radius:3px}
+.bar span{width:76px;color:#9fb3b3;font-size:11px;text-align:right}
+.cold{font-size:12px;line-height:1.8}.cold em{font-style:normal;color:#ffd24d}
+.mix{display:flex;height:18px;border-radius:4px;overflow:hidden;font-size:10px;font-weight:700;color:#111;margin-top:4px}
+.mix div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.note{font-size:10.5px;color:#6f8484;margin-top:6px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="w">
+<div class="hd">📺 콘텐츠 운영 <small id="upd"></small></div>
+<div class="tiles" id="tiles"></div>
+<div class="grid">
+<div class="pn"><h4>🗂 최근 올린 영상</h4><div id="list"></div><div class="note">빨간 줄 = 같은 브랜드가 10일 안에 또 나간 영상</div></div>
+<div class="pn"><h4>🏷 최근 60일 브랜드</h4><div id="brands"></div></div>
+<div class="pn"><h4>🧊 오래 안 다룬 브랜드</h4><div class="cold" id="cold"></div>
+<h4 style="margin-top:10px">🎯 최근 60일 방향</h4><div class="mix" id="mix"></div></div>
+</div></div>
+<script>
+const COLORS={"BMW":"#7fb2ff","폴스타":"#9be3b0","아우디":"#ffe17a","제네시스":"#d9b38c","포르쉐":"#ff9ec4","르노":"#c7b3ff","렉서스":"#ffb37f","볼보":"#b8c4cf","현대":"#8fd3ff","기아":"#a6f0c6","벤츠":"#f5c0d8","링컨":"#ff9a9a","마세라티":"#ffe9a8","람보르기니":"#d6b8ff"};
+const CAT={"상황극·예능":"#ff9ec4","시승기":"#7fe9e8","정보·팁":"#ffe17a","신차 실물":"#9fc4ff","비교":"#c7b3ff","행사·현장":"#ffb37f","인터뷰":"#b8c4cf","업계뉴스":"#8fd3ff","내 차·오너":"#a6f0c6"};
+const PF={youtube:"▶️ 유튜브",tiktok:"🎵 틱톡",clip:"🟢 네이버 클립",insta:"📷 인스타"};
+function kstToday(){const n=new Date(Date.now()+9*3600e3);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());}
+function days(d){const [y,m,dd]=d.split("-").map(Number);return Math.round((kstToday()-Date.UTC(y,m-1,dd))/864e5);}
+function md(d){const p=d.split("-");return (+p[1])+"/"+(+p[2]);}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+fetch("../data/ops.json?"+Date.now()).then(r=>r.json()).then(D=>{
+  document.getElementById("upd").textContent=D.updated+" 기준 · 이미 올라간 영상만";
+  const up=D.uploads.slice().sort((a,b)=>a.d<b.d?1:-1);
+  // tiles
+  const tiles=document.getElementById("tiles");
+  D.platforms.forEach(p=>{
+    const mine=up.filter(u=>u.p===p);
+    const t=el("div","tile");
+    if(!mine.length){t.classList.add("n");t.append(el("div","n","기록 없음"));const l=el("div","l");l.append(el("b",null,PF[p]));t.append(l);tiles.append(t);return;}
+    const n=days(mine[0].d);t.classList.add(n<=2?"g":n==3?"y":"r");
+    t.append(el("div","n",n===0?"오늘":n+"일째"));
+    const l=el("div","l");l.append(el("b",null,PF[p]));l.append(document.createElement("br"));
+    if(p==="youtube"){const L=mine.find(u=>u.f==="L"),S=mine.find(u=>u.f==="S");l.append(document.createTextNode((L?"롱폼 "+md(L.d):"롱폼 -")+" · "+(S?"숏폼 "+md(S.d):"숏폼 -")));}
+    else l.append(document.createTextNode("마지막 "+md(mine[0].d)));
+    t.append(l);tiles.append(t);
+  });
+  // list
+  const list=document.getElementById("list");
+  up.slice(0,10).forEach(u=>{
+    const r=el("div","ur");
+    const dup=u.b&&up.some(o=>o!==u&&o.b===u.b&&Math.abs(days(o.d)-days(u.d))<=10);
+    if(dup)r.classList.add("dup");
+    r.append(el("span",null,md(u.d)),el("span","a",days(u.d)+"일 전"),el("span","fm "+u.f,u.f==="L"?"롱폼":"숏폼"));
+    const b=el("span","br"+(u.b?"":" none"),u.b||"브랜드 없음");if(u.b)b.style.background=COLORS[u.b]||"#cfe";r.append(b);
+    r.append(el("span","t",u.t));list.append(r);
+  });
+  // brands 60d
+  const cnt={};up.filter(u=>u.b&&days(u.d)<=60).forEach(u=>cnt[u.b]=(cnt[u.b]||0)+1);
+  const arr=Object.entries(cnt).sort((a,b)=>b[1]-a[1]);const mx=arr.length?arr[0][1]:1;
+  const bx=document.getElementById("brands");
+  arr.slice(0,7).forEach(([b,c])=>{const r=el("div","bar");r.append(el("b",null,b));const tr=el("div","tr");const i=el("i");i.style.width=(c/mx*100)+"%";i.style.background=COLORS[b]||"#cfe";tr.append(i);r.append(tr);
+    const last=up.find(u=>u.b===b);r.append(el("span",null,c+"편 · "+days(last.d)+"일 전"));bx.append(r);});
+  // cold
+  const cold=Object.entries(D.brand_last).map(([b,d])=>[b,d,days(d)]).filter(x=>x[2]>=60).sort((a,b)=>b[2]-a[2]).slice(0,6);
+  const cx=document.getElementById("cold");
+  cold.forEach(([b,d,n],i)=>{cx.append(document.createTextNode((i?" · ":"")+b+" "));cx.append(el("em",null,n+"일"));});
+  if(!cold.length)cx.textContent="60일 넘게 안 다룬 브랜드가 없어요";
+  // mix 30d
+  const cc={};up.filter(u=>days(u.d)<=60).forEach(u=>{if(u.c)cc[u.c]=(cc[u.c]||0)+1;});
+  const mx2=document.getElementById("mix");
+  Object.entries(cc).sort((a,b)=>b[1]-a[1]).forEach(([c,n])=>{const d=el("div",null,c.replace("상황극·","")+" "+n);d.style.flex=n;d.style.background=CAT[c]||"#cfe";mx2.append(d);});
+});
+</script>
+</body></html>
