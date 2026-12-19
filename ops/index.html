@@ -3,33 +3,33 @@
 <title>콘텐츠 운영</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#0f1720;color:#e8f6f6;font-size:13px}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#0B1736;color:#F7E7CE;font-size:13px}
 .w{padding:14px 16px}
 .hd{display:flex;align-items:center;font-weight:800;font-size:15px}
 .hd small{margin-left:auto;font-weight:400;color:#8aa;font-size:11.5px}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
-.tile{border-radius:10px;padding:9px 11px;background:#17222d;border:2px solid #3a4652;display:flex;align-items:center;gap:9px;min-width:0}
-.tile.g{border-color:#00FEFC}.tile.y{border-color:#ffd24d}.tile.r{border-color:#ff5c7a}.tile.n{border-style:dashed}
+.tile{border-radius:10px;padding:9px 11px;background:#002366;border:2px solid #3a4652;display:flex;align-items:center;gap:9px;min-width:0}
+.tile.g{border-color:#F7E7CE}.tile.y{border-color:#ffd24d}.tile.r{border-color:#ff5c7a}.tile.n{border-style:dashed}
 .tile .n{font-size:24px;font-weight:800;white-space:nowrap}
-.tile.g .n{color:#00FEFC}.tile.y .n{color:#ffd24d}.tile.r .n{color:#ff5c7a}.tile.n .n{font-size:13px;color:#6b7885}
-.tile .l{font-size:11.5px;color:#9fb3b3;line-height:1.45;min-width:0}.tile .l b{color:#e8f6f6;font-size:12.5px}
+.tile.g .n{color:#F7E7CE}.tile.y .n{color:#ffd24d}.tile.r .n{color:#ff5c7a}.tile.n .n{font-size:13px;color:#6b7885}
+.tile .l{font-size:11.5px;color:#B9A98C;line-height:1.45;min-width:0}.tile .l b{color:#F7E7CE;font-size:12.5px}
 .grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:10px}
-.pn{background:#17222d;border-radius:10px;padding:9px 12px;min-width:0}
-.pn h4{margin:0 0 6px;font-size:12.5px;color:#00FEFC}
+.pn{background:#002366;border-radius:10px;padding:9px 12px;min-width:0}
+.pn h4{margin:0 0 6px;font-size:12.5px;color:#F7E7CE}
 .ur{display:grid;grid-template-columns:42px 44px 40px auto 1fr;gap:6px;align-items:center;padding:4px 2px;border-bottom:1px solid #23313d;font-size:12px}
-.ur .a{color:#6f8484;font-size:11px}
+.ur .a{color:#8C7B5E;font-size:11px}
 .fm{font-size:10.5px;border-radius:4px;padding:1px 4px;text-align:center;background:#1d4e5a;color:#9ff}.fm.S{background:#3a2c4a;color:#e3c8ff}
 .br{font-size:11px;border-radius:4px;padding:1px 5px;font-weight:700;color:#111;white-space:nowrap}
-.br.none{background:#2a3742;color:#7d8e8e;font-weight:400}
+.br.none{background:#2a3742;color:#9A8A6C;font-weight:400}
 .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dup{background:rgba(255,92,122,.14)}
 .bar{display:flex;align-items:center;gap:6px;margin:4px 0;font-size:11.5px}.bar b{width:58px;font-weight:600;white-space:nowrap;overflow:hidden}
 .bar .tr{flex:1;height:10px;background:#22303c;border-radius:3px}.bar .tr i{display:block;height:10px;border-radius:3px}
-.bar span{width:76px;color:#9fb3b3;font-size:11px;text-align:right}
+.bar span{width:76px;color:#B9A98C;font-size:11px;text-align:right}
 .cold{font-size:12px;line-height:1.8}.cold em{font-style:normal;color:#ffd24d}
 .mix{display:flex;height:18px;border-radius:4px;overflow:hidden;font-size:10px;font-weight:700;color:#111;margin-top:4px}
 .mix div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
-.note{font-size:10.5px;color:#6f8484;margin-top:6px}
+.note{font-size:10.5px;color:#8C7B5E;margin-top:6px}
 @media(max-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}
 </style></head><body>
 <div class="w">
@@ -43,7 +43,7 @@ body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",san
 </div></div>
 <script>
 const COLORS={"BMW":"#7fb2ff","폴스타":"#9be3b0","아우디":"#ffe17a","제네시스":"#d9b38c","포르쉐":"#ff9ec4","르노":"#c7b3ff","렉서스":"#ffb37f","볼보":"#b8c4cf","현대":"#8fd3ff","기아":"#a6f0c6","벤츠":"#f5c0d8","링컨":"#ff9a9a","마세라티":"#ffe9a8","람보르기니":"#d6b8ff"};
-const CAT={"상황극·예능":"#ff9ec4","시승기":"#7fe9e8","정보·팁":"#ffe17a","신차 실물":"#9fc4ff","비교":"#c7b3ff","행사·현장":"#ffb37f","인터뷰":"#b8c4cf","업계뉴스":"#8fd3ff","내 차·오너":"#a6f0c6"};
+const CAT={"상황극·예능":"#ff9ec4","시승기":"#D2B48C","정보·팁":"#ffe17a","신차 실물":"#9fc4ff","비교":"#c7b3ff","행사·현장":"#ffb37f","인터뷰":"#b8c4cf","업계뉴스":"#8fd3ff","내 차·오너":"#a6f0c6"};
 const PF={youtube:"▶️ 유튜브",tiktok:"🎵 틱톡",clip:"🟢 네이버 클립",insta:"📷 인스타"};
 function kstToday(){const n=new Date(Date.now()+9*3600e3);return Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate());}
 function days(d){const [y,m,dd]=d.split("-").map(Number);return Math.round((kstToday()-Date.UTC(y,m-1,dd))/864e5);}

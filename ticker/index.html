@@ -5,32 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이슈 레이더</title>
 <style>
-  html,body{margin:0;background:transparent;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:#2F2A2C}
+  html,body{margin:0;background:transparent;font-family:"Pretendard","Noto Sans KR",system-ui,sans-serif;color:#002366}
   *{box-sizing:border-box}
   .wrap{padding:4px 2px 8px}
   .head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:8px}
   .title{font-size:17px;font-weight:800;letter-spacing:-.3px}
-  .title span{color:#007C80}
-  .upd{font-size:12.5px;color:#8A7F84;background:#E6FFFE;border-radius:999px;padding:4px 10px}
-  .upd b{color:#007C80}
+  .title span{color:#002366}
+  .upd{font-size:12.5px;color:#8A7F84;background:#FBF3E4;border-radius:999px;padding:4px 10px}
+  .upd b{color:#002366}
   .stale{background:#FFF4E0;color:#B5671B}
   .chips{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
-  .chip{border:1px solid #D3F1F0;background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:#5C5357;font-family:inherit}
-  .chip.on{background:#2F2A2C;color:#fff;border-color:#2F2A2C}
-  .bar{display:flex;align-items:center;gap:12px;height:50px;border-radius:14px;background:#2F2A2C;color:#fff;overflow:hidden;padding-left:16px}
-  .label{flex-shrink:0;font-size:13px;font-weight:800;color:#00FEFC;white-space:nowrap}
+  .chip{border:1px solid #EADBC0;background:#fff;border-radius:999px;padding:4px 11px;font-size:12.5px;cursor:pointer;color:#5C5357;font-family:inherit}
+  .chip.on{background:#002366;color:#fff;border-color:#002366}
+  .bar{display:flex;align-items:center;gap:12px;height:50px;border-radius:14px;background:#002366;color:#fff;overflow:hidden;padding-left:16px}
+  .label{flex-shrink:0;font-size:13px;font-weight:800;color:#D2B48C;white-space:nowrap}
   .viewport{flex:1;min-width:0;overflow:hidden}
   .track{display:flex;width:max-content;animation:roll var(--dur,60s) linear infinite}
   .bar:hover .track{animation-play-state:paused}
   @keyframes roll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   @media (prefers-reduced-motion:reduce){.track{animation:none}}
   .track a{display:inline-flex;align-items:center;gap:8px;padding:0 24px;white-space:nowrap;color:#fff;font-size:14.5px;text-decoration:none;border-right:1px solid #4A4346}
-  .track a:hover{color:#00FEFC}
-  .track .tip{font-size:12.5px;color:#00FEFC;opacity:.9}
-  .src{font-size:11.5px;padding:2px 8px;border-radius:6px;background:#A6FBFA;color:#2F2A2C;white-space:nowrap;font-weight:600}
+  .track a:hover{color:#D2B48C}
+  .track .tip{font-size:12.5px;color:#D2B48C;opacity:.9}
+  .src{font-size:11.5px;padding:2px 8px;border-radius:6px;background:#F7E7CE;color:#002366;white-space:nowrap;font-weight:600}
   .r-미국{background:#BFD3F5}.r-유럽{background:#BFE3C9}.r-중국{background:#F7D4A8}.r-일본{background:#DCC8EC}
   .date{color:#B8AEB2;font-size:12px}
-  .new{white-space:nowrap;font-size:10.5px;font-weight:800;color:#00393A;background:#00FEFC;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
+  .new{white-space:nowrap;font-size:10.5px;font-weight:800;color:#001A4D;background:#D2B48C;border-radius:5px;padding:1px 6px;letter-spacing:.3px}
   .empty{font-size:13px;color:#B8AEB2}
   .hint{font-size:11.5px;color:#A89EA2;margin:5px 4px 0}
   .sec{display:flex;align-items:baseline;gap:8px;margin:14px 2px 8px}
@@ -38,93 +38,93 @@
   .sec small{font-size:12px;color:#9A9094}
   .grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
   .top{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
-  div.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #D3F1F0;text-decoration:none;color:#2F2A2C;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
-  div.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,160,163,.18);border-color:#00FEFC}
-  div.card.is-new{background:linear-gradient(180deg,#F0FFFF 0,#fff 60%)}
-  .top div.card{border:2px solid #00FEFC;background:linear-gradient(160deg,#D9FFFE 0,#fff 70%);padding:14px 16px}
+  div.card{position:relative;display:flex;flex-direction:column;gap:6px;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid #EADBC0;text-decoration:none;color:#002366;box-shadow:0 1px 3px rgba(47,42,44,.06);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+  div.card:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,35,102,.14);border-color:#D2B48C}
+  div.card.is-new{background:linear-gradient(180deg,#FFF8EC 0,#fff 60%)}
+  .top div.card{border:2px solid #D2B48C;background:linear-gradient(160deg,#F7E7CE 0,#fff 70%);padding:14px 16px}
   .top .tt{font-size:16px}
-  .rank{position:absolute;top:-9px;left:12px;background:#007C80;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
+  .rank{position:absolute;top:-9px;left:12px;background:#002366;color:#fff;font-size:11.5px;font-weight:800;border-radius:999px;padding:2px 9px}
   .meta{display:flex;align-items:center;gap:6px;font-size:12px;color:#8A7F84}
   .meta .date{margin-left:auto;color:#B0A6AA}
-  .tt a{color:inherit;text-decoration:none}.tt a:hover{color:#007C80}
+  .tt a{color:inherit;text-decoration:none}.tt a:hover{color:#002366}
   .tt{font-size:14.5px;font-weight:700;line-height:1.38;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .angle{font-size:12.5px;line-height:1.4;color:#00696C;background:#E6FFFE;border-radius:8px;padding:5px 8px}
+  .angle{font-size:12.5px;line-height:1.4;color:#002366;background:#FBF3E4;border-radius:8px;padding:5px 8px}
   .mind{font-size:12px;line-height:1.4;color:#7A7074}
-  .tabs{display:flex;gap:4px;margin:16px 0 6px;border-bottom:2px solid #D3F1F0}
+  .tabs{display:flex;gap:4px;margin:16px 0 6px;border-bottom:2px solid #EADBC0}
   .tab{border:0;background:none;font-family:inherit;font-size:14px;font-weight:700;color:#9A9094;padding:8px 14px;cursor:pointer;border-radius:10px 10px 0 0}
-  .tab.on{color:#007C80;background:#E6FFFE}
+  .tab.on{color:#002366;background:#FBF3E4}
   .sub{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
-  .sub .chip b{color:#007C80;margin-left:3px}
-  .sub .chip.on b{color:#00FEFC}
+  .sub .chip b{color:#002366;margin-left:3px}
+  .sub .chip.on b{color:#D2B48C}
   .foot{display:flex;align-items:center;gap:6px;margin-top:2px;flex-wrap:wrap}
   .mk{font-size:11px;color:#5C5357;background:#F4F1F2;border-radius:5px;padding:1px 6px}
   .st{font-size:11.5px;border-radius:999px;padding:2px 8px;background:#F4F1F2;color:#8A7F84}
   .st.idea{background:#FFF4D6;color:#A86A00}.st.shoot{background:#E2F6EA;color:#1E7A45}
-  .go{margin-left:auto;font-size:12px;font-weight:700;color:#00393A;background:#00FEFC;border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
-  .go:hover{background:#00D9D7}
+  .go{margin-left:auto;font-size:12px;font-weight:700;color:#001A4D;background:#D2B48C;border-radius:999px;padding:4px 10px;text-decoration:none;white-space:nowrap}
+  .go:hover{background:#D2B48C}
   .press{font-size:10px;font-weight:800;color:#fff;background:#5B7BE0;border-radius:5px;padding:1px 5px;white-space:nowrap;flex-shrink:0}
   .meta>*{flex-shrink:0}.meta{white-space:nowrap;overflow:hidden}
   .st.research{background:#FFF4D6;color:#8A5A00}
   .mail{font-size:11px;color:#5B7BE0;white-space:nowrap}
   .card.is-press{background:linear-gradient(180deg,#F1F4FF 0,#fff 60%);border-color:#DCE3FA}
   .daylabel{grid-column:1/-1;font-size:13px;font-weight:800;color:#5C5357;margin:6px 2px 0}
-  .bubble{position:relative;align-self:flex-start;font-size:13px;line-height:1.45;color:#00393A;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:12px 12px 12px 4px;padding:6px 10px}
+  .bubble{position:relative;align-self:flex-start;font-size:13px;line-height:1.45;color:#001A4D;background:#FBF3E4;border:1px solid #E3CFA9;border-radius:12px 12px 12px 4px;padding:6px 10px}
   .star{margin-left:6px;border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:#B0A6AA;padding:0}
-  .star.on{color:#00B3B0}
-  .card.starred{border:2px solid #00FEFC}
-  .nlink{margin-left:auto;font-size:11.5px;color:#007C80;text-decoration:none}
+  .star.on{color:#B08D57}
+  .card.starred{border:2px solid #D2B48C}
+  .nlink{margin-left:auto;font-size:11.5px;color:#002366;text-decoration:none}
   .nlink:hover{text-decoration:underline}
   .chip.zero{opacity:.45}
-  .cmt{font-size:11.5px;color:#00696C;background:#E6FFFE;border:1px solid #B8F5F4;border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap}
-  .cmt:hover{background:#D9FFFE}
+  .cmt{font-size:11.5px;color:#002366;background:#FBF3E4;border:1px solid #E3CFA9;border-radius:999px;padding:2px 8px;text-decoration:none;white-space:nowrap}
+  .cmt:hover{background:#F7E7CE}
   .qline{font-size:12.5px;line-height:1.45;color:#5C5357}
-  .yt{font-weight:700;color:#00393A}
-  .tag.t-예상{background:#D9FFFE;color:#00696C}
-  .moreall{display:block;margin:10px auto 0;border:1px solid #B8F5F4;background:#E6FFFE;color:#007C80;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+  .yt{font-weight:700;color:#001A4D}
+  .tag.t-예상{background:#F7E7CE;color:#002366}
+  .moreall{display:block;margin:10px auto 0;border:1px solid #E3CFA9;background:#FBF3E4;color:#002366;border-radius:999px;padding:7px 18px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
   .viewsw{margin-left:auto;display:flex;gap:4px}
-  .viewsw button{border:1px solid #D3F1F0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
-  .viewsw button.on{background:#00393A;color:#fff;border-color:#00393A}
-  .grid.compact{display:flex;flex-direction:column;gap:0;border:1px solid #D3F1F0;border-radius:12px;overflow:hidden;background:#fff}
-  .grid.compact .daylabel{margin:0;padding:6px 12px;background:#F4FBFB}
-  .lrow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #EEF7F7;font-size:13.5px}
+  .viewsw button{border:1px solid #EADBC0;background:#fff;border-radius:8px;padding:3px 9px;font-family:inherit;font-size:12px;color:#5C5357;cursor:pointer}
+  .viewsw button.on{background:#001A4D;color:#fff;border-color:#001A4D}
+  .grid.compact{display:flex;flex-direction:column;gap:0;border:1px solid #EADBC0;border-radius:12px;overflow:hidden;background:#fff}
+  .grid.compact .daylabel{margin:0;padding:6px 12px;background:#FCF8F0}
+  .lrow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-top:1px solid #F3EADB;font-size:13.5px}
   .lrow:first-child{border-top:0}
-  .lrow .lt{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#2F2A2C;text-decoration:none;font-weight:600}
-  .lrow .lt:hover{color:#007C80}
+  .lrow .lt{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#002366;text-decoration:none;font-weight:600}
+  .lrow .lt:hover{color:#002366}
   .lrow .lm{margin-left:auto;color:#8A7F84;font-size:12px;white-space:nowrap}
-  .cart{position:sticky;bottom:8px;margin-top:14px;display:none;align-items:center;gap:10px;background:#2F2A2C;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;z-index:5}
-  .cart b{color:#00FEFC}
+  .cart{position:sticky;bottom:8px;margin-top:14px;display:none;align-items:center;gap:10px;background:#002366;color:#fff;border-radius:14px;padding:10px 14px;box-shadow:0 6px 18px rgba(0,0,0,.18);font-size:13.5px;z-index:5}
+  .cart b{color:#D2B48C}
   .cart button{border:0;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
-  .cart .c1{margin-left:auto;background:#00FEFC;color:#00393A}
+  .cart .c1{margin-left:auto;background:#D2B48C;color:#001A4D}
   .cart .c2{background:#4A4346;color:#fff}
   .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:4px 0 6px}
   .tools button{border:0;border-radius:999px;padding:7px 14px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
-  .tools .c1{background:#00FEFC;color:#00393A}.tools .c2{background:#F4F1F2;color:#5C5357}
+  .tools .c1{background:#D2B48C;color:#001A4D}.tools .c2{background:#F4F1F2;color:#5C5357}
   .tools small{font-size:12px;color:#8A7F84;line-height:1.5}
-  .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#00393A;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;display:none;z-index:9}
+  .toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);background:#001A4D;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px;display:none;z-index:9}
   .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:5px;padding:0 6px;margin-right:5px;background:#F3EEF0;color:#6B6165}
   .tag.t-궁금증{background:#E8F0FF;color:#2F55B0}.tag.t-가려운{background:#FFEBDD;color:#B5531B}.tag.t-도움{background:#E2F6EA;color:#1E7A45}
-  .more{border:0;background:none;font-family:inherit;font-size:12px;color:#00696C;cursor:pointer;padding:0;text-align:left}
-  .deep{display:none;flex-direction:column;gap:7px;padding:10px 11px;border-radius:10px;background:#F4FBFB;font-size:12.5px;line-height:1.45}
+  .more{border:0;background:none;font-family:inherit;font-size:12px;color:#002366;cursor:pointer;padding:0;text-align:left}
+  .deep{display:none;flex-direction:column;gap:7px;padding:10px 11px;border-radius:10px;background:#FCF8F0;font-size:12.5px;line-height:1.45}
   .card.open .deep{display:flex}
   .deep .row{display:flex;gap:6px}
   .deep .row .tag{flex-shrink:0;margin-top:1px}
   .deep h4{margin:2px 0 0;font-size:11.5px;color:#9A9094;font-weight:700}
   .deep ul{margin:0;padding-left:16px}
-  .deep .hook{font-weight:700;color:#00696C}
+  .deep .hook{font-weight:700;color:#002366}
   details{margin-top:12px}
   summary{cursor:pointer;font-size:12.5px;color:#8A7F84;list-style:none}
   summary::-webkit-details-marker{display:none}
   summary:before{content:"▸ "}
   details[open] summary:before{content:"▾ "}
   .tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:2px}
-  .grp{display:flex;align-items:center;padding:0 4px 0 2px;font-size:11px;font-weight:700;color:#00696C}
-  a.tile{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;border:1px solid #D3F1F0;color:#2F2A2C;text-decoration:none}
-  a.tile:hover{border-color:#00FEFC}
+  .grp{display:flex;align-items:center;padding:0 4px 0 2px;font-size:11px;font-weight:700;color:#002366}
+  a.tile{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:#fff;border:1px solid #EADBC0;color:#002366;text-decoration:none}
+  a.tile:hover{border-color:#D2B48C}
   .badge{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:800;color:#fff}
   .tx{display:flex;flex-direction:column;line-height:1.25}
   .tx b{font-size:12.5px;white-space:nowrap}
   .tx i{font-style:normal;font-size:11px;color:#9A9094;white-space:nowrap}
-  .sep{width:1px;background:#D3F1F0;margin:4px 2px}
+  .sep{width:1px;background:#EADBC0;margin:4px 2px}
 </style>
 </head>
 <body>
@@ -161,7 +161,7 @@
 
   <details>
     <summary>뉴스 사이트 바로가기</summary>
-    <div class="tiles"><span class="grp">국내</span><a class="tile" href="https://news.naver.com/breakingnews/section/103/239" target="_blank" rel="noopener"><span class="badge" style="background:#03C75A">N</span><span class="tx"><b>네이버 자동차</b><i>뉴스 · 시승기</i></span></a><a class="tile" href="https://m.bobaedream.co.kr/board/new_writing/best" target="_blank" rel="noopener"><span class="badge" style="background:#1F4E9E">보</span><span class="tx"><b>보배드림</b><i>커뮤니티 베스트</i></span></a><a class="tile" href="https://www.clien.net/service/board/cm_car" target="_blank" rel="noopener"><span class="badge" style="background:#4A6CD4">C</span><span class="tx"><b>클리앙</b><i>굴러간당</i></span></a><a class="tile" href="https://www.motorgraph.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E2231A">M</span><span class="tx"><b>모터그래프</b><i>많이 본 뉴스</i></span></a><span class="sep"></span><span class="grp">해외</span><a class="tile" href="https://www.motor1.com/news/" target="_blank" rel="noopener"><span class="badge" style="background:#D0021B">M1</span><span class="tx"><b>Motor1</b><i>미국</i></span></a><a class="tile" href="https://www.carscoops.com/" target="_blank" rel="noopener"><span class="badge" style="background:#2F2A2C">CS</span><span class="tx"><b>Carscoops</b><i>미국 · 스파이샷</i></span></a><a class="tile" href="https://www.topgear.com/car-news" target="_blank" rel="noopener"><span class="badge" style="background:#F2B705">TG</span><span class="tx"><b>Top Gear</b><i>영국</i></span></a><a class="tile" href="https://cnevpost.com/" target="_blank" rel="noopener"><span class="badge" style="background:#0A7CFF">EV</span><span class="tx"><b>CnEVPost</b><i>중국 전기차</i></span></a><a class="tile" href="https://carnewschina.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E4572E">CN</span><span class="tx"><b>CarNewsChina</b><i>중국 신차</i></span></a><span class="sep"></span><span class="grp">트렌드</span><a class="tile" href="https://trends.google.com/trending?geo=KR&category=1" target="_blank" rel="noopener"><span class="badge" style="background:#4285F4">G</span><span class="tx"><b>구글 트렌드</b><i>자동차 · 한국</i></span></a><a class="tile" href="https://datalab.naver.com/" target="_blank" rel="noopener"><span class="badge" style="background:#00B85C">D</span><span class="tx"><b>네이버 데이터랩</b><i>검색어 트렌드</i></span></a></div>
+    <div class="tiles"><span class="grp">국내</span><a class="tile" href="https://news.naver.com/breakingnews/section/103/239" target="_blank" rel="noopener"><span class="badge" style="background:#03C75A">N</span><span class="tx"><b>네이버 자동차</b><i>뉴스 · 시승기</i></span></a><a class="tile" href="https://m.bobaedream.co.kr/board/new_writing/best" target="_blank" rel="noopener"><span class="badge" style="background:#1F4E9E">보</span><span class="tx"><b>보배드림</b><i>커뮤니티 베스트</i></span></a><a class="tile" href="https://www.clien.net/service/board/cm_car" target="_blank" rel="noopener"><span class="badge" style="background:#4A6CD4">C</span><span class="tx"><b>클리앙</b><i>굴러간당</i></span></a><a class="tile" href="https://www.motorgraph.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E2231A">M</span><span class="tx"><b>모터그래프</b><i>많이 본 뉴스</i></span></a><span class="sep"></span><span class="grp">해외</span><a class="tile" href="https://www.motor1.com/news/" target="_blank" rel="noopener"><span class="badge" style="background:#D0021B">M1</span><span class="tx"><b>Motor1</b><i>미국</i></span></a><a class="tile" href="https://www.carscoops.com/" target="_blank" rel="noopener"><span class="badge" style="background:#002366">CS</span><span class="tx"><b>Carscoops</b><i>미국 · 스파이샷</i></span></a><a class="tile" href="https://www.topgear.com/car-news" target="_blank" rel="noopener"><span class="badge" style="background:#F2B705">TG</span><span class="tx"><b>Top Gear</b><i>영국</i></span></a><a class="tile" href="https://cnevpost.com/" target="_blank" rel="noopener"><span class="badge" style="background:#0A7CFF">EV</span><span class="tx"><b>CnEVPost</b><i>중국 전기차</i></span></a><a class="tile" href="https://carnewschina.com/" target="_blank" rel="noopener"><span class="badge" style="background:#E4572E">CN</span><span class="tx"><b>CarNewsChina</b><i>중국 신차</i></span></a><span class="sep"></span><span class="grp">트렌드</span><a class="tile" href="https://trends.google.com/trending?geo=KR&category=1" target="_blank" rel="noopener"><span class="badge" style="background:#4285F4">G</span><span class="tx"><b>구글 트렌드</b><i>자동차 · 한국</i></span></a><a class="tile" href="https://datalab.naver.com/" target="_blank" rel="noopener"><span class="badge" style="background:#00B85C">D</span><span class="tx"><b>네이버 데이터랩</b><i>검색어 트렌드</i></span></a></div>
   </details>
 </div>
 <script>
